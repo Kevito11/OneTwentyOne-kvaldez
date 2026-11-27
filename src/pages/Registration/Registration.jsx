@@ -218,7 +218,7 @@ const Registration = () => {
       default:
         return {
           label: 'Registro Oficial · Christmas x Grace',
-          name: 'CENA DE JÓVENES ICC 2026',
+          name: 'COMPARTIR DE JÓVENES ICC 2026',
           subtitle: 'Christmas x Grace · Siervos x Jotapece',
           date: 'Sábado 5 de Diciembre, 2026',
           time: '07:00 PM',
@@ -235,7 +235,7 @@ const Registration = () => {
       const originalTitle = document.title;
       const eventTitle = selectedEvent === 'campamento' 
         ? 'Campamento de Jóvenes ICC 2027' 
-        : 'Cena de Jóvenes ICC 2026';
+        : 'Compartir de Jóvenes ICC 2026';
       document.title = `${ticketCode} - ${eventTitle}`;
       return () => {
         document.title = originalTitle;
@@ -330,7 +330,7 @@ const Registration = () => {
           merchImageUrls: '',
           event: selectedEvent === 'campamento' 
             ? 'Campamento de Jóvenes 2027' 
-            : 'Cena de Jóvenes 2026',
+            : 'Compartir de Jóvenes 2026',
           eventType: selectedEvent,
           isPrefillConfirmation: isPrefilled && selectedEvent === 'cena',
           isPrefill: isPrefilled && selectedEvent === 'cena',
@@ -395,7 +395,7 @@ const Registration = () => {
                 className={`reg-tab-btn ${selectedEvent === 'cena' ? 'active' : ''}`}
                 onClick={() => handleEventChange('cena')}
               >
-                Cena de Jóvenes
+                Compartir de Jóvenes
               </button>
               <button
                 type="button"
@@ -419,17 +419,17 @@ const Registration = () => {
                     <Star size={16} style={{ color: '#ef4444', marginRight: '5px', verticalAlign: 'middle' }} />
                     Inscripciones Abiertas · Christmas x Grace
                   </span>
-                  <h1 className="title">Cena de <span className="text-gradient-cena">Jóvenes</span></h1>
+                  <h1 className="title">Compartir de <span className="text-gradient-cena">Jóvenes</span></h1>
                   <p className="description">
-                    Acompáñanos el <strong>Sábado 5 de Diciembre a las 7:00 PM</strong> en nuestra tradicional Cena de Jóvenes: <strong>Christmas x Grace</strong> (Siervos x Jotapece). Un tiempo especial de comunión, cena compartida, dinámicas y agradecimiento al Señor por este año transcurrido.
+                    Acompáñanos el <strong>Sábado 5 de Diciembre a las 7:00 PM</strong> en nuestro tradicional Compartir de Jóvenes: <strong>Christmas x Grace</strong> (Siervos x Jotapece). Un tiempo especial de comunión, tiempo compartido, dinámicas y agradecimiento al Señor por este año transcurrido.
                   </p>
 
                   <div className="ticket-perks">
                     <div className="perk-item">
                       <div className="perk-icon" style={{ background: 'rgba(239, 68, 68, 0.12)', color: '#ef4444' }}><Star size={24} /></div>
                       <div>
-                        <h3>Cena & Compañerismo</h3>
-                        <p>Disfrutaremos de una deliciosa cena juntos y un ambiente de celebración en comunidad.</p>
+                        <h3>Compartir & Compañerismo</h3>
+                        <p>Disfrutaremos de una deliciosa comida juntos y un ambiente de celebración en comunidad.</p>
                       </div>
                     </div>
 
@@ -469,7 +469,7 @@ const Registration = () => {
                       <span className="badge-price" style={{ fontSize: '1.9rem', color: '#ef4444', margin: 0 }}>RD$ 350 P/P</span>
                     </div>
                     <span className="badge-note" style={{ display: 'block', marginBottom: '0.8rem', lineHeight: '1.45', fontSize: '0.86rem' }}>
-                      * Esta cena <strong>no requiere boleto de entrada</strong>. Al registrarte te llegará un correo con los detalles y confirmación.
+                      * Este compartir <strong>no requiere boleto de entrada</strong>. Al registrarte te llegará un correo con los detalles y confirmación.
                     </span>
                     <PaymentInfoBox participantName={`${formData.firstName} ${formData.lastName}`} />
                   </div>
@@ -477,7 +477,7 @@ const Registration = () => {
                   <div className="registration-poster-wrapper glass-panel">
                     <img
                       src={getImageUrl("/cena-jovenes-2026.jpeg")}
-                      alt="Afiche Oficial Cena de Jóvenes 2026 - Christmas x Grace"
+                      alt="Afiche Oficial Compartir de Jóvenes 2026 - Christmas x Grace"
                       className="featured-card-poster"
                     />
                   </div>
@@ -573,7 +573,7 @@ const Registration = () => {
                     ¡Hola {formData.firstName || 'Joven'}! Ya cargamos tus datos
                   </h3>
                   <p style={{ color: '#d1fae5', fontSize: '0.88rem', margin: '0 0 1rem 0', lineHeight: '1.5' }}>
-                    Identificamos tu pre-registro con éxito. Solo haz clic en el siguiente botón para <strong>confirmar tu inscripción oficial</strong> a la Cena de Jóvenes 2026 sin tener que volver a escribir nada:
+                    Identificamos tu pre-registro con éxito. Solo haz clic en el siguiente botón para <strong>confirmar tu inscripción oficial</strong> al Compartir de Jóvenes 2026 sin tener que volver a escribir nada:
                   </p>
 
                   <div
@@ -809,7 +809,7 @@ const Registration = () => {
                   <CheckCircle size={64} style={{ color: '#ef4444', margin: '0 auto 1rem auto' }} />
                   <h2>¡Registro Completado!</h2>
                   <p>
-                    Tu registro para la <strong>Cena de Jóvenes ICC 2026 — Christmas x Grace</strong> ha sido recibido con éxito. <strong>Te hemos enviado un correo electrónico de confirmación</strong> con todos los detalles y las cuentas bancarias para realizar tu pago de <strong>RD$ 350 p/p</strong>.
+                    Tu registro para el <strong>Compartir de Jóvenes ICC 2026 — Christmas x Grace</strong> ha sido recibido con éxito. <strong>Te hemos enviado un correo electrónico de confirmación</strong> con todos los detalles y las cuentas bancarias para realizar tu pago de <strong>RD$ 350 p/p</strong>.
                   </p>
                 </div>
 
@@ -823,7 +823,7 @@ const Registration = () => {
                           CHRISTMAS X GRACE
                         </span>
                         <span className="ticket-event-subtitle">
-                          Cena de Jóvenes ICC 2026 · Siervos x Jotapece
+                          Compartir de Jóvenes ICC 2026 · Siervos x Jotapece
                         </span>
                       </div>
                       <div className="ticket-logo">

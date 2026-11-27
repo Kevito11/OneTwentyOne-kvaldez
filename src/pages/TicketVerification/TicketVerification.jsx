@@ -138,8 +138,8 @@ const TicketVerification = () => {
   );
 
   const isCena = ticketData && (
-    (ticketData.event && ticketData.event.toLowerCase().includes('cena')) || 
-    (ticketData.ticketCode && ticketData.ticketCode.indexOf('CENA') !== -1)
+    (ticketData.event && (ticketData.event.toLowerCase().includes('cena') || ticketData.event.toLowerCase().includes('compartir'))) || 
+    (ticketData.ticketCode && (ticketData.ticketCode.indexOf('CENA') !== -1 || ticketData.ticketCode.indexOf('COMP') !== -1))
   );
 
   const isCampamento = ticketData && (
@@ -199,9 +199,9 @@ const TicketVerification = () => {
               <div className="ticket-top">
                 <div className="ticket-header">
                   <div className="ticket-event-info">
-                    <span className="ticket-event-label">{isVigilia ? 'Boleto Media Vigilia' : (isCena ? 'Pre-Registro Cena ICC' : (isCampamento ? 'Pre-Registro Campamento ICC' : 'Boleto de Entrada'))}</span>
+                    <span className="ticket-event-label">{isVigilia ? 'Boleto Media Vigilia' : (isCena ? 'Registro Compartir ICC' : (isCampamento ? 'Pre-Registro Campamento ICC' : 'Boleto de Entrada'))}</span>
                     <span className="ticket-event-name text-gradient" style={isCena ? { backgroundImage: 'linear-gradient(90deg, #fff 0%, #db2777 100%)' } : (isCampamento ? { backgroundImage: 'linear-gradient(90deg, #fff 0%, #059669 100%)' } : {})}>
-                      {isVigilia ? 'RESET' : (isCena ? 'CENA DE JÓVENES ICC' : (isCampamento ? 'CAMPAMENTO JÓVENES ICC' : 'SIN FILTROS 2026'))}
+                      {isVigilia ? 'RESET' : (isCena ? 'COMPARTIR DE JÓVENES ICC' : (isCampamento ? 'CAMPAMENTO JÓVENES ICC' : 'SIN FILTROS 2026'))}
                     </span>
                     <span className="ticket-event-subtitle">{isVigilia ? 'Pre-Conferencia Jóvenes ICC' : (isCena ? 'Celebración Fin de Año ICC' : (isCampamento ? 'Campamento de Jóvenes ICC' : 'Conferencia de Jóvenes ICC'))}</span>
                   </div>

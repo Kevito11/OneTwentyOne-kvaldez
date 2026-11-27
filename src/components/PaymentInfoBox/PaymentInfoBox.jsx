@@ -28,7 +28,7 @@ const PAYMENT_ITEMS = [
   }
 ];
 
-const ALL_PAYMENT_TEXT = `Datos de Pago - Cena de Jóvenes ICC 2026 (RD$ 350 p/p)
+const ALL_PAYMENT_TEXT = `Datos de Pago - Compartir de Jóvenes ICC 2026 (RD$ 350 p/p)
 Titular: Iglesia de Convertidos a Cristo (ICC)
 • Banreservas (Cuenta Corriente): 0102401330
 • Banco Popular (Cuenta Corriente RD$): 805943297
@@ -75,11 +75,11 @@ export default function PaymentInfoBox({ participantName = '', defaultExpanded =
   const cleanName = (participantName || '').trim();
   const mailSubject = encodeURIComponent(
     cleanName
-      ? `Comprobante de Pago - Cena de Jóvenes 2026 - ${cleanName}`
-      : 'Comprobante de Pago - Cena de Jóvenes 2026 (Christmas x Grace)'
+      ? `Comprobante de Pago - Compartir de Jóvenes 2026 - ${cleanName}`
+      : 'Comprobante de Pago - Compartir de Jóvenes 2026 (Christmas x Grace)'
   );
   const mailBody = encodeURIComponent(
-    `Hola, bendiciones.\n\nAdjunto el comprobante de pago de la Cena de Jóvenes 2026 ("Christmas x Grace" - RD$ 350 p/p).\n\n• Participante: ${cleanName || '[Tu Nombre Completo]'}\n• Actividad: Cena de Jóvenes ICC 2026\n• Monto: RD$ 350\n\n¡Muchas gracias!`
+    `Hola, bendiciones.\n\nAdjunto el comprobante de pago del Compartir de Jóvenes 2026 ("Christmas x Grace" - RD$ 350 p/p).\n\n• Participante: ${cleanName || '[Tu Nombre Completo]'}\n• Actividad: Compartir de Jóvenes ICC 2026\n• Monto: RD$ 350\n\n¡Muchas gracias!`
   );
 
   return (

@@ -13,16 +13,18 @@ import Merch from './pages/Merch/Merch';
 import TicketVerification from './pages/TicketVerification/TicketVerification';
 import PreOrderMenu from './pages/PreOrderMenu/PreOrderMenu';
 import ConfirmAttendance from './pages/ConfirmAttendance/ConfirmAttendance';
+import ReportPayment from './pages/ReportPayment/ReportPayment';
 
 function AppContent() {
   const location = useLocation();
   const isTicketPage = location.pathname.startsWith('/ticket/');
   const isPreorderPage = location.pathname.startsWith('/menu-preorden');
   const isConfirmPage = location.pathname.startsWith('/confirmar-asistencia');
-  const hideLayout = isTicketPage || isPreorderPage || isConfirmPage;
+  const isReportPaymentPage = location.pathname.startsWith('/reportar-pago');
+  const hideLayout = isTicketPage || isPreorderPage || isConfirmPage || isReportPaymentPage;
 
   return (
-    <div className="app-container">
+    <div className="app-container w-full min-h-screen flex flex-col font-sans relative overflow-x-hidden">
 
       {/* Background Lightning Bolt */}
       <svg className="bg-animal-stripes lightning-bolt" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
@@ -32,7 +34,7 @@ function AppContent() {
       </svg>
 
       {!hideLayout && <Navbar />}
-      <main className="main-content">
+      <main className="main-content w-full flex-1">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/actividades" element={<Activities />} />
@@ -42,6 +44,7 @@ function AppContent() {
           <Route path="/ticket/:code" element={<TicketVerification />} />
           <Route path="/menu-preorden" element={<PreOrderMenu />} />
           <Route path="/confirmar-asistencia" element={<ConfirmAttendance />} />
+          <Route path="/reportar-pago" element={<ReportPayment />} />
         </Routes>
       </main>
 

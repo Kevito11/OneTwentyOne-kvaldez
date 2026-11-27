@@ -85,12 +85,12 @@ const activitiesList = [
   },
   {
     id: 5,
-    title: "Cena de Jóvenes 2026: 'Christmas x Grace'",
+    title: "Compartir de Jóvenes 2026: 'Christmas x Grace'",
     date: "Sábado 5 de Diciembre, 2026",
     time: "07:00 PM · Costo: RD$ 350 p/p · Temática: Pijamas",
     location: "Salón Principal ICC",
     mapLink: "https://maps.app.goo.gl/Fu3FiZrv18pzMzdU6",
-    description: "Nuestra tradicional cena de fin de año (Siervos x Jotapece). Un tiempo especial de comunión, cena compartida y agradecimiento al Señor. 👗 Código de vestimenta: ¡Tu pijama favorita! (Por favor pijama modesta: pantalones largos o pants y camisetas holgadas. Si no tienes pijama puedes ir en jean y abrigo. 🚫 Estrictamente NO: ninguna clase de short, escotes, transparencias, ropa muy ajustada o prendas tipo lencería. Mantengamos el pudor 🧸)",
+    description: "Nuestro tradicional compartir de fin de año (Siervos x Jotapece). Un tiempo especial de comunión, tiempo compartido y agradecimiento al Señor. 👗 Código de vestimenta: ¡Tu pijama favorita! (Por favor pijama modesta: pantalones largos o pants y camisetas holgadas. Si no tienes pijama puedes ir en jean y abrigo. 🚫 Estrictamente NO: ninguna clase de short, escotes, transparencias, ropa muy ajustada o prendas tipo lencería. Mantengamos el pudor 🧸)",
     tag: "Registro Abierto · RD$ 350 p/p",
     countdownTarget: getDynamicTargetDate(12, 5, 19, 0)
   },
@@ -860,13 +860,13 @@ const Activities = () => {
                 </>
               )}
 
-              {/* Cena de Jóvenes specific section */}
+              {/* Compartir de Jóvenes specific section */}
               {selectedActivity.id === 5 && (
                 <>
                   <div className="modal-section" style={{ marginBottom: '3rem' }}>
                     <h3 className="modal-section-title">Registro & Métodos de Pago (RD$ 350 p/p)</h3>
                     <p style={{ color: 'var(--text-secondary)', marginBottom: '1.2rem', lineHeight: '1.6' }}>
-                      Inscríbete para nuestra Cena de Jóvenes 2026: <strong>Christmas x Grace</strong>. El costo es de <strong>RD$ 350 por persona</strong> (esta actividad no requiere boleto físico ni digital; al registrarte recibirás un correo de confirmación con toda la información).
+                      Inscríbete para nuestro Compartir de Jóvenes 2026: <strong>Christmas x Grace</strong>. El costo es de <strong>RD$ 350 por persona</strong> (esta actividad no requiere boleto físico ni digital; al registrarte recibirás un correo de confirmación con toda la información).
                     </p>
                     <div className="glass-panel" style={{ padding: '1.2rem 1.5rem', borderRadius: '14px', border: '1px solid rgba(250, 204, 21, 0.3)', background: 'rgba(250, 204, 21, 0.05)', marginBottom: '1.2rem' }}>
                       <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#fde047', marginBottom: '0.45rem' }}>
@@ -905,7 +905,7 @@ const Activities = () => {
                       <div 
                         className="glass-panel" 
                         style={{ 
-                          overflow: 'hidden', 
+                           overflow: 'hidden', 
                           borderRadius: '16px', 
                           border: '1px solid rgba(255, 255, 255, 0.08)',
                           background: 'rgba(10, 10, 10, 0.5)',
@@ -916,7 +916,7 @@ const Activities = () => {
                       >
                         <img 
                           src={getImageUrl("/cena-jovenes-2026.jpeg")} 
-                          alt="Afiche Oficial Cena de Jóvenes 2026 - Christmas x Grace" 
+                          alt="Afiche Oficial Compartir de Jóvenes 2026 - Christmas x Grace" 
                           style={{ width: '100%', display: 'block', height: 'auto', objectFit: 'cover' }} 
                         />
                       </div>

@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;700;800;900&display=swap');
+@import "tailwindcss";
 
 :root {
   /* Colors - Tema 3: Azul Zafiro & Cyan Eléctrico */
@@ -27,11 +28,11 @@
 
   /* Typography */
   --font-body: 'Inter', sans-serif;
-  --font-heading: 'Outfit', sans-serif;
+  --font-heading: 'Poppins', 'Outfit', sans-serif;
 
   /* Spacing */
   --container-px: 2rem;
-  --max-width: 1200px;
+  --max-width: 80rem; /* max-w-7xl (1280px) */
 }
 
 * {
@@ -90,11 +91,95 @@ ul {
   background: var(--accent-color);
 }
 
-/* Utilities */
-.container {
+/* Utilities & Responsive Fluid Containers (WordPress / Corporate Edge-to-Edge) */
+.container,
+.corporate-container {
+  width: 100%;
   max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 var(--container-px);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container,
+  .corporate-container {
+    padding-left: 1.5rem; /* sm:px-6 */
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container,
+  .corporate-container {
+    padding-left: 2rem; /* lg:px-8 */
+    padding-right: 2rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container,
+  .corporate-container {
+    max-width: 88rem; /* Soporte Ultra-Wide expansivo */
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+/* Corporate Card & Modules */
+.corporate-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  padding: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  .corporate-card {
+    padding: 2rem;
+  }
+}
+
+.corporate-card:hover {
+  border-color: rgba(0, 210, 255, 0.35);
+  box-shadow: 0 12px 40px 0 rgba(0, 210, 255, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Fluid Grid System (Móvil a Ultra-Wide) */
+.corporate-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .corporate-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .corporate-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.corporate-grid-12 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .corporate-grid-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 }
 
 .text-gradient {

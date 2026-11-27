@@ -205,7 +205,7 @@ const PreOrderMenu = () => {
         const isConf = eventName.toLowerCase().includes('conferencia') || eventName.toLowerCase().includes('filtros');
         
         if (!isConf) {
-          setSearchError('Este boleto pertenece a otra actividad (Cena/Campamento). La pre-orden de comida solo está disponible para la Conferencia Sin Filtros 2026.');
+          setSearchError('Este boleto pertenece a otra actividad (Compartir/Campamento). La pre-orden de comida solo está disponible para la Conferencia Sin Filtros 2026.');
           setIsVerifying(false);
           return;
         }

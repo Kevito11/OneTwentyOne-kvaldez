@@ -157,12 +157,12 @@ const Home = () => {
                         window.dispatchEvent(new CustomEvent('open-cena-modal'));
                       }
                     }}
-                    title="Toca para abrir el flyer y leer toda la información de la Cena de Jóvenes 2026"
+                    title="Toca para abrir el flyer y leer toda la información del Compartir de Jóvenes 2026"
                     style={{ cursor: 'pointer', position: 'relative' }}
                   >
                     <img
                       src={getImageUrl("/cena-jovenes-2026.jpeg")}
-                      alt="Cena de Jóvenes 2026 - Christmas x Grace"
+                      alt="Compartir de Jóvenes 2026 - Christmas x Grace"
                       className="featured-card-poster"
                     />
                   </div>
@@ -170,10 +170,10 @@ const Home = () => {
 
                 <div className="featured-card-details" style={{ padding: '1.5rem' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                    {/* Cena item */}
+                    {/* Compartir item */}
                     <div style={{ padding: '0.85rem 1rem', background: 'rgba(239, 68, 68, 0.08)', borderRadius: '12px', borderLeft: '3px solid #ef4444', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                       <div>
-                        <div style={{ fontWeight: '700', fontSize: '0.9rem', color: 'var(--text-primary)' }}>Cena de Jóvenes: Christmas x Grace</div>
+                        <div style={{ fontWeight: '700', fontSize: '0.9rem', color: 'var(--text-primary)' }}>Compartir de Jóvenes: Christmas x Grace</div>
                         <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '2px' }}>Sáb. 5 Dic. · 7:00 PM · RD$ 350 p/p</div>
                       </div>
                       <Link to="/registro?event=cena" style={{ fontSize: '0.8rem', fontWeight: '700', color: '#fca5a5', textDecoration: 'none', padding: '0.38rem 0.75rem', background: 'rgba(239, 68, 68, 0.15)', borderRadius: '20px', flexShrink: 0 }}>
@@ -241,12 +241,12 @@ const Home = () => {
           </div>
 
           <div className="pre-regs-grid">
-            {/* Card 1: Cena de Jóvenes */}
+            {/* Card 1: Compartir de Jóvenes */}
             <div className="pre-reg-card cena glass-panel">
               <div className="pre-reg-badge">
                 REGISTRO ABIERTO
               </div>
-              <h3 className="pre-reg-title">Cena de Jóvenes 2026: Christmas x Grace</h3>
+              <h3 className="pre-reg-title">Compartir de Jóvenes 2026: Christmas x Grace</h3>
               <p className="pre-reg-desc">
                 Acompáñanos a celebrar juntos este año de fe y bendición (Siervos x Jotapece).<br /><br />
                 <strong>👗 Código de vestimenta: ¡Tu pijama favorita!</strong> (Pantalones largos o pants y camisetas holgadas. Si no tienes pijama, puedes ir en <strong>jean y abrigo</strong>. <strong>🚫 Estrictamente NO:</strong> ninguna clase de short, escotes, transparencias, ropa muy ajustada ni prendas tipo lencería. ¡La idea es estar cómodos y abrigaditos con pudor! 🧸)

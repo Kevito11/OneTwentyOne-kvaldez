@@ -1,4 +1,29 @@
 /**
+ * =========================================================================================================
+ * GUÍA OFICIAL DE COLUMNAS — HOJA DE REGISTROS (COMPARTIR DE JÓVENES ICC 2026 / CONFERENCIA)
+ * =========================================================================================================
+ * 
+ * | Col | Letra | Encabezado                | Tipo de Dato            | Valores Esperados / Formato                         | Ejemplo                              | Uso / Quién lo llena          |
+ * |:---:|:-----:|:--------------------------|:------------------------|:----------------------------------------------------|:-------------------------------------|:------------------------------|
+ * | 1   |   A   | Fecha                     | Texto / Fecha           | dd/MM/yyyy                                          | 27/11/2026                           | Sistema (Formulario web)      |
+ * | 2   |   B   | Hora                      | Texto / Hora            | hh:mm:ss a                                          | 07:15:30 PM                          | Sistema (Formulario web)      |
+ * | 3   |   C   | Código de Boleto          | Texto alfanumérico      | 121-CENA-XXXX / 121-COMP-XXXX                       | 121-CENA-4892                        | Sistema (Código único)        |
+ * | 4   |   D   | Nombre                    | Texto                   | Nombre(s) del participante                          | Juan Carlos                          | Usuario en el registro        |
+ * | 5   |   E   | Apellido                  | Texto                   | Apellido(s) del participante                        | Pérez Rodríguez                      | Usuario en el registro        |
+ * | 6   |   F   | Correo                    | Texto / Email           | Correo electrónico válido (@)                       | participante@gmail.com               | Usuario (Para notificaciones) |
+ * | 7   |   G   | Teléfono                  | Texto / Teléfono        | Teléfono o WhatsApp de contacto                     | (809) 555-0123                       | Usuario (Contacto / Soporte)  |
+ * | 8   |   H   | Iglesia                   | Texto                   | Nombre de iglesia o 'Invitado'                      | Iglesia De Convertidos a Cristo      | Usuario en el registro        |
+ * | 9   |   I   | Rango de Edad             | Texto                   | 'Menor de 18', '18 a 25', '26 a 35', 'Más de 35'    | 18 a 25                              | Usuario en el registro        |
+ * | 10  |   J   | Nombre del Evento         | Texto                   | Nombre de la actividad registrada                   | Compartir de Jóvenes ICC 2026        | Sistema                       |
+ * | 11  |   K   | Estado de Notificación    | Texto de Sistema        | Historial de correos enviados                       | Info 1-Clic Enviada (27/11/2026)     | Sistema (Envíos de apertura)  |
+ * | 12  |   L   | Pagó / Pago Validado      | Texto Administrativo    | 'Sí', 'Validado', 'Confirmado', 'No' o vacío        | Sí                                   | ADMINISTRADORES (Auditoría)   |
+ * | 13  |   M   | Estado Pago / Reporte     | Texto de Sistema        | PAGO REPORTADO POR USUARIO (Pendiente validar) [...] | PAGO REPORTADO... [27/11/2026 09:30] | Usuario en /reportar-pago     |
+ * | 14  |   N   | Recordatorio Pago Enviado | Texto de Sistema        | 'Enviado (dd/MM/yyyy hh:mm a)' o vacío              | Enviado (27/11/2026 10:15 AM)        | Sistema (Recordatorio masivo) |
+ * 
+ * NOTA: La columna L ("Pagó / Pago Validado") es la columna que los administradores marcan manualmente con "Sí".
+ * Al tener "Sí", el sistema excluye automáticamente a esa persona de los correos de recordatorio masivo de cobro.
+ * =========================================================================================================
+ * 
  * 1. RECIBIR DATOS POST (Registra al usuario respetando tu orden de columnas)
  */
 function doPost(e) {
@@ -212,6 +237,102 @@ function doPost(e) {
       }
     }
 
+    // Si la acción es reportar pago por parte del usuario (Vista Kiosco /reportar-pago simplificada)
+    if (data.action === 'REPORT_PAYMENT' || data.action === 'reportPayment') {
+      var codeToFind = data.code || data.ticketCode;
+      if (!codeToFind) {
+        return ContentService.createTextOutput(JSON.stringify({ 
+          status: 'error', 
+          message: 'Falta el código de boleto o referencia.' 
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var sheets = activeSpreadsheet.getSheets();
+      var foundSheet = null;
+      var foundRowIndex = -1;
+      var foundUser = null;
+      var searchCode = String(codeToFind).trim().toUpperCase();
+
+      for (var s = 0; s < sheets.length; s++) {
+        var sName = sheets[s].getName();
+        if (sName === "Pre-ordenes Menú") continue;
+
+        var sheetObj = sheets[s];
+        var sValues = sheetObj.getDataRange().getValues();
+
+        for (var i = 1; i < sValues.length; i++) {
+          var rowCode = String(sValues[i][2]).trim().toUpperCase(); // Columna C (Código de Boleto)
+          var rowEmail = String(sValues[i][5] || "").trim().toLowerCase(); // Columna F (Correo)
+          
+          if (rowCode === searchCode || (searchCode.indexOf('@') !== -1 && rowEmail === searchCode.toLowerCase())) {
+            foundSheet = sheetObj;
+            foundRowIndex = i + 1; // 1-indexed
+            foundUser = {
+              firstName: sValues[i][3],
+              lastName: sValues[i][4],
+              email: sValues[i][5],
+              phone: sValues[i][6]
+            };
+            break;
+          }
+        }
+        if (foundSheet) break;
+      }
+
+      if (!foundSheet || foundRowIndex === -1) {
+        return ContentService.createTextOutput(JSON.stringify({ 
+          status: 'not_found', 
+          message: 'No encontramos ningún registro con el código ' + codeToFind + '.' 
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      // Asegurar columnas de seguimiento en la hoja del participante
+      var cols = asegurarColumnasSeguimientoPago(foundSheet);
+
+      // Protección de pagos ya validados:
+      // 1. Revisar si la columna dedicada "Pagó / Pago Validado" ya contiene Sí / Validado / Pagado
+      var valorPagoValidado = cols.colPagoValidado > 0 ? String(foundSheet.getRange(foundRowIndex, cols.colPagoValidado).getValue() || "").trim().toUpperCase() : "";
+      var esValidadoEnColumna = valorPagoValidado === "SI" || 
+                               valorPagoValidado === "SÍ" || 
+                               valorPagoValidado.indexOf("PAGADO") !== -1 || 
+                               valorPagoValidado.indexOf("VALIDADO") !== -1 || 
+                               valorPagoValidado.indexOf("CONFIRMADO") !== -1;
+
+      // 2. Revisar si la columna "Estado Pago / Reporte" ya está marcada como pagada
+      var estadoActual = foundSheet.getRange(foundRowIndex, cols.colEstadoPago).getValue();
+      var estadoActualUpper = String(estadoActual || "").toUpperCase();
+      var yaValidadoEnReporte = estadoActualUpper.indexOf("PAGADO") !== -1 ||
+                                estadoActualUpper.indexOf("VALIDADO") !== -1 ||
+                                estadoActualUpper.indexOf("CONFIRMADO") !== -1 ||
+                                estadoActualUpper.indexOf("COMPLETO") !== -1;
+
+      if (esValidadoEnColumna || yaValidadoEnReporte) {
+        return ContentService.createTextOutput(JSON.stringify({ 
+          status: 'success', 
+          message: 'Tu pago ya se encuentra validado y confirmado.',
+          ticketCode: codeToFind,
+          participant: foundUser ? (foundUser.firstName + " " + foundUser.lastName).trim() : "",
+          alreadyValidated: true
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var now = new Date();
+      var timezone = Session.getScriptTimeZone();
+      var timestampStr = Utilities.formatDate(now, timezone, "dd/MM/yyyy hh:mm a");
+
+      // Escribir únicamente el estado simplificado con fecha y hora
+      var detalle = "PAGO REPORTADO POR USUARIO (Pendiente validar) [" + timestampStr + "]";
+      foundSheet.getRange(foundRowIndex, cols.colEstadoPago).setValue(detalle);
+      SpreadsheetApp.flush();
+
+      return ContentService.createTextOutput(JSON.stringify({ 
+        status: 'success', 
+        message: 'Tu reporte de pago ha sido registrado correctamente.',
+        ticketCode: codeToFind,
+        participant: foundUser ? (foundUser.firstName + " " + foundUser.lastName).trim() : ""
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     // Si la acción es check-in de llegada en puerta (día del evento)
     if (data.action === 'checkin') {
       var ticketCode = data.ticketCode;
@@ -356,14 +477,16 @@ function doPost(e) {
 
     // Nueva Inscripción
     var isVigilia = data.eventType === "vigilia" || (data.ticketCode && data.ticketCode.indexOf("RESET") !== -1);
-    var isCena = data.eventType === "cena";
+    var isCena = data.eventType === "cena" || data.eventType === "compartir";
     var isCampamento = data.eventType === "campamento";
 
     var targetSheetName = "Conferencia";
     if (isVigilia) {
       targetSheetName = "Media Vigilia";
     } else if (isCena) {
-      targetSheetName = "Cena de Jóvenes";
+      targetSheetName = activeSpreadsheet.getSheetByName("Compartir de Jóvenes") 
+        ? "Compartir de Jóvenes" 
+        : (activeSpreadsheet.getSheetByName("Cena de Jóvenes") ? "Cena de Jóvenes" : "Compartir de Jóvenes");
     } else if (isCampamento) {
       targetSheetName = "Campamento";
     }
@@ -387,6 +510,13 @@ function doPost(e) {
     var rowUpdated = false;
 
     if (isCena) {
+      // Generar o preservar un código interno único (121-CENA-XXXX) para el participante
+      // Esto permite que el validador de pagos y los enlaces personalizados funcionen sin colisiones,
+      // mientras que al usuario en la web se le sigue indicando que no requiere boleto físico de entrada.
+      var codigoInternoCena = (data.ticketCode && data.ticketCode !== "REGISTRO-CENA" && String(data.ticketCode).trim() !== "")
+        ? String(data.ticketCode).trim()
+        : ("121-CENA-" + Math.floor(1000 + Math.random() * 9000));
+
       // Si el participante confirma a través del enlace de 1 Clic enviado a su correo,
       // actualizamos su fila existente de Pre-Registro en vez de duplicarla.
       var esConfirmacionPrefill = data.isPrefillConfirmation === true || data.isPrefill === true;
@@ -407,9 +537,17 @@ function doPost(e) {
             if (data.church) sheet.getRange(rowNum, 8).setValue(data.church);
             if (data.ageGroup) sheet.getRange(rowNum, 9).setValue(data.ageGroup);
 
+            // Preservar código existente si ya tiene uno único, o asignarle su nuevo código interno
+            var codigoActual = String(existingData[r][2] || "").trim();
+            if (!codigoActual || codigoActual === "REGISTRO-CENA") {
+              sheet.getRange(rowNum, 3).setValue(codigoInternoCena);
+              data.ticketCode = codigoInternoCena;
+            } else {
+              data.ticketCode = codigoActual;
+            }
+
             // Marcar fila como confirmada
-            sheet.getRange(rowNum, 3).setValue("REGISTRO-CENA");
-            sheet.getRange(rowNum, 10).setValue(data.event || 'Cena de Jóvenes ICC 2026');
+            sheet.getRange(rowNum, 10).setValue(data.event || 'Compartir de Jóvenes ICC 2026');
             sheet.getRange(rowNum, 11).setValue("Registro Confirmado (1-Clic - " + dateFormatted + " " + timeFormatted + ")");
 
             rowUpdated = true;
@@ -422,14 +560,14 @@ function doPost(e) {
       rowData = [
         dateFormatted,                // Fecha (Columna A)
         timeFormatted,                // Hora (Columna B)
-        "REGISTRO-CENA",              // Referencia sin boleto (Columna C)
+        codigoInternoCena,            // Código interno único de seguimiento (Columna C)
         data.firstName,               // Nombre (Columna D)
         data.lastName,                // Apellido (Columna E)
         data.email,                   // Correo (Columna F)
         data.phone,                   // Teléfono (Columna G)
         data.church,                  // Iglesia (Columna H)
         data.ageGroup,                // Rango de Edad (Columna I)
-        data.event || 'Cena de Jóvenes ICC 2026', // Nombre del Evento (Columna J)
+        data.event || 'Compartir de Jóvenes ICC 2026', // Nombre del Evento (Columna J)
         "Registro Directo Enviado"    // Estado de Notificación (Columna K)
       ];
     } else if (isVigilia || isCampamento) {
@@ -504,7 +642,7 @@ function doGet(e) {
         var ageGroup = data[i][8] ? data[i][8].toString().trim() : "";
         var event = data[i][12] ? data[i][12].toString().trim() : '';
         
-        var isConferencia = (event === "Conferencia Sin Filtros" || !event) && (ticketCode && ticketCode.indexOf("RESET") === -1 && ticketCode.indexOf("CENA") === -1 && ticketCode.indexOf("CAMP") === -1);
+        var isConferencia = (event === "Conferencia Sin Filtros" || !event) && (ticketCode && ticketCode.indexOf("RESET") === -1 && ticketCode.indexOf("CENA") === -1 && ticketCode.indexOf("COMP") === -1 && ticketCode.indexOf("CAMP") === -1);
         
         if (ticketCode && isConferencia) {
           var checkedInVal = data[i][17] ? data[i][17].toString().trim() : "No";
@@ -578,12 +716,19 @@ function doGet(e) {
 
     for (var s = 0; s < sheets.length; s++) {
       var sheet = sheets[s];
+      if (sheet.getName() === "Pre-ordenes Menú") continue;
       var data = sheet.getDataRange().getValues();
 
       for (var i = 1; i < data.length; i++) {
-        if (String(data[i][2]).trim() === String(codeToFind).trim()) {
+        var rowCode = String(data[i][2] || "").trim().toUpperCase();
+        var rowEmail = String(data[i][5] || "").trim().toLowerCase();
+        var searchUpper = String(codeToFind).trim().toUpperCase();
+        var searchLower = String(codeToFind).trim().toLowerCase();
+
+        // Buscar por código o correo electrónico como respaldo
+        if (rowCode === searchUpper || (searchLower.indexOf('@') !== -1 && rowEmail === searchLower)) {
           var sheetName = sheet.getName();
-          var isNoMerchSheet = sheetName === "Media Vigilia" || sheetName === "Cena de Jóvenes" || sheetName === "Campamento";
+          var isNoMerchSheet = sheetName === "Media Vigilia" || sheetName === "Compartir de Jóvenes" || sheetName === "Cena de Jóvenes" || sheetName === "Campamento";
 
           var result = {
             status: 'success',
@@ -599,17 +744,50 @@ function doGet(e) {
           };
 
           if (isNoMerchSheet) {
-            // Media Vigilia, Cena, Campamento columns (no merch)
+            // Media Vigilia, Compartir, Campamento columns (no merch)
             result.interestedInMerch = 'No';
             result.merchItems = 'Ninguno';
             result.merchTotal = 0;
-            result.event = data[i][9] || (sheetName === 'Cena de Jóvenes' ? 'Cena de Jóvenes 2026' : (sheetName === 'Campamento' ? 'Campamento de Jóvenes 2027' : 'Media Vigilia RESET'));
+            result.event = data[i][9] || (sheetName === 'Compartir de Jóvenes' || sheetName === 'Cena de Jóvenes' ? 'Compartir de Jóvenes 2026' : (sheetName === 'Campamento' ? 'Campamento de Jóvenes 2027' : 'Media Vigilia RESET'));
           } else {
             // Conferencia columns (with merch)
             result.interestedInMerch = data[i][9];
             result.merchItems = data[i][10];
             result.merchTotal = data[i][11];
             result.event = data[i][12] || 'Conferencia Sin Filtros';
+          }
+
+          // Consultar el estado de pago validado y reporte
+          try {
+            var colsSeguimiento = asegurarColumnasSeguimientoPago(sheet);
+
+            // Leer el valor directamente de la celda de la fila para garantizar 0 desfase de caché
+            var cellPago = colsSeguimiento.colPagoValidado > 0 ? sheet.getRange(i + 1, colsSeguimiento.colPagoValidado).getValue() : "";
+            var valPago = cellPago ? String(cellPago).trim() : "";
+
+            var cellReporte = colsSeguimiento.colEstadoPago > 0 ? sheet.getRange(i + 1, colsSeguimiento.colEstadoPago).getValue() : "";
+            var valReporte = cellReporte ? String(cellReporte).trim() : "";
+
+            var valPagoUpper = valPago.toUpperCase();
+
+            // ÚNICAMENTE la columna dedicada de administración ("Pagó / Pago Validado") define si el pago está validado
+            var isPaid = valPagoUpper === "SI" || 
+                         valPagoUpper === "SÍ" || 
+                         valPagoUpper === "PAGADO" ||
+                         valPagoUpper === "VALIDADO" ||
+                         valPagoUpper === "CONFIRMADO" ||
+                         (valPagoUpper !== "" && valPagoUpper !== "NO" && (
+                           valPagoUpper.indexOf("PAGADO") !== -1 || 
+                           valPagoUpper.indexOf("VALIDADO") !== -1 || 
+                           valPagoUpper.indexOf("CONFIRMADO") !== -1
+                         ));
+
+            result.pagoValidado = valPago || "No";
+            result.paymentConfirmed = isPaid ? "Si" : "No";
+            result.paymentReportStatus = valReporte;
+          } catch (colErr) {
+            result.pagoValidado = "No";
+            result.paymentConfirmed = "No";
           }
 
           return ContentService.createTextOutput(JSON.stringify(result))
@@ -663,10 +841,10 @@ function enviarCorreoConfirmacion(data) {
 
   // Detectar si el registro es para la Media Vigilia
   var isVigilia = data.eventType === "vigilia" || (data.ticketCode && data.ticketCode.indexOf("RESET") !== -1);
-  var isCena = data.eventType === "cena";
+  var isCena = data.eventType === "cena" || data.eventType === "compartir";
   var isCampamento = data.eventType === "campamento";
 
-  // La Cena de Jóvenes 2026 no requiere boleto ni QR; usa su propia plantilla con costos y cuentas ICC
+  // El Compartir de Jóvenes 2026 no requiere boleto ni QR; usa su propia plantilla con costos y cuentas ICC
   if (isCena) {
     enviarCorreoRegistroCena(data, false);
     return;
@@ -676,7 +854,7 @@ function enviarCorreoConfirmacion(data) {
   if (isVigilia) {
     subject = "🔥 ¡Registro Confirmado! Prepárate para la Media Vigilia RESET 2026";
   } else if (isCena) {
-    subject = "🍽️ ¡Pre-Registro Recibido! - Cena de Jóvenes ICC 2026";
+    subject = "🍽️ ¡Pre-Registro Recibido! - Compartir de Jóvenes ICC 2026";
   } else if (isCampamento) {
     subject = "🏕️ ¡Pre-Registro Recibido! - Campamento de Jóvenes ICC 2027";
   } else {
@@ -704,9 +882,9 @@ function enviarCorreoConfirmacion(data) {
     welcomeText = "¡Hola <strong>" + data.firstName + "</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>¡Tu registro para la Media Vigilia <strong>RESET</strong> ha sido completado con éxito! 🎉<br><br>Estamos muy emocionados de que nos acompañes en este tiempo tan especial. Creemos firmemente que antes de la gran conferencia <em>Sin Filtros 2026</em>, necesitamos buscar al Señor en oración unida, interceder por la juventud y pedirle que 'reinicie' (RESET) nuestros corazones en Su presencia. ¡Ven con el corazón expectante! 🙌✨";
     dateTimeText = "Sábado 22 Agosto, 2026 - 06:00 PM";
   } else if (isCena) {
-    eventSubtitle = "Pre-Registro: Cena de Jóvenes ICC";
-    eventNameText = "CENA DE JÓVENES ICC 2026";
-    welcomeText = "¡Hola <strong>" + data.firstName + "</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>Hemos recibido con éxito tu solicitud de pre-registro para la <strong>Cena de Jóvenes ICC 2026</strong>. 🎉<br><br>Te recordamos que esta actividad tendrá un costo. Una vez se abran las inscripciones formales, te notificaremos por correo electrónico y a través de nuestras redes sociales con los montos del evento y las instrucciones de pago para completar tu inscripción formal. ¡Asegura tu cupo temprano y acompáñanos a celebrar juntos este año de fe! 🍽️✨";
+    eventSubtitle = "Pre-Registro: Compartir de Jóvenes ICC";
+    eventNameText = "COMPARTIR DE JÓVENES ICC 2026";
+    welcomeText = "¡Hola <strong>" + data.firstName + "</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>Hemos recibido con éxito tu solicitud de pre-registro para el <strong>Compartir de Jóvenes ICC 2026</strong>. 🎉<br><br>Te recordamos que esta actividad tendrá un costo. Una vez se abran las inscripciones formales, te notificaremos por correo electrónico y a través de nuestras redes sociales con los montos del evento y las instrucciones de pago para completar tu inscripción formal. ¡Asegura tu cupo temprano y acompáñanos a celebrar juntos este año de fe! 🍽️✨";
     dateTimeText = "Sábado 5 Diciembre, 2026 - 07:00 PM";
     ticketLabelText = "Código de Pre-Reserva";
     buttonText = "Ver mi Pre-Registro en Línea";
@@ -913,7 +1091,7 @@ function enviarCorreoConfirmacion(data) {
 
   var senderName = "Sin Filtros 2026";
   if (isVigilia) senderName = "Media Vigilia RESET";
-  else if (isCena) senderName = "Cena de Jóvenes";
+  else if (isCena) senderName = "Compartir de Jóvenes";
   else if (isCampamento) senderName = "Campamento de Jóvenes";
 
   MailApp.sendEmail({
@@ -1058,7 +1236,9 @@ function getEmailTheme(isVigilia, activeThemeOverride) {
  * 4. FUNCIÓN AUXILIAR PARA FORZAR PERMISOS
  */
 function probarPermisos() {
-  MailApp.sendEmail(Session.getActiveUser().getEmail(), "Prueba de Permisos", "Si lees esto, los permisos están activos.");
+  var adminEmail = "kevito.valdez@gmail.com";
+  MailApp.sendEmail(adminEmail, "Prueba de Permisos - Jóvenes ICC", "Si lees esto, los permisos de envío de correo están 100% activos para la cuenta.");
+  SpreadsheetApp.getUi().alert("Prueba de permisos de correo enviada a " + adminEmail);
 }
 
 /**
@@ -1068,17 +1248,22 @@ function probarPermisos() {
 function onOpen() {
   var ui = SpreadsheetApp.getUi();
 
-  // Submenú de pruebas para Cena de Jóvenes 2026
+  // Submenú de pruebas para Compartir de Jóvenes 2026 (todos los envíos van directamente a kevito.valdez@gmail.com)
   var pruebasCenaMenu = ui.createMenu('Pruebas')
     .addItem('1. Enviar Prueba: Primer Envío (Inscripciones Abiertas)', 'enviarPruebaCenaPreRegistrados')
     .addItem('2. Enviar Prueba: Segundo Envío / Paso Final (Título Diferente)', 'enviarPruebaCenaSegundoMensaje')
     .addItem('3. Enviar Prueba: Confirmación de Nuevo Registro', 'enviarPruebaCenaNuevoRegistro')
+    .addItem('4. Enviar Prueba: Recordatorio de Pago (Antes del 30)', 'probarCorreoRecordatorioPago')
     .addSeparator()
+    .addItem('5. Probar Permisos de Correo', 'probarPermisos')
     .addItem('📊 Consultar correos restantes hoy', 'consultarCorreosRestantes');
 
-  // Menú principal de Cena de Jóvenes 2026
-  var cenaMenu = ui.createMenu('Cena de Jóvenes 2026')
+  // Menú principal de Compartir de Jóvenes 2026
+  var cenaMenu = ui.createMenu('Compartir de Jóvenes 2026')
     .addItem('1. Enviar Masivo: Info de Registro y Pago a Pre-Registrados', 'enviarMasivoCenaPreRegistrados')
+    .addItem('2. Enviar Recordatorio Masivo de Pago (Antes del 30)', 'enviarRecordatorioMasivoPago')
+    .addSeparator()
+    .addItem('🔢 Asignar códigos internos a inscritos sin código', 'asignarCodigosInternosFaltantes')
     .addSeparator()
     .addSubMenu(pruebasCenaMenu);
 
@@ -1086,13 +1271,16 @@ function onOpen() {
   ui.createMenu('OneTwentyOne - Admin')
     .addSubMenu(cenaMenu)
     .addSeparator()
+    .addItem('📢 Enviar Recordatorio Masivo de Pago (Antes del 30)', 'enviarRecordatorioMasivoPago')
+    .addItem('🔢 Asignar códigos internos a inscritos sin código', 'asignarCodigosInternosFaltantes')
+    .addItem('🏷️ Insertar notas de ayuda en cada columna', 'aplicarNotasExplicativasEncabezadosMenu')
+    .addSeparator()
     .addItem('📊 Consultar correos restantes hoy', 'consultarCorreosRestantes')
-    .addItem('⚙️ Probar permisos de correo', 'probarPermisos')
     .addToUi();
 }
 
 /**
- * Envía el correo de la Cena de Jóvenes 2026 ("Christmas x Grace") SIN boleto ni QR,
+ * Envía el correo del Compartir de Jóvenes 2026 ("Christmas x Grace") SIN boleto ni QR,
  * incluyendo el afiche oficial, costo de RD$ 350 p/p y cuentas bancarias de ICC
  * (omitiendo la cuenta de ahorros del Banco Popular).
  * 
@@ -1112,9 +1300,9 @@ function enviarCorreoRegistroCena(data, isPreRegistrado, isReenvio) {
 
   var subject = isPreRegistrado
     ? (esSegundoEnvio
-        ? "🎄 Paso Final: Confirma tu Registro Oficial en 1 Clic - Cena de Jóvenes 2026 (Christmas x Grace)"
-        : "🎄 ¡Inscripciones Abiertas! Confirma tu Registro Oficial en 1 Clic - Cena de Jóvenes 2026 (Christmas x Grace)")
-    : "🎄 ¡Registro Confirmado! - Cena de Jóvenes ICC 2026 (Christmas x Grace)";
+        ? "🎄 Paso Final: Confirma tu Registro Oficial en 1 Clic - Compartir de Jóvenes 2026 (Christmas x Grace)"
+        : "🎄 ¡Inscripciones Abiertas! Confirma tu Registro Oficial en 1 Clic - Compartir de Jóvenes 2026 (Christmas x Grace)")
+    : "🎄 ¡Registro Confirmado! - Compartir de Jóvenes ICC 2026 (Christmas x Grace)";
 
   var flyerUrl = "https://ministeriodejovenesicc.netlify.app/cena-jovenes-2026.jpeg";
 
@@ -1133,22 +1321,22 @@ function enviarCorreoRegistroCena(data, isPreRegistrado, isReenvio) {
   var registroUrl = isPreRegistrado ? prefillUrl : "https://ministeriodejovenesicc.netlify.app/registro?event=cena";
   var copiarDatosUrl = "https://ministeriodejovenesicc.netlify.app/registro?event=cena&copy=datos";
   var googleMapsUrl = "https://maps.app.goo.gl/Fu3FiZrv18pzMzdU6";
-  var mailtoSubject = encodeURIComponent("Comprobante de Pago - Cena de Jóvenes 2026 - " + fullName);
+  var mailtoSubject = encodeURIComponent("Comprobante de Pago - Compartir de Jóvenes 2026 - " + fullName);
   var mailtoBody = encodeURIComponent(
-    "Hola, bendiciones.\n\nAdjunto el comprobante de pago de la Cena de Jóvenes 2026 (\"Christmas x Grace\" - RD$ 350 p/p).\n\n• Participante: " + fullName + "\n• Actividad: Cena de Jóvenes ICC 2026\n• Monto: RD$ 350\n\n¡Muchas gracias!"
+    "Hola, bendiciones.\n\nAdjunto el comprobante de pago del Compartir de Jóvenes 2026 (\"Christmas x Grace\" - RD$ 350 p/p).\n\n• Participante: " + fullName + "\n• Actividad: Compartir de Jóvenes ICC 2026\n• Monto: RD$ 350\n\n¡Muchas gracias!"
   );
   var mailtoPagoUrl = "mailto:secretaria@convertidosacristo.org?subject=" + mailtoSubject + "&body=" + mailtoBody;
 
   var introHtml = isPreRegistrado
     ? (esSegundoEnvio
         ? `¡Hola <strong>${firstName}</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>
-           Te escribimos nuevamente para compartirte un <strong>enlace directo de confirmación en 1 solo clic</strong> para nuestra <strong>Cena de Jóvenes ICC 2026: "Christmas x Grace" (Siervos x Jotapece)</strong>. 🎉<br><br>
-           Como ya habías realizado tu Pre-Registro, tus datos están listos en la web para que puedas formalizar tu inscripción oficial sin tener que escribir nada manualmente. Te recordamos que <strong>esta cena NO requerirá boleto físico de entrada</strong>. A continuación puedes confirmar tu registro en 1 clic y ver las cuentas bancarias para tu pago:`
+           Te escribimos nuevamente para compartirte un <strong>enlace directo de confirmación en 1 solo clic</strong> para nuestro <strong>Compartir de Jóvenes ICC 2026: "Christmas x Grace" (Siervos x Jotapece)</strong>. 🎉<br><br>
+           Como ya habías realizado tu Pre-Registro, tus datos están listos en la web para que puedas formalizar tu inscripción oficial sin tener que escribir nada manualmente. Te recordamos que <strong>este compartir NO requerirá boleto físico de entrada</strong>. A continuación puedes confirmar tu registro en 1 clic y ver las cuentas bancarias para tu pago:`
         : `¡Hola <strong>${firstName}</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>
-           Te escribimos porque realizaste tu <strong>Pre-Registro</strong> para nuestra esperada <strong>Cena de Jóvenes ICC 2026: "Christmas x Grace" (Siervos x Jotapece)</strong>. 🎉<br><br>
-           ¡Ya están abiertas las inscripciones oficiales! Te informamos que <strong>esta cena NO requerirá ningún tipo de boleto o ticket de entrada</strong>. Para facilitarte todo, hemos preparado un enlace con tus datos listos para que confirmes tu registro en 1 solo clic. A continuación te compartimos toda la información necesaria, el costo oficial y las cuentas bancarias de la iglesia:`)
+           Te escribimos porque realizaste tu <strong>Pre-Registro</strong> para nuestro esperado <strong>Compartir de Jóvenes ICC 2026: "Christmas x Grace" (Siervos x Jotapece)</strong>. 🎉<br><br>
+           ¡Ya están abiertas las inscripciones oficiales! Te informamos que <strong>este compartir NO requerirá ningún tipo de boleto o ticket de entrada</strong>. Para facilitarte todo, hemos preparado un enlace con tus datos listos para que confirmes tu registro en 1 solo clic. A continuación te compartimos toda la información necesaria, el costo oficial y las cuentas bancarias de la iglesia:`)
     : `¡Hola <strong>${firstName}</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>
-       ¡Hemos recibido con éxito tu registro para nuestra <strong>Cena de Jóvenes ICC 2026: "Christmas x Grace" (Siervos x Jotapece)</strong>! 🎉<br><br>
+       ¡Hemos recibido con éxito tu registro para nuestro <strong>Compartir de Jóvenes ICC 2026: "Christmas x Grace" (Siervos x Jotapece)</strong>! 🎉<br><br>
        Te recordamos que <strong>esta actividad NO requiere ningún tipo de boleto o ticket de entrada</strong>; tus datos ya han quedado anotados en nuestra lista oficial de participantes.<br><br>
        A continuación te compartimos el resumen de la actividad y las cuentas bancarias oficiales de la iglesia para realizar tu pago:`;
 
@@ -1208,14 +1396,14 @@ function enviarCorreoRegistroCena(data, isPreRegistrado, isReenvio) {
                 <td align="center" style="padding-bottom: 24px; border-bottom: 1px solid #1f4731;">
                   <div style="color: #86efac; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px;">Siervos x Jotapece · Jóvenes ICC</div>
                   <div style="font-size: 26px; font-weight: 900; color: #ef4444; letter-spacing: -0.5px;">CHRISTMAS x GRACE</div>
-                  <div style="color: #d1fae5; font-size: 13px; margin-top: 4px; font-weight: 600;">Cena de Jóvenes 2026</div>
+                  <div style="color: #d1fae5; font-size: 13px; margin-top: 4px; font-weight: 600;">Compartir de Jóvenes 2026</div>
                 </td>
               </tr>
 
-              <!-- Flyer Oficial de la Cena de Jóvenes -->
+              <!-- Flyer Oficial del Compartir de Jóvenes -->
               <tr>
                 <td align="center" style="padding-top: 24px;">
-                  <img src="${flyerUrl}" alt="Cena de Jóvenes 2026 - Christmas x Grace" style="width: 100%; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #1f4731; display: block;" />
+                  <img src="${flyerUrl}" alt="Compartir de Jóvenes 2026 - Christmas x Grace" style="width: 100%; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #1f4731; display: block;" />
                 </td>
               </tr>
 
@@ -1336,7 +1524,7 @@ function enviarCorreoRegistroCena(data, isPreRegistrado, isReenvio) {
                           </tr>
                         </table>
 
-                        <span style="font-size: 12px; color: #a7f3d0; display: block; margin-bottom: 14px;">💡 <em>Sugerencia: En la descripción o concepto de la transferencia coloca <strong>"Cena Jóvenes - ${fullName}"</strong>.</em></span>
+                        <span style="font-size: 12px; color: #a7f3d0; display: block; margin-bottom: 14px;">💡 <em>Sugerencia: En la descripción o concepto de la transferencia coloca <strong>"Compartir Jóvenes - ${fullName}"</strong>.</em></span>
 
                         <!-- Botones para Copiar Datos en 1 Clic y Enviar Correo con el Pago -->
                         <table width="100%" border="0" cellspacing="0" cellpadding="0">
@@ -1365,7 +1553,7 @@ function enviarCorreoRegistroCena(data, isPreRegistrado, isReenvio) {
 
               <tr>
                 <td style="padding-top: 24px; font-size: 12px; color: #86efac; line-height: 1.5; border-top: 1px solid #1f4731; margin-top: 24px;">
-                  Si tienes alguna duda o consulta sobre la Cena de Jóvenes, escríbenos a nuestras cuentas de Instagram <a href="https://www.instagram.com/onetwentyoneicc" target="_blank" style="color: #ffffff; text-decoration: underline;">@onetwentyoneicc</a> o <a href="https://www.instagram.com/jovenes_icc" target="_blank" style="color: #ffffff; text-decoration: underline;">@jovenes_icc</a>.
+                  Si tienes alguna duda o consulta sobre el Compartir de Jóvenes, escríbenos a nuestras cuentas de Instagram <a href="https://www.instagram.com/onetwentyoneicc" target="_blank" style="color: #ffffff; text-decoration: underline;">@onetwentyoneicc</a> o <a href="https://www.instagram.com/jovenes_icc" target="_blank" style="color: #ffffff; text-decoration: underline;">@jovenes_icc</a>.
                 </td>
               </tr>
             </table>
@@ -1388,7 +1576,7 @@ function enviarCorreoRegistroCena(data, isPreRegistrado, isReenvio) {
     to: email,
     subject: subject,
     htmlBody: htmlBody,
-    name: "Cena de Jóvenes ICC"
+    name: "Compartir de Jóvenes ICC"
   });
 }
 
@@ -1449,7 +1637,7 @@ function enviarPruebaCenaNuevoRegistro() {
       church: "Iglesia De Convertidos a Cristo",
       ageGroup: "18-25"
     }, false);
-    SpreadsheetApp.getUi().alert("Correo de prueba (Nuevo Registro Cena de Jóvenes) enviado a " + adminEmail);
+    SpreadsheetApp.getUi().alert("Correo de prueba (Nuevo Registro Compartir de Jóvenes) enviado a " + adminEmail);
   } catch (e) {
     SpreadsheetApp.getUi().alert("Error al enviar prueba: " + e.toString());
   }
@@ -1457,7 +1645,7 @@ function enviarPruebaCenaNuevoRegistro() {
 
 /**
  * Botón / Función de envío masivo para todas las personas que ya hicieron el Pre-Registro
- * en la hoja "Cena de Jóvenes", enviándoles el botón de confirmación en 1 clic.
+ * en la hoja "Compartir de Jóvenes" (o "Cena de Jóvenes"), enviándoles el botón de confirmación en 1 clic.
  * 
  * • A quienes ya se les envió un primer mensaje: se les envía con el título actualizado ("🎄 Paso Final: Confirma tu Registro Oficial en 1 Clic").
  * • A quienes no han recibido mensaje aún: se les envía con el título de apertura oficial ("🎄 ¡Inscripciones Abiertas! Confirma tu Registro Oficial en 1 Clic").
@@ -1465,8 +1653,8 @@ function enviarPruebaCenaNuevoRegistro() {
 function enviarMasivoCenaPreRegistrados() {
   var ui = SpreadsheetApp.getUi();
   var response = ui.alert(
-    'Confirmación de envío masivo - Cena de Jóvenes 2026',
-    'Se enviará el correo con el botón de confirmación en 1 clic a los pre-registrados en la hoja "Cena de Jóvenes":\n\n' +
+    'Confirmación de envío masivo - Compartir de Jóvenes 2026',
+    'Se enviará el correo con el botón de confirmación en 1 clic a los pre-registrados en la hoja "Compartir de Jóvenes":\n\n' +
     '• A quienes ya se les envió un primer mensaje: recibirán el correo con el título actualizado ("🎄 Paso Final: Confirma tu Registro Oficial en 1 Clic").\n' +
     '• A los nuevos pre-registrados: recibirán el correo de apertura ("🎄 ¡Inscripciones Abiertas! Confirma tu Registro Oficial en 1 Clic").\n\n' +
     '¿Deseas continuar con el envío?',
@@ -1477,9 +1665,10 @@ function enviarMasivoCenaPreRegistrados() {
     return;
   }
 
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes");
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Compartir de Jóvenes") || 
+              SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes");
   if (!sheet) {
-    ui.alert("Error", "No se encontró la hoja 'Cena de Jóvenes'.", ui.ButtonSet.OK);
+    ui.alert("Error", "No se encontró la hoja 'Compartir de Jóvenes' ni 'Cena de Jóvenes'.", ui.ButtonSet.OK);
     return;
   }
 
@@ -1525,7 +1714,7 @@ function enviarMasivoCenaPreRegistrados() {
 
         Utilities.sleep(150); // Pausa prudente para respetar cuota de Apps Script
       } catch (e) {
-        console.error("Error enviando correo de Cena a " + email + ": " + e.toString());
+        console.error("Error enviando correo de Compartir a " + email + ": " + e.toString());
       }
     }
   }
@@ -1567,4 +1756,618 @@ function mostrarCuotaRestante() {
 // Función auxiliar de compatibilidad para pre-ordenes pasadas
 function enviarCorreoPreordenComida(data) {
   console.log("enviarCorreoPreordenComida omitido (actividad pasada).");
+}
+
+/**
+ * =========================================================================
+ * 7. SISTEMA DE RECORDATORIO DE PAGO & VALIDACIÓN (LÍMITE: 30 DE NOVIEMBRE)
+ * =========================================================================
+ */
+
+/**
+ * Convierte un número de columna 1-indexed (1 = A, 12 = L, 26 = Z, etc.) a su letra correspondiente.
+ */
+function obtenerLetraColumna(columnNumber) {
+  var temp, letter = '';
+  while (columnNumber > 0) {
+    temp = (columnNumber - 1) % 26;
+    letter = String.fromCharCode(temp + 65) + letter;
+    columnNumber = Math.floor((columnNumber - temp - 1) / 26);
+  }
+  return letter;
+}
+
+/**
+ * Asegura la existencia de las columnas de control de pago en la hoja especificada.
+ * Si no existen, las añade como encabezados preservando el orden y los datos existentes.
+ * 
+ * Columnas de control aseguradas:
+ * 1. "Pagó / Pago Validado": Columna dedicada para marcar manualmente (ej. "Sí" o "Validado").
+ *    Se ubica preferiblemente en la Columna L (Columna 12).
+ * 2. "Estado Pago / Reporte": Columna donde se registra el reporte del usuario.
+ * 3. "Recordatorio Pago Enviado": Registro de fecha/hora de envío antispam.
+ * 
+ * Retorna los índices (1-based para Range de Sheets) y sus letras correspondientes.
+ */
+function asegurarColumnasSeguimientoPago(sheet) {
+  var lastCol = Math.max(sheet.getLastColumn() || 1, 14);
+  var rangeValues = sheet.getRange(1, 1, 1, lastCol).getValues();
+  var headers = rangeValues[0] || [];
+  
+  var colPagoValidado = -1;
+  var colEstadoPago = -1;
+  var colRecordatorioEnvio = -1;
+  
+  for (var c = 0; c < headers.length; c++) {
+    var h = String(headers[c] || "").trim().toLowerCase();
+    if (h === "pagó / pago validado" || h === "pago validado" || h === "pagó" || h === "pago confirmado" || h === "pago verificado" || h === "validado") {
+      colPagoValidado = c + 1;
+    }
+    if (h === "estado pago / reporte" || h === "estado pago" || h === "estado de pago" || h === "reporte pago") {
+      colEstadoPago = c + 1;
+    }
+    if (h === "recordatorio pago enviado" || h === "recordatorio pago" || h === "recordatorio enviado") {
+      colRecordatorioEnvio = c + 1;
+    }
+  }
+  
+  // 1. Columna "Pagó / Pago Validado": Verificar si Columna L (12) está disponible
+  if (colPagoValidado === -1) {
+    var headerL = (headers.length >= 12) ? String(headers[11] || "").trim() : "";
+    var isHeaderLSystem = headerL.toLowerCase().indexOf("total") !== -1 || headerL.toLowerCase().indexOf("artículo") !== -1;
+    
+    if (!isHeaderLSystem && (headerL === "" || headerL.toLowerCase().indexOf("pago") !== -1 || headerL.toLowerCase().indexOf("validado") !== -1)) {
+      colPagoValidado = 12; // Columna L exacta
+    } else {
+      colPagoValidado = sheet.getLastColumn() + 1;
+    }
+    
+    sheet.getRange(1, colPagoValidado).setValue("Pagó / Pago Validado");
+    sheet.getRange(1, colPagoValidado).setFontWeight("bold");
+    sheet.getRange(1, colPagoValidado).setBackground("#bbf7d0"); // Verde menta suave
+    sheet.getRange(1, colPagoValidado).setHorizontalAlignment("center");
+  }
+  
+  // Refrescar lectura de encabezados
+  lastCol = Math.max(sheet.getLastColumn() || 1, 14);
+  headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0] || [];
+  
+  // 2. Columna "Estado Pago / Reporte"
+  if (colEstadoPago === -1) {
+    colEstadoPago = sheet.getLastColumn() + 1;
+    sheet.getRange(1, colEstadoPago).setValue("Estado Pago / Reporte");
+    sheet.getRange(1, colEstadoPago).setFontWeight("bold");
+    sheet.getRange(1, colEstadoPago).setBackground("#fef08a"); // Amarillo tenue
+    sheet.getRange(1, colEstadoPago).setHorizontalAlignment("center");
+  }
+  
+  // 3. Columna "Recordatorio Pago Enviado"
+  if (colRecordatorioEnvio === -1) {
+    colRecordatorioEnvio = sheet.getLastColumn() + 1;
+    sheet.getRange(1, colRecordatorioEnvio).setValue("Recordatorio Pago Enviado");
+    sheet.getRange(1, colRecordatorioEnvio).setFontWeight("bold");
+    sheet.getRange(1, colRecordatorioEnvio).setBackground("#e0e7ff"); // Azul tenue
+    sheet.getRange(1, colRecordatorioEnvio).setHorizontalAlignment("center");
+  }
+
+  // Insertar o actualizar notas explicativas (tooltips) en los encabezados
+  try {
+    aplicarNotasExplicativasEncabezados(sheet);
+  } catch (errNotas) {
+    console.warn("No se pudieron insertar las notas explicativas: " + errNotas.toString());
+  }
+  
+  return {
+    colPagoValidado: colPagoValidado,
+    colEstadoPago: colEstadoPago,
+    colRecordatorioEnvio: colRecordatorioEnvio,
+    letraPagoValidado: obtenerLetraColumna(colPagoValidado),
+    letraEstadoPago: obtenerLetraColumna(colEstadoPago),
+    letraRecordatorioEnvio: obtenerLetraColumna(colRecordatorioEnvio)
+  };
+}
+
+/**
+ * Agrega notas explicativas interactivas (tooltips de Google Sheets) a cada uno de los encabezados
+ * de la fila 1 para documentar qué tipo de dato y qué valores exactos deben colocarse en cada columna.
+ */
+function aplicarNotasExplicativasEncabezados(sheet) {
+  var targetSheet = sheet || SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes") || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  if (!targetSheet) return;
+
+  var lastCol = targetSheet.getLastColumn() || 1;
+  var headers = targetSheet.getRange(1, 1, 1, lastCol).getValues()[0] || [];
+
+  var notasPorColumna = {
+    "fecha": "📅 COLUMNA A: Fecha de Registro\n• Tipo: Texto / Fecha (dd/MM/yyyy)\n• Valores esperados: Fecha del registro en formato día/mes/año\n• Ejemplo: 27/11/2026\n• Origen: Generado automáticamente por el formulario web al momento de registrarse.",
+    
+    "hora": "⏰ COLUMNA B: Hora de Registro\n• Tipo: Texto / Hora (hh:mm:ss a)\n• Valores esperados: Hora con indicador AM/PM\n• Ejemplo: 07:15:30 PM\n• Origen: Generado automáticamente en el huso horario local de República Dominicana.",
+    
+    "código de boleto": "🎫 COLUMNA C: Código de Boleto / Cupo\n• Tipo: Texto alfanumérico único\n• Valores esperados: Prefijo del evento + número de 4 dígitos\n• Ejemplo: 121-CENA-4892 (o REGISTRO-CENA)\n• Origen: Identificador único asignado al asistente. Se utiliza en el enlace personalizado de reporte (?code=...) y para control interno.",
+    
+    "nombre": "👤 COLUMNA D: Nombre(s)\n• Tipo: Texto\n• Valores esperados: Primer nombre o nombres completos del participante\n• Ejemplo: Juan Carlos\n• Origen: Completado por el usuario en el formulario web.",
+    
+    "apellido": "👤 COLUMNA E: Apellido(s)\n• Tipo: Texto\n• Valores esperados: Apellido(s) del participante\n• Ejemplo: Pérez Rodríguez\n• Origen: Completado por el usuario en el formulario web.",
+    
+    "correo": "✉️ COLUMNA F: Correo Electrónico\n• Tipo: Texto / Email\n• Valores esperados: Dirección de correo válida (con @ y dominio)\n• Ejemplo: participante@gmail.com\n• Origen: Se usa para enviar el correo de apertura de inscripciones, enlace de 1 clic y recordatorio de pago.",
+    
+    "teléfono": "📱 COLUMNA G: Teléfono / WhatsApp\n• Tipo: Texto / Teléfono\n• Valores esperados: Número de teléfono a 10 dígitos\n• Ejemplo: (809) 555-0123\n• Origen: Número de contacto para soporte o WhatsApp del ministerio.",
+    
+    "iglesia": "⛪ COLUMNA H: Iglesia de Origen\n• Tipo: Texto\n• Valores esperados: 'Iglesia De Convertidos a Cristo', 'Invitado' o congregación escrita por el usuario\n• Ejemplo: Iglesia De Convertidos a Cristo\n• Origen: Selección del asistente en el formulario de inscripción.",
+    
+    "rango de edad": "🎂 COLUMNA I: Rango de Edad\n• Tipo: Texto\n• Valores esperados: Rango seleccionado ('Menor de 18', '18 a 25', '26 a 35', 'Más de 35')\n• Ejemplo: 18 a 25\n• Origen: Clasificación etaria para logística de la actividad.",
+    
+    "nombre del evento": "🎉 COLUMNA J: Nombre de la Actividad\n• Tipo: Texto\n• Valores esperados: Nombre oficial del evento\n• Ejemplo: Cena de Jóvenes ICC 2026\n• Origen: Parámetro del evento asignado desde la plataforma web.",
+    
+    "estado de notificación": "📨 COLUMNA K: Estado de Notificaciones Web\n• Tipo: Texto de Sistema (Historial)\n• Valores esperados:\n  - Info 1-Clic Enviada (1er Mensaje - [fecha])\n  - Info 1-Clic Enviada (2do Mensaje - [fecha])\n  - Registro Confirmado (1-Clic - [fecha])\n  - Registro Directo Enviado\n• Origen: Registra automáticamente qué comunicaciones de apertura o confirmación ha recibido el usuario.",
+    
+    "pagó / pago validado": "✅ COLUMNA L: Control de Pago Validado por el Equipo\n• Tipo: Texto (USO MANUAL ADMINISTRATIVO)\n• Valores recomendados: 'Sí' / 'Validado' / 'Confirmado' / 'No' (o dejar vacío mientras no se valide)\n• Ejemplo: Sí\n• USO PRINCIPAL:\n  Escribe 'Sí' cuando hayas comprobado el depósito o transferencia en la cuenta del banco de ICC.\n  ⭐ EFECTO: Al escribir 'Sí', el participante queda EXCLUIDO AUTOMÁTICAMENTE de cualquier correo de recordatorio de cobro.",
+    
+    "estado pago / reporte": "🔔 COLUMNA M: Reporte del Usuario en la Web\n• Tipo: Texto de Sistema (Generado automáticamente)\n• Valores esperados:\n  - PAGO REPORTADO POR USUARIO (Pendiente validar) [dd/MM/yyyy hh:mm a]\n  - Vacío si el participante aún no ha notificado nada\n• Origen: Se actualiza en 1 clic cuando el participante presiona 'Sí, ya realicé mi pago' en la web /reportar-pago.",
+    
+    "recordatorio pago enviado": "📢 COLUMNA N: Control de Envío de Recordatorios\n• Tipo: Texto de Sistema (Generado automáticamente)\n• Valores esperados:\n  - Enviado (dd/MM/yyyy hh:mm a)\n  - Vacío si aún no se le ha enviado este recordatorio\n• Origen: Marca antispam que coloca la función 'Enviar Recordatorio Masivo de Pago' para no reenviar correos duplicados."
+  };
+
+  for (var c = 0; c < headers.length; c++) {
+    var headerStr = String(headers[c] || "").trim().toLowerCase();
+    var notaEncontrada = null;
+
+    for (var key in notasPorColumna) {
+      if (headerStr === key || headerStr.indexOf(key) !== -1 || key.indexOf(headerStr) !== -1) {
+        notaEncontrada = notasPorColumna[key];
+        break;
+      }
+    }
+
+    if (notaEncontrada) {
+      targetSheet.getRange(1, c + 1).setNote(notaEncontrada);
+    }
+  }
+}
+
+/**
+ * Función accionable desde el menú para insertar o refrescar las notas de ayuda en la hoja actual.
+ */
+function aplicarNotasExplicativasEncabezadosMenu() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Compartir de Jóvenes") || 
+              SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes") || 
+              SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  asegurarColumnasSeguimientoPago(sheet);
+  aplicarNotasExplicativasEncabezados(sheet);
+  SpreadsheetApp.getUi().alert(
+    "Notas de Ayuda Agregadas",
+    "Se han insertado notas explicativas en cada uno de los encabezados de la fila 1 en la hoja \"" + sheet.getName() + "\".\n\n" +
+    "Coloca el cursor del mouse sobre cada celda de encabezado para ver el tipo de dato, valores válidos y descripción.",
+    SpreadsheetApp.getUi().ButtonSet.OK
+  );
+}
+
+// Alias de soporte para compatibilidad y auto-inicialización
+function inicializarEncabezadosSiEsNecesario(sheet) {
+  var targetSheet = sheet || 
+                    SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Compartir de Jóvenes") || 
+                    SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes") || 
+                    SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  return asegurarColumnasSeguimientoPago(targetSheet);
+}
+
+/**
+ * 8. ASIGNAR CÓDIGOS INTERNOS A INSCRITOS EXISTENTES
+ * Recorre la hoja de registros (ej. "Compartir de Jóvenes") y asigna un código único
+ * con formato 121-CENA-XXXX a todas las filas que no tengan código o tengan "REGISTRO-CENA".
+ * Permite que los enlaces personalizados y la validación de pagos funcionen de inmediato.
+ */
+function asignarCodigosInternosFaltantes() {
+  var ui = SpreadsheetApp.getUi();
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Compartir de Jóvenes") || 
+              SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes") || 
+              SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  
+  if (!sheet) {
+    ui.alert("Error", "No se encontró la hoja de registros de Compartir de Jóvenes.", ui.ButtonSet.OK);
+    return;
+  }
+
+  var data = sheet.getDataRange().getValues();
+  if (data.length <= 1) {
+    ui.alert("Hoja sin registros", "No se encontraron filas de participantes en la hoja \"" + sheet.getName() + "\".", ui.ButtonSet.OK);
+    return;
+  }
+
+  // Colección de códigos existentes para garantizar que cada uno sea estrictamente único
+  var codigosExistentes = {};
+  for (var i = 1; i < data.length; i++) {
+    var c = String(data[i][2] || "").trim().toUpperCase();
+    if (c && c !== "REGISTRO-CENA") {
+      codigosExistentes[c] = true;
+    }
+  }
+
+  var asignados = 0;
+
+  for (var r = 1; r < data.length; r++) {
+    var codeVal = String(data[r][2] || "").trim().toUpperCase();
+    var emailVal = String(data[r][5] || "").trim();
+    var nombreVal = String(data[r][3] || "").trim();
+
+    // Si la fila tiene participante pero no tiene código único válido
+    var necesitaCodigo = (codeVal === "" || codeVal === "REGISTRO-CENA" || codeVal.indexOf("121-") === -1) && (emailVal !== "" || nombreVal !== "");
+
+    if (necesitaCodigo) {
+      var nuevoCodigo = "";
+      do {
+        var randNum = Math.floor(1000 + Math.random() * 9000);
+        nuevoCodigo = "121-CENA-" + randNum;
+      } while (codigosExistentes[nuevoCodigo]);
+
+      codigosExistentes[nuevoCodigo] = true;
+      sheet.getRange(r + 1, 3).setValue(nuevoCodigo);
+      asignados++;
+    }
+  }
+
+  SpreadsheetApp.flush();
+
+  ui.alert(
+    "Códigos Internos Asignados",
+    "Se revisaron todas las filas de la hoja \"" + sheet.getName() + "\".\n\n" +
+    "• Nuevos códigos únicos asignados: " + asignados + "\n\n" +
+    "Ahora todos los participantes tienen su código asignado en la Columna C (121-CENA-XXXX) para reportar su pago sin problemas.",
+    ui.ButtonSet.OK
+  );
+}
+
+/**
+ * Envía un correo de prueba del Recordatorio de Pago directamente a kevito.valdez@gmail.com
+ */
+function probarCorreoRecordatorioPago() {
+  var adminEmail = "kevito.valdez@gmail.com";
+  try {
+    enviarCorreoRecordatorioPago({
+      email: adminEmail,
+      firstName: "Kevin (Prueba Pago)",
+      lastName: "Valdez",
+      ticketCode: "121-CENA-7777"
+    });
+    
+    SpreadsheetApp.getUi().alert("✅ Correo de prueba de Recordatorio de Pago enviado con éxito a:\n" + adminEmail);
+  } catch (e) {
+    SpreadsheetApp.getUi().alert("Error al enviar correo de prueba: " + e.toString());
+  }
+}
+
+/**
+ * Envía el recordatorio masivo de pago a todos los inscritos pendientes antes del 30 de noviembre.
+ * - Verifica cuota diaria disponible con MailApp.getRemainingDailyQuota().
+ * - Solicita confirmación previa mediante ventana modal.
+ * - Filtra a quienes tengan email válido, no figuren como pagados y no hayan recibido ya este recordatorio.
+ */
+function enviarRecordatorioMasivoPago() {
+  var ui = SpreadsheetApp.getUi();
+  var cuota = MailApp.getRemainingDailyQuota();
+  
+  if (cuota <= 0) {
+    ui.alert("Cuota Agotada", "Has alcanzado el límite diario de correos de Google. Espera a que se reinicie tu cuota en 24 horas.", ui.ButtonSet.OK);
+    return;
+  }
+  
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Compartir de Jóvenes") || 
+              SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes") || 
+              SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Conferencia") || 
+              SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+              
+  if (!sheet) {
+    ui.alert("Error", "No se encontró la hoja de registros del Compartir de Jóvenes.", ui.ButtonSet.OK);
+    return;
+  }
+  
+  var cols = asegurarColumnasSeguimientoPago(sheet);
+  var data = sheet.getDataRange().getValues();
+  
+  var pendientes = [];
+  
+  for (var i = 1; i < data.length; i++) {
+    var ticketCode = data[i][2] ? String(data[i][2]).trim() : "";
+    var firstName = data[i][3] ? String(data[i][3]).trim() : "";
+    var lastName = data[i][4] ? String(data[i][4]).trim() : "";
+    var email = data[i][5] ? String(data[i][5]).trim() : "";
+    var phone = data[i][6] ? String(data[i][6]).trim() : "";
+    var valorPagoValidado = (cols.colPagoValidado > 0 && data[i][cols.colPagoValidado - 1]) 
+      ? String(data[i][cols.colPagoValidado - 1]).trim().toUpperCase() : "";
+    var estadoPago = data[i][cols.colEstadoPago - 1] ? String(data[i][cols.colEstadoPago - 1]).trim() : "";
+    var recordatorioEnviado = data[i][cols.colRecordatorioEnvio - 1] ? String(data[i][cols.colRecordatorioEnvio - 1]).trim() : "";
+    
+    // 1. Validar correo electrónico
+    if (!email || email.indexOf("@") === -1) continue;
+    
+    // 2. Verificar si ya está marcado como pagado/validado por los administradores o si ya reportó su pago
+    var estadoPagoUpper = estadoPago.toUpperCase();
+    var yaPagado = valorPagoValidado === "SI" || 
+                   valorPagoValidado === "SÍ" || 
+                   valorPagoValidado.indexOf("PAGADO") !== -1 || 
+                   valorPagoValidado.indexOf("VALIDADO") !== -1 || 
+                   valorPagoValidado.indexOf("CONFIRMADO") !== -1 ||
+                   estadoPagoUpper.indexOf("PAGADO") !== -1 || 
+                   estadoPagoUpper.indexOf("VALIDADO") !== -1 || 
+                   estadoPagoUpper.indexOf("CONFIRMADO") !== -1 ||
+                   estadoPagoUpper.indexOf("COMPLETO") !== -1 ||
+                   estadoPagoUpper.indexOf("REPORTADO") !== -1;
+    if (yaPagado) continue;
+    
+    // 3. Verificar si ya se le envió este recordatorio de pago
+    var yaEnviado = recordatorioEnviado !== "" && recordatorioEnviado.toUpperCase().indexOf("ENVIADO") !== -1;
+    if (yaEnviado) continue;
+    
+    // Si no tiene código de boleto o es un placeholder genérico, generamos uno único
+    var finalCode = ticketCode;
+    var necesitaActualizarCodigo = false;
+    if (!finalCode || finalCode === "" || finalCode === "REGISTRO-CENA") {
+      var rand = Math.floor(1000 + Math.random() * 9000);
+      finalCode = "121-CENA-" + rand;
+      necesitaActualizarCodigo = true;
+    }
+    
+    pendientes.push({
+      rowIndex: i + 1,
+      ticketCode: finalCode,
+      necesitaActualizarCodigo: necesitaActualizarCodigo,
+      firstName: firstName || "Joven",
+      lastName: lastName,
+      email: email,
+      phone: phone
+    });
+  }
+  
+  if (pendientes.length === 0) {
+    ui.alert(
+      "Todo al día",
+      "No hay participantes pendientes de recordatorio de pago en \"" + sheet.getName() + "\".\n\n" +
+      "Todos los registrados tienen su pago validado, ya recibieron el recordatorio o no tienen correo válido.",
+      ui.ButtonSet.OK
+    );
+    return;
+  }
+  
+  var confirmMsg = "📢 RECORDATORIO MASIVO DE PAGO (Fecha límite: Antes del 30 de Noviembre)\n\n" +
+                   "• Participantes pendientes a notificar: " + pendientes.length + "\n" +
+                   "• Cuota de correos disponibles hoy: " + cuota + "\n" +
+                   "• Hoja seleccionada: \"" + sheet.getName() + "\"\n\n" +
+                   "A cada uno se le enviará un correo cordial recordando la fecha límite, con las cuentas bancarias y un botón destacado para reportar su pago si ya lo realizaron.\n\n" +
+                   "¿Deseas iniciar el envío ahora?";
+                   
+  var confirm = ui.alert("Confirmación de Envío Masivo", confirmMsg, ui.ButtonSet.YES_NO);
+  if (confirm !== ui.Button.YES) return;
+  
+  var enviados = 0;
+  var errores = 0;
+  
+  for (var p = 0; p < pendientes.length; p++) {
+    // Detener el envío limpiamente si se alcanza el límite de la cuota diaria
+    if (MailApp.getRemainingDailyQuota() <= 2) {
+      console.warn("Límite de cuota diaria alcanzado (<= 2). Deteniendo envío masivo para resguardar la cuenta.");
+      break;
+    }
+
+    var item = pendientes[p];
+    try {
+      enviarCorreoRecordatorioPago({
+        email: item.email,
+        firstName: item.firstName,
+        lastName: item.lastName,
+        ticketCode: item.ticketCode
+      });
+      
+      var nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "dd/MM/yyyy hh:mm a");
+      sheet.getRange(item.rowIndex, cols.colRecordatorioEnvio).setValue("Enviado (" + nowStr + ")");
+      
+      if (item.necesitaActualizarCodigo) {
+        sheet.getRange(item.rowIndex, 3).setValue(item.ticketCode);
+      }
+      
+      enviados++;
+      Utilities.sleep(150); // Pausa prudente para respetar cuota
+    } catch (e) {
+      errores++;
+      console.error("Error enviando recordatorio a " + item.email + ": " + e.toString());
+    }
+  }
+  
+  SpreadsheetApp.flush();
+  
+  ui.alert(
+    "Envío Masivo Completado",
+    "Resumen del proceso:\n\n" +
+    "• Correos enviados con éxito: " + enviados + "\n" +
+    "• Errores: " + errores + "\n" +
+    "• Cuota restante hoy: " + MailApp.getRemainingDailyQuota(),
+    ui.ButtonSet.OK
+  );
+}
+
+/**
+ * Plantilla HTML de Correo para el Recordatorio de Pago.
+ * Tono cercano, claro y cordial con fecha límite antes del 30 de noviembre.
+ * Incluye cuentas bancarias de ICC y botón destacado para notificar pago realizado:
+ * https://ministeriodejovenesicc.netlify.app/reportar-pago?code=${ticketCode}
+ */
+function enviarCorreoRecordatorioPago(data) {
+  var email = data.email;
+  var firstName = data.firstName || "Joven";
+  var lastName = data.lastName || "";
+  var fullName = (firstName + " " + lastName).trim();
+  var ticketCode = data.ticketCode || "121-CENA-0000";
+  
+  var subject = "🔔 Recordatorio Importante: Pago de Inscripción - Compartir de Jóvenes 2026 (Christmas x Grace)";
+  var reportPaymentUrl = "https://ministeriodejovenesicc.netlify.app/reportar-pago?code=" + encodeURIComponent(ticketCode);
+  var flyerUrl = "https://ministeriodejovenesicc.netlify.app/cena-jovenes-2026.jpeg";
+  var copiarDatosUrl = "https://ministeriodejovenesicc.netlify.app/registro?event=cena&copy=datos";
+  
+  var mailtoSubject = encodeURIComponent("Comprobante de Pago - Compartir de Jóvenes 2026 - " + fullName + " (" + ticketCode + ")");
+  var mailtoBody = encodeURIComponent(
+    "Hola, bendiciones.\n\nAdjunto mi comprobante de pago para el Compartir de Jóvenes 2026 (\"Christmas x Grace\" - RD$ 350 p/p).\n\n• Participante: " + fullName + "\n• Código de Boleto: " + ticketCode + "\n• Monto: RD$ 350\n\n¡Muchas gracias!"
+  );
+  var mailtoPagoUrl = "mailto:secretaria@convertidosacristo.org?subject=" + mailtoSubject + "&body=" + mailtoBody;
+
+  var htmlBody = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body style="background-color: #07140d; color: #ffffff; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #07140d; padding: 36px 16px;">
+        <tr>
+          <td align="center">
+            <table width="100%" max-width="540" border="0" cellspacing="0" cellpadding="0" style="max-width: 540px; background-color: #0d2116; border: 1px solid #1f4731; border-radius: 16px; padding: 28px; text-align: left;">
+              
+              <!-- Encabezado -->
+              <tr>
+                <td align="center" style="padding-bottom: 20px; border-bottom: 1px solid #1f4731;">
+                  <div style="color: #86efac; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; font-weight: 700;">
+                    Siervos x Jotapece · Jóvenes ICC
+                  </div>
+                  <div style="font-size: 24px; font-weight: 900; color: #ef4444; letter-spacing: -0.5px;">
+                    CHRISTMAS x GRACE
+                  </div>
+                  <div style="color: #d1fae5; font-size: 13px; margin-top: 4px; font-weight: 600;">
+                    Compartir de Jóvenes 2026 &mdash; Recordatorio de Pago
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Flyer Oficial -->
+              <tr>
+                <td align="center" style="padding-top: 20px;">
+                  <img src="${flyerUrl}" alt="Compartir de Jóvenes 2026" style="width: 100%; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #1f4731; display: block;" />
+                </td>
+              </tr>
+
+              <!-- Mensaje Personalizado y Cercano -->
+              <tr>
+                <td style="font-size: 15px; color: #e5e7eb; line-height: 1.6; padding: 22px 0 16px 0;">
+                  ¡Hola <strong>${firstName}</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>
+                  Te escribimos con mucha alegría porque estamos a pocos días de celebrar juntos nuestro esperado <strong>Compartir de Jóvenes ICC 2026: "Christmas x Grace"</strong> este <strong>sábado 05 de diciembre a las 07:00 PM</strong>. 🎉<br><br>
+                  Queremos recordarte de manera especial que la <strong>fecha límite de pago es antes del 30 de noviembre</strong>. Para garantizar la reserva de tu espacio, la logística del evento y el compartir, necesitamos que todos los cupos queden confirmados antes de esta fecha.
+                </td>
+              </tr>
+
+              <!-- CAJA DESTACADA: SI YA REALIZASTE TU PAGO -->
+              <tr>
+                <td style="padding: 10px 0 22px 0;">
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #122c1e; border: 2px solid #22c55e; border-radius: 14px; padding: 22px; text-align: center;">
+                    <tr>
+                      <td align="center">
+                        <div style="color: #86efac; font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 800; margin-bottom: 6px;">
+                          ✨ ¿YA REALIZASTE TU PAGO?
+                        </div>
+                        <div style="color: #ffffff; font-size: 17px; font-weight: 900; margin-bottom: 8px;">
+                          ¡Aún estamos validando comprobantes!
+                        </div>
+                        <div style="color: #d1fae5; font-size: 13px; line-height: 1.55; margin-bottom: 18px; max-width: 450px;">
+                          Si ya hiciste tu transferencia o depósito y enviaste tu comprobante, <strong>puedes ignorar este cobro</strong>. Por favor, pulsa el botón de abajo para notificarnos en 1 solo clic y resguardar tu lugar mientras auditamos los comprobantes bancarios:
+                        </div>
+                        <a href="${reportPaymentUrl}" target="_blank" style="background-color: #16a34a; color: #ffffff; display: inline-block; padding: 15px 32px; font-weight: 900; border-radius: 50px; text-decoration: none; font-size: 15px; letter-spacing: 0.3px; box-shadow: 0 4px 16px rgba(22, 163, 74, 0.45);">
+                          ✅ Ya realicé mi pago / Notificar aquí
+                        </a>
+                        <div style="color: #9ca3af; font-size: 11.5px; margin-top: 10px;">
+                          Tu código de registro: <strong style="color: #fde047; font-family: monospace;">${ticketCode}</strong>
+                        </div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Cuentas Bancarias Oficiales de ICC -->
+              <tr>
+                <td style="padding-top: 8px;">
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #141816; border: 1px dashed #ef4444; border-radius: 12px; padding: 20px;">
+                    <tr>
+                      <td style="font-size: 14px; font-weight: 800; color: #fca5a5; padding-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px;">
+                        🏦 Cuentas Oficiales para Transferencia (RD$ 350 p/p)
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 13px; color: #e5e7eb; line-height: 1.6;">
+                        Si aún no has realizado tu pago, puedes depositar o transferir <strong>RD$ 350 por persona</strong> a cualquiera de las cuentas de la <strong>Iglesia de Convertidos a Cristo (ICC)</strong>:<br><br>
+
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 12px;">
+                          <tr>
+                            <td style="background-color: #0b1610; border: 1px solid #264a36; border-radius: 8px; padding: 10px 12px;">
+                              <div style="font-size: 11px; color: #9ca3af;">Banreservas (Cuenta Corriente)</div>
+                              <div style="font-size: 16px; font-weight: 800; color: #fde047; font-family: monospace;">0102401330</div>
+                            </td>
+                          </tr>
+                          <tr><td style="height: 8px;"></td></tr>
+                          <tr>
+                            <td style="background-color: #0b1610; border: 1px solid #264a36; border-radius: 8px; padding: 10px 12px;">
+                              <div style="font-size: 11px; color: #9ca3af;">Banco Popular (Cuenta Corriente RD$)</div>
+                              <div style="font-size: 16px; font-weight: 800; color: #fde047; font-family: monospace;">805943297</div>
+                            </td>
+                          </tr>
+                          <tr><td style="height: 8px;"></td></tr>
+                          <tr>
+                            <td style="background-color: #0b1610; border: 1px solid #264a36; border-radius: 8px; padding: 10px 12px;">
+                              <div style="font-size: 11px; color: #9ca3af;">RNC ICC (Iglesia de Convertidos a Cristo)</div>
+                              <div style="font-size: 15px; font-weight: 800; color: #fde047; font-family: monospace;">424-00200-2</div>
+                            </td>
+                          </tr>
+                          <tr><td style="height: 8px;"></td></tr>
+                          <tr>
+                            <td style="background-color: #0b1610; border: 1px solid #264a36; border-radius: 8px; padding: 10px 12px;">
+                              <div style="font-size: 11px; color: #9ca3af;">Correo para enviar comprobante de pago</div>
+                              <div style="font-size: 14px; font-weight: 800; color: #86efac; font-family: monospace;">secretaria@convertidosacristo.org</div>
+                            </td>
+                          </tr>
+                        </table>
+
+                        <span style="font-size: 12px; color: #a7f3d0; display: block; margin-bottom: 14px;">
+                          💡 <em>Concepto de transferencia: <strong>"Compartir Jóvenes - ${fullName} - ${ticketCode}"</strong></em>
+                        </span>
+
+                        <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                          <tr>
+                            <td align="center" style="padding-bottom: 10px;">
+                              <a href="${copiarDatosUrl}" target="_blank" style="background-color: #eab308; color: #000000; display: block; padding: 12px 18px; font-weight: 800; border-radius: 10px; text-decoration: none; font-size: 13px; text-align: center;">
+                                📋 Copiar Cuentas y RNC en la Web
+                              </a>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td align="center">
+                              <a href="${mailtoPagoUrl}" style="background-color: #16a34a; color: #ffffff; display: block; padding: 12px 18px; font-weight: 800; border-radius: 10px; text-decoration: none; font-size: 13px; text-align: center;">
+                                📧 Enviar Comprobante por Correo
+                              </a>
+                            </td>
+                          </tr>
+                        </table>
+
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Pie de página -->
+              <tr>
+                <td style="padding-top: 24px; font-size: 12px; color: #86efac; line-height: 1.5; border-top: 1px solid #1f4731; margin-top: 24px;">
+                  ⚠️ <strong>Recuerda:</strong> Completar tu pago antes del 30 de noviembre asegura tu plato y asistencia.<br><br>
+                  Cualquier consulta, escríbenos a Instagram: <a href="https://www.instagram.com/onetwentyoneicc" target="_blank" style="color: #ffffff; text-decoration: underline;">@onetwentyoneicc</a> o <a href="https://www.instagram.com/jovenes_icc" target="_blank" style="color: #ffffff; text-decoration: underline;">@jovenes_icc</a>.
+                </td>
+              </tr>
+
+            </table>
+          </td>
+        </tr>
+      </table>
+    </body>
+    </html>
+  `;
+
+  MailApp.sendEmail({
+    to: email,
+    subject: subject,
+    htmlBody: htmlBody
+  });
 }

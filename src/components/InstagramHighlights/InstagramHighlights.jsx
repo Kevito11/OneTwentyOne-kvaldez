@@ -57,18 +57,18 @@ const INSTAGRAM_PUBLICATIONS = [
     id: 'cena-post',
     badge: 'Próxima Actividad · RD$ 350 p/p',
     ministerio: 'Siervos x Jotapece · Jóvenes ICC',
-    titulo: 'Cena de Jóvenes: Christmas x Grace',
+    titulo: 'Compartir de Jóvenes: Christmas x Grace',
     subtitulo: 'Sáb. 05 Dic. · 07:00 PM · 👗 Código de vestimenta: ¡Tu pijama favorita! 🧸',
     horarioTexto: 'Sábado 05 de Diciembre, 2026 · 07:00 PM',
     ubicacion: 'Salón Principal ICC',
     instagramUrl: 'https://www.instagram.com/onetwentyoneicc/',
     registrationUrl: '/registro?event=cena',
     infoCompleta: {
-      descripcion: 'Acompáñanos el Sábado 5 de Diciembre a las 7:00 PM en nuestra tradicional Cena de Jóvenes: Christmas x Grace (Siervos x Jotapece). Un tiempo especial de comunión, cena compartida, dinámicas y agradecimiento al Señor por este año transcurrido.',
+      descripcion: 'Acompáñanos el Sábado 5 de Diciembre a las 7:00 PM en nuestro tradicional Compartir de Jóvenes: Christmas x Grace (Siervos x Jotapece). Un tiempo especial de comunión, tiempo compartido, dinámicas y agradecimiento al Señor por este año transcurrido.',
       vestimentaTitulo: '👗 Código de vestimenta: ¡Tu pijama favorita!',
       vestimentaTexto: 'Para mantener un ambiente cómodo, familiar y respetuoso, te pedimos que tu pijama sea modesta (pantalones largos o tipo pants y camisetas holgadas).\n\n💡 ¿No tienes pijama? ¡No te preocupes! Puedes asistir en jean y abrigo.\n\n🚫 Qué NO se debe llevar:\n• NO ninguna clase de short.\n• NO transparencias ni encajes reveladores.\n• NO escotes pronunciados ni tirantes finos.\n• NO ropa muy ceñida o ajustada (crop tops, leggings sin cubrir).\n• NO batas cortas o prendas tipo lencería.\n\n¡La idea es estar cómodos y abrigaditos! 🧸',
       costo: 'RD$ 350 P/P',
-      notaBoleto: 'Esta cena no requiere ningún tipo de boleto o ticket de entrada. Al completar tu registro recibirás un correo electrónico de confirmación con toda la información.',
+      notaBoleto: 'Este compartir no requiere ningún tipo de boleto o ticket de entrada. Al completar tu registro recibirás un correo electrónico de confirmación con toda la información.',
       cuentas: [
         { banco: 'Banreservas (Cuenta Corriente)', numero: '0102401330' },
         { banco: 'Banco Popular (Cuenta Corriente RD$)', numero: '805943297' }
@@ -338,7 +338,7 @@ function InstagramLightboxModal({ post, initialSlideIndex = 0, onClose }) {
     setIsManualUIHidden(prev => !prev);
   };
 
-  // Vista enriquecida con scroll para eventos con información detallada (ej. Cena de Jóvenes 2026)
+  // Vista enriquecida con scroll para eventos con información detallada (ej. Compartir de Jóvenes 2026)
   if (post.infoCompleta) {
     const info = post.infoCompleta;
     return (
@@ -449,7 +449,7 @@ function InstagramLightboxModal({ post, initialSlideIndex = 0, onClose }) {
                     className="ig-lightbox-cta-btn ig-details-cta"
                   >
                     <Sparkles size={16} />
-                    <span>Registrarse a la Cena ({info.costo})</span>
+                    <span>Registrarse al Compartir ({info.costo})</span>
                     <ArrowUpRight size={16} />
                   </Link>
                 )}
@@ -655,10 +655,10 @@ function InstagramLightboxModal({ post, initialSlideIndex = 0, onClose }) {
             to={post.registrationUrl}
             onClick={onClose}
             className="ig-lightbox-cta-btn"
-            title="Ir al formulario de registro de la Cena de Jóvenes"
+            title="Ir al formulario de registro del Compartir de Jóvenes"
           >
             <Sparkles size={15} />
-            <span>Registrarse a la Cena (RD$ 350 p/p)</span>
+            <span>Registrarse al Compartir (RD$ 350 p/p)</span>
             <ArrowUpRight size={15} />
           </Link>
         ) : (
@@ -924,7 +924,7 @@ function PublicationCard({
               to={post.registrationUrl}
               className="ig-native-details-btn"
               style={{ background: 'rgba(239, 68, 68, 0.2)', borderColor: 'rgba(239, 68, 68, 0.45)', color: '#fca5a5', textDecoration: 'none' }}
-              title="Registrarse a la Cena de Jóvenes"
+              title="Registrarse al Compartir de Jóvenes"
             >
               <span>Registro</span>
               <ArrowUpRight size={15} />
