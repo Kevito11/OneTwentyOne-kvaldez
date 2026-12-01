@@ -19,6 +19,7 @@
  * | 12  |   L   | Pagó / Pago Validado      | Texto Administrativo    | 'Sí', 'Validado', 'Confirmado', 'No' o vacío        | Sí                                   | ADMINISTRADORES (Auditoría)   |
  * | 13  |   M   | Estado Pago / Reporte     | Texto de Sistema        | PAGO REPORTADO POR USUARIO (Pendiente validar) [...] | PAGO REPORTADO... [27/11/2026 09:30] | Usuario en /reportar-pago     |
  * | 14  |   N   | Recordatorio Pago Enviado | Texto de Sistema        | 'Enviado (dd/MM/yyyy hh:mm a)' o vacío              | Enviado (27/11/2026 10:15 AM)        | Sistema (Recordatorio masivo) |
+ * | 15  |   O   | Aviso Compartir Enviado   | Texto de Sistema        | 'Enviado (dd/MM/yyyy hh:mm a)' o vacío              | Enviado (01/12/2026 08:00 AM)        | Sistema (Aviso Compartir)     |
  * 
  * NOTA: La columna L ("Pagó / Pago Validado") es la columna que los administradores marcan manualmente con "Sí".
  * Al tener "Sí", el sistema excluye automáticamente a esa persona de los correos de recordatorio masivo de cobro.
@@ -1254,14 +1255,16 @@ function onOpen() {
     .addItem('2. Enviar Prueba: Segundo Envío / Paso Final (Título Diferente)', 'enviarPruebaCenaSegundoMensaje')
     .addItem('3. Enviar Prueba: Confirmación de Nuevo Registro', 'enviarPruebaCenaNuevoRegistro')
     .addItem('4. Enviar Prueba: Recordatorio de Pago (Antes del 30)', 'probarCorreoRecordatorioPago')
+    .addItem('5. Enviar Prueba: Detalles y Temática del Compartir', 'probarCorreoCompartirJovenes')
     .addSeparator()
-    .addItem('5. Probar Permisos de Correo', 'probarPermisos')
+    .addItem('6. Probar Permisos de Correo', 'probarPermisos')
     .addItem('📊 Consultar correos restantes hoy', 'consultarCorreosRestantes');
 
   // Menú principal de Compartir de Jóvenes 2026
   var cenaMenu = ui.createMenu('Compartir de Jóvenes 2026')
     .addItem('1. Enviar Masivo: Info de Registro y Pago a Pre-Registrados', 'enviarMasivoCenaPreRegistrados')
     .addItem('2. Enviar Recordatorio Masivo de Pago (Antes del 30)', 'enviarRecordatorioMasivoPago')
+    .addItem('3. Enviar Masivo: Detalles y Temática del Compartir', 'enviarMasivoCompartirJovenes')
     .addSeparator()
     .addItem('🔢 Asignar códigos internos a inscritos sin código', 'asignarCodigosInternosFaltantes')
     .addSeparator()
@@ -1872,7 +1875,10 @@ function asegurarColumnasSeguimientoPago(sheet) {
  * de la fila 1 para documentar qué tipo de dato y qué valores exactos deben colocarse en cada columna.
  */
 function aplicarNotasExplicativasEncabezados(sheet) {
-  var targetSheet = sheet || SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes") || SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var targetSheet = sheet ||
+                    SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Compartir de Jóvenes") ||
+                    SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Cena de Jóvenes") ||
+                    SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   if (!targetSheet) return;
 
   var lastCol = targetSheet.getLastColumn() || 1;
@@ -1897,7 +1903,7 @@ function aplicarNotasExplicativasEncabezados(sheet) {
     
     "rango de edad": "🎂 COLUMNA I: Rango de Edad\n• Tipo: Texto\n• Valores esperados: Rango seleccionado ('Menor de 18', '18 a 25', '26 a 35', 'Más de 35')\n• Ejemplo: 18 a 25\n• Origen: Clasificación etaria para logística de la actividad.",
     
-    "nombre del evento": "🎉 COLUMNA J: Nombre de la Actividad\n• Tipo: Texto\n• Valores esperados: Nombre oficial del evento\n• Ejemplo: Cena de Jóvenes ICC 2026\n• Origen: Parámetro del evento asignado desde la plataforma web.",
+    "nombre del evento": "🎉 COLUMNA J: Nombre de la Actividad\n• Tipo: Texto\n• Valores esperados: Nombre oficial del evento\n• Ejemplo: Compartir de Jóvenes ICC 2026\n• Origen: Parámetro del evento asignado desde la plataforma web.",
     
     "estado de notificación": "📨 COLUMNA K: Estado de Notificaciones Web\n• Tipo: Texto de Sistema (Historial)\n• Valores esperados:\n  - Info 1-Clic Enviada (1er Mensaje - [fecha])\n  - Info 1-Clic Enviada (2do Mensaje - [fecha])\n  - Registro Confirmado (1-Clic - [fecha])\n  - Registro Directo Enviado\n• Origen: Registra automáticamente qué comunicaciones de apertura o confirmación ha recibido el usuario.",
     
@@ -1905,7 +1911,9 @@ function aplicarNotasExplicativasEncabezados(sheet) {
     
     "estado pago / reporte": "🔔 COLUMNA M: Reporte del Usuario en la Web\n• Tipo: Texto de Sistema (Generado automáticamente)\n• Valores esperados:\n  - PAGO REPORTADO POR USUARIO (Pendiente validar) [dd/MM/yyyy hh:mm a]\n  - Vacío si el participante aún no ha notificado nada\n• Origen: Se actualiza en 1 clic cuando el participante presiona 'Sí, ya realicé mi pago' en la web /reportar-pago.",
     
-    "recordatorio pago enviado": "📢 COLUMNA N: Control de Envío de Recordatorios\n• Tipo: Texto de Sistema (Generado automáticamente)\n• Valores esperados:\n  - Enviado (dd/MM/yyyy hh:mm a)\n  - Vacío si aún no se le ha enviado este recordatorio\n• Origen: Marca antispam que coloca la función 'Enviar Recordatorio Masivo de Pago' para no reenviar correos duplicados."
+    "recordatorio pago enviado": "📢 COLUMNA N: Control de Envío de Recordatorios\n• Tipo: Texto de Sistema (Generado automáticamente)\n• Valores esperados:\n  - Enviado (dd/MM/yyyy hh:mm a)\n  - Vacío si aún no se le ha enviado este recordatorio\n• Origen: Marca antispam que coloca la función 'Enviar Recordatorio Masivo de Pago' para no reenviar correos duplicados.",
+
+    "aviso compartir enviado": "🎄 COLUMNA O: Control de Envío de Detalles y Temática del Compartir\n• Tipo: Texto de Sistema (Generado automáticamente)\n• Valores esperados:\n  - Enviado (dd/MM/yyyy hh:mm a)\n  - Vacío si aún no se le ha enviado este correo\n• Origen: Marca antispam que coloca la función 'enviarMasivoCompartirJovenes' para evitar envíos duplicados."
   };
 
   for (var c = 0; c < headers.length; c++) {
@@ -2369,5 +2377,427 @@ function enviarCorreoRecordatorioPago(data) {
     to: email,
     subject: subject,
     htmlBody: htmlBody
+  });
+}
+
+/**
+ * =========================================================================================================
+ * 9. ENVÍO MASIVO DE DETALLES Y TEMÁTICA: COMPARTIR DE JÓVENES ICC 2026 ("CHRISTMAS X GRACE")
+ * =========================================================================================================
+ * Datos reales extraídos del proyecto (Activities.jsx, Registration.jsx, InstagramHighlights.jsx, Home.jsx):
+ * - Evento: Compartir de Jóvenes ICC 2026: "Christmas x Grace" (Siervos x Jotapece)
+ * - Temática: Pijamas ("¡Tu pijama favorita!" — modesta y con pudor; alternativa: jean y abrigo)
+ * - Fecha: Sábado 05 de Diciembre, 2026
+ * - Horario: 07:00 PM (7:00 PM - 10:30 PM)
+ * - Lugar: Salón Principal ICC — Iglesia De Convertidos a Cristo (C/ Dr. Núñez Domínguez #30, Ensanche La Julia, Santo Domingo)
+ * - Pestaña en Sheets: "Compartir de Jóvenes" (con respaldo automático a "Cena de Jóvenes")
+ * - Columna de control anti-duplicados: "Aviso Compartir Enviado" (Columna O o siguiente columna libre)
+ */
+var CONFIG_COMPARTIR_JOVENES = {
+  nombreEvento: "Compartir de Jóvenes ICC 2026",
+  subtituloEvento: "Christmas x Grace · Siervos x Jotapece",
+  tematicaTitulo: "👗 Código de Vestimenta: ¡Tu pijama favorita! — Es una Pijamada Real 🧸",
+  fecha: "Sábado 05 de Diciembre, 2026",
+  horario: "07:00 PM",
+  lugar: "Salón Principal ICC — Iglesia De Convertidos a Cristo (ICC)",
+  direccion: "C/ Dr. Núñez Domínguez #30, Ensanche La Julia, Santo Domingo",
+  mapaUrl: "https://maps.app.goo.gl/Fu3FiZrv18pzMzdU6",
+  flyerUrl: "https://ministeriodejovenesicc.netlify.app/cena-jovenes-2026.jpeg",
+  vestimentaImgUrl: "https://ministeriodejovenesicc.netlify.app/compartir-vestimenta.png",
+  queNoLlevarImgUrl: "https://ministeriodejovenesicc.netlify.app/compartir-que-no-llevar.png",
+  costo: "RD$ 350 p/p",
+  remitente: "Compartir de Jóvenes ICC",
+  adminTestEmail: "kevito.valdez@gmail.com",
+  hojasPosibles: ["Compartir de Jóvenes", "Cena de Jóvenes"],
+  columnaControlNombre: "Aviso Compartir Enviado"
+};
+
+/**
+ * Busca la hoja de registros del Compartir de Jóvenes (compatible con "Compartir de Jóvenes" y "Cena de Jóvenes").
+ */
+function obtenerHojaCompartirJovenes_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  for (var i = 0; i < CONFIG_COMPARTIR_JOVENES.hojasPosibles.length; i++) {
+    var sheet = ss.getSheetByName(CONFIG_COMPARTIR_JOVENES.hojasPosibles[i]);
+    if (sheet) return sheet;
+  }
+  return null;
+}
+
+/**
+ * Detecta dinámicamente los índices de columnas de los registrados (Nombre, Apellido, Correo, Iglesia)
+ * y asegura la existencia de la columna de control "Aviso Compartir Enviado" para evitar duplicados.
+ */
+function asegurarColumnaControlCompartir_(sheet) {
+  // Asegurar primero las columnas estándar de seguimiento de pago (L, M, N)
+  asegurarColumnasSeguimientoPago(sheet);
+
+  var lastCol = Math.max(sheet.getLastColumn() || 1, 15);
+  var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0] || [];
+
+  var colNombre = 4;    // Columna D por defecto
+  var colApellido = 5;  // Columna E por defecto
+  var colCorreo = 6;    // Columna F por defecto
+  var colIglesia = 8;   // Columna H por defecto
+  var colControl = -1;
+
+  var targetControlLower = CONFIG_COMPARTIR_JOVENES.columnaControlNombre.toLowerCase();
+
+  for (var c = 0; c < headers.length; c++) {
+    var h = String(headers[c] || "").trim().toLowerCase();
+    if (h === "nombre") colNombre = c + 1;
+    if (h === "apellido") colApellido = c + 1;
+    if (h === "correo" || h === "email" || h === "correo electrónico") colCorreo = c + 1;
+    if (h === "iglesia") colIglesia = c + 1;
+    if (h === targetControlLower || h === "aviso compartir" || h === "correo compartir enviado") {
+      colControl = c + 1;
+    }
+  }
+
+  if (colControl === -1) {
+    // Usar Columna O (15) si está libre; de lo contrario, la siguiente columna vacía
+    var headerO = (headers.length >= 15) ? String(headers[14] || "").trim() : "";
+    colControl = (headerO === "") ? 15 : (sheet.getLastColumn() + 1);
+
+    var headerCell = sheet.getRange(1, colControl);
+    headerCell.setValue(CONFIG_COMPARTIR_JOVENES.columnaControlNombre);
+    headerCell.setFontWeight("bold");
+    headerCell.setBackground("#fecdd3"); // Rosa navideño suave
+    headerCell.setHorizontalAlignment("center");
+    headerCell.setNote(
+      "🎄 COLUMNA " + obtenerLetraColumna(colControl) + ": Control de Envío de Detalles y Temática del Compartir\n" +
+      "• Tipo: Texto de Sistema (Generado automáticamente)\n" +
+      "• Valores esperados: 'Enviado (dd/MM/yyyy hh:mm a)' o vacío\n" +
+      "• Origen: Marca antispam que coloca 'enviarMasivoCompartirJovenes' para evitar envíos duplicados."
+    );
+  }
+
+  return {
+    colNombre: colNombre,
+    colApellido: colApellido,
+    colCorreo: colCorreo,
+    colIglesia: colIglesia,
+    colControl: colControl,
+    letraControl: obtenerLetraColumna(colControl)
+  };
+}
+
+/**
+ * Envía un correo de prueba con los detalles y la temática del Compartir de Jóvenes 2026
+ * ÚNICAMENTE a kevito.valdez@gmail.com para validar el diseño y la información antes del envío masivo.
+ */
+function probarCorreoCompartirJovenes() {
+  var adminEmail = CONFIG_COMPARTIR_JOVENES.adminTestEmail;
+  try {
+    enviarCorreoCompartirJovenes({
+      email: adminEmail,
+      firstName: "Kevin (Prueba Compartir)",
+      lastName: "Valdez",
+      church: "Iglesia De Convertidos a Cristo"
+    });
+
+    SpreadsheetApp.getUi().alert(
+      "✅ Prueba Enviada",
+      "Se envió el correo de prueba del Compartir de Jóvenes (Detalles y Temática) únicamente a:\n" + adminEmail,
+      SpreadsheetApp.getUi().ButtonSet.OK
+    );
+  } catch (e) {
+    SpreadsheetApp.getUi().alert("Error al enviar prueba: " + e.toString());
+  }
+}
+
+/**
+ * Envía el correo masivo con todos los detalles, fecha, horario, lugar y temática (Pijamas)
+ * del Compartir de Jóvenes 2026 ("Christmas x Grace") a todos los inscritos.
+ * - Evita duplicados mediante la columna de control "Aviso Compartir Enviado" (Columna O).
+ * - Verifica cuota diaria disponible antes y durante el bucle (MailApp.getRemainingDailyQuota()).
+ */
+function enviarMasivoCompartirJovenes() {
+  var ui = SpreadsheetApp.getUi();
+  var cuotaInicial = MailApp.getRemainingDailyQuota();
+
+  if (cuotaInicial <= 2) {
+    ui.alert(
+      "Cuota Insuficiente",
+      "Tu cuota diaria disponible de correos es muy baja (" + cuotaInicial + " restantes). Espera a que se reinicie tu cuota en 24 horas antes de realizar un envío masivo.",
+      ui.ButtonSet.OK
+    );
+    return;
+  }
+
+  var sheet = obtenerHojaCompartirJovenes_();
+  if (!sheet) {
+    ui.alert(
+      "Hoja no encontrada",
+      "No se encontró la pestaña 'Compartir de Jóvenes' ni 'Cena de Jóvenes' en este documento.",
+      ui.ButtonSet.OK
+    );
+    return;
+  }
+
+  var cols = asegurarColumnaControlCompartir_(sheet);
+  var data = sheet.getDataRange().getValues();
+  var pendientes = [];
+
+  for (var i = 1; i < data.length; i++) {
+    var firstName = data[i][cols.colNombre - 1] ? String(data[i][cols.colNombre - 1]).trim() : "";
+    var lastName = data[i][cols.colApellido - 1] ? String(data[i][cols.colApellido - 1]).trim() : "";
+    var email = data[i][cols.colCorreo - 1] ? String(data[i][cols.colCorreo - 1]).trim() : "";
+    var church = data[i][cols.colIglesia - 1] ? String(data[i][cols.colIglesia - 1]).trim() : "Iglesia De Convertidos a Cristo";
+    var estadoControl = data[i][cols.colControl - 1] ? String(data[i][cols.colControl - 1]).trim() : "";
+
+    // 1. Validar correo electrónico
+    if (!email || email.indexOf("@") === -1) continue;
+
+    // 2. Evitar envíos duplicados usando la columna de control
+    if (estadoControl !== "" && estadoControl.toUpperCase().indexOf("ENVIADO") !== -1) continue;
+
+    pendientes.push({
+      rowIndex: i + 1,
+      firstName: firstName || "Joven",
+      lastName: lastName,
+      email: email,
+      church: church
+    });
+  }
+
+  if (pendientes.length === 0) {
+    ui.alert(
+      "Todo al día",
+      "No hay registrados pendientes por notificar en la pestaña \"" + sheet.getName() + "\".\n\n" +
+      "Todos los participantes con correo válido ya tienen marca de envío en la Columna " + cols.letraControl + " (" + CONFIG_COMPARTIR_JOVENES.columnaControlNombre + ").",
+      ui.ButtonSet.OK
+    );
+    return;
+  }
+
+  var confirmMsg = "🎄 ENVÍO MASIVO — " + CONFIG_COMPARTIR_JOVENES.nombreEvento.toUpperCase() + "\n\n" +
+                   "• Pestaña: \"" + sheet.getName() + "\"\n" +
+                   "• Columna de control: " + cols.letraControl + " (" + CONFIG_COMPARTIR_JOVENES.columnaControlNombre + ")\n" +
+                   "• Fecha y Hora: " + CONFIG_COMPARTIR_JOVENES.fecha + " · " + CONFIG_COMPARTIR_JOVENES.horario + "\n" +
+                   "• Lugar: " + CONFIG_COMPARTIR_JOVENES.lugar + "\n" +
+                   "• Temática: " + CONFIG_COMPARTIR_JOVENES.tematicaTitulo + "\n\n" +
+                   "• Destinatarios pendientes: " + pendientes.length + "\n" +
+                   "• Cuota de correos disponibles hoy: " + cuotaInicial + "\n\n" +
+                   "¿Deseas iniciar el envío masivo ahora?";
+
+  var confirm = ui.alert("Confirmación de Envío Masivo", confirmMsg, ui.ButtonSet.YES_NO);
+  if (confirm !== ui.Button.YES) return;
+
+  var enviados = 0;
+  var errores = 0;
+  var detenidoPorCuota = false;
+  var timezone = Session.getScriptTimeZone();
+
+  for (var p = 0; p < pendientes.length; p++) {
+    // Protección estricta de cuota diaria dentro del bucle
+    if (MailApp.getRemainingDailyQuota() <= 2) {
+      detenidoPorCuota = true;
+      console.warn("Cuota diaria alcanzada (<= 2). Deteniendo enviarMasivoCompartirJovenes limpiamente.");
+      break;
+    }
+
+    var item = pendientes[p];
+    try {
+      enviarCorreoCompartirJovenes({
+        email: item.email,
+        firstName: item.firstName,
+        lastName: item.lastName,
+        church: item.church
+      });
+
+      var nowStr = Utilities.formatDate(new Date(), timezone, "dd/MM/yyyy hh:mm a");
+      sheet.getRange(item.rowIndex, cols.colControl).setValue("Enviado (" + nowStr + ")");
+      enviados++;
+      Utilities.sleep(150);
+    } catch (e) {
+      errores++;
+      console.error("Error enviando correo de Compartir de Jóvenes a " + item.email + ": " + e.toString());
+    }
+  }
+
+  SpreadsheetApp.flush();
+
+  var resumen = "Resumen del envío masivo (" + CONFIG_COMPARTIR_JOVENES.nombreEvento + "):\n\n" +
+                "• Correos enviados con éxito: " + enviados + "\n" +
+                "• Errores: " + errores + "\n" +
+                "• Columna actualizada: " + cols.letraControl + " (" + CONFIG_COMPARTIR_JOVENES.columnaControlNombre + ")\n" +
+                "• Cuota restante hoy: " + MailApp.getRemainingDailyQuota();
+
+  if (detenidoPorCuota) {
+    resumen += "\n\n⚠️ El proceso se detuvo automáticamente al alcanzar el margen de seguridad de la cuota diaria. Puedes volver a ejecutarlo mañana y continuará solo con los faltantes.";
+  }
+
+  ui.alert("Envío Masivo Completado", resumen, ui.ButtonSet.OK);
+}
+
+/**
+ * Plantilla HTML de correo para el Compartir de Jóvenes ICC 2026 ("Christmas x Grace").
+ * Incluye fecha, horario, lugar con Google Maps y todas las pautas de la temática de Pijamas.
+ */
+function enviarCorreoCompartirJovenes(data) {
+  var email = data.email;
+  var firstName = data.firstName || "Joven";
+  var lastName = data.lastName || "";
+  var fullName = (firstName + " " + lastName).trim();
+  var cfg = CONFIG_COMPARTIR_JOVENES;
+
+  var subject = "🎄 ¡Ya casi nos vemos! Detalles y Temática - " + cfg.nombreEvento + " (Christmas x Grace)";
+
+  var htmlBody = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body style="background-color: #07140d; color: #ffffff; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #07140d; padding: 36px 16px;">
+        <tr>
+          <td align="center">
+            <table width="100%" max-width="540" border="0" cellspacing="0" cellpadding="0" style="max-width: 540px; background-color: #0d2116; border: 1px solid #1f4731; border-radius: 16px; padding: 28px; text-align: left;">
+
+              <!-- Encabezado -->
+              <tr>
+                <td align="center" style="padding-bottom: 20px; border-bottom: 1px solid #1f4731;">
+                  <div style="color: #86efac; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 6px; font-weight: 700;">
+                    Siervos x Jotapece · Jóvenes ICC
+                  </div>
+                  <div style="font-size: 26px; font-weight: 900; color: #ef4444; letter-spacing: -0.5px;">
+                    CHRISTMAS x GRACE
+                  </div>
+                  <div style="color: #d1fae5; font-size: 13px; margin-top: 4px; font-weight: 600;">
+                    ${cfg.nombreEvento} &mdash; Detalles y Temática
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Flyer Oficial -->
+              <tr>
+                <td align="center" style="padding-top: 20px;">
+                  <img src="${cfg.flyerUrl}" alt="${cfg.nombreEvento} - Christmas x Grace" style="width: 100%; max-width: 100%; height: auto; border-radius: 12px; border: 1px solid #1f4731; display: block;" />
+                </td>
+              </tr>
+
+              <!-- Saludo y Mensaje Principal -->
+              <tr>
+                <td style="font-size: 15px; color: #e5e7eb; line-height: 1.65; padding: 22px 0 16px 0;">
+                  ¡Hola <strong>${firstName}</strong>! 👋 ¡Que Dios te bendiga mucho!<br><br>
+                  ¡Falta muy poco para disfrutar juntos nuestro esperado <strong>${cfg.nombreEvento}: "Christmas x Grace"</strong>! 🎉 Será un tiempo especial de comunión, tiempo compartido, dinámicas y agradecimiento al Señor por este año.<br><br>
+                  Te compartimos el resumen oficial con la <strong>fecha, horario, lugar y la temática</strong> para que vengas listo(a):
+                </td>
+              </tr>
+
+              <!-- Tarjeta de Datos Logísticos -->
+              <tr>
+                <td>
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #122c1e; border: 1px solid #235338; border-radius: 12px; padding: 20px;">
+                    <tr>
+                      <td style="font-size: 11px; color: #86efac; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 2px;">Participante</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 16px; font-weight: bold; color: #ffffff; padding-bottom: 12px;">${fullName}</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 11px; color: #86efac; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 2px;">Fecha y Horario</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 15px; color: #ffffff; font-weight: 700; padding-bottom: 12px;">📅 ${cfg.fecha} &mdash; ⏰ ${cfg.horario}</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 11px; color: #86efac; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 2px;">Lugar y Dirección</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 13.5px; color: #ffffff; line-height: 1.5; padding-bottom: 12px;">
+                        <strong>${cfg.lugar}</strong><br>
+                        ${cfg.direccion}
+                        <div style="margin-top: 10px;">
+                          <a href="${cfg.mapaUrl}" target="_blank" style="background-color: #1f4731; border: 1px solid #34d399; color: #a7f3d0; display: inline-block; padding: 8px 16px; font-weight: 700; border-radius: 50px; text-decoration: none; font-size: 12px;">
+                            📍 Ver Ubicación en Google Maps
+                          </a>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 11px; color: #86efac; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 2px;">Acceso</td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 13px; color: #d1fae5; line-height: 1.5;">
+                        ✅ <strong>No necesitas boleto físico ni código QR</strong>; tu nombre ya se encuentra en nuestra lista oficial de registro.
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Caja Destacada: Temática y Código de Vestimenta (Alineada a las imágenes oficiales) -->
+              <tr>
+                <td style="padding-top: 16px;">
+                  <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color: #1a170b; border: 1px solid #eab308; border-radius: 12px; padding: 20px;">
+                    <tr>
+                      <td style="font-size: 15px; font-weight: 800; color: #fde047; padding-bottom: 10px;">
+                        ${cfg.tematicaTitulo}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 13.5px; color: #f3f4f6; line-height: 1.65; padding-bottom: 14px;">
+                        ¡<strong>Es una Pijamada Real</strong>! Para mantener un ambiente súper cómodo, familiar y respetuoso, te pedimos que tu pijama sea <strong>completamente modesta y con pudor</strong> (pantalones largos o tipo pants y camisetas holgadas).
+                      </td>
+                    </tr>
+                    <!-- Imagen 1: Código de Vestimenta -->
+                    <tr>
+                      <td align="center" style="padding-bottom: 16px;">
+                        <img src="${cfg.vestimentaImgUrl}" alt="Código de Vestimenta - ¡Tu pijama favorita! Es una Pijamada Real" style="width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #235338; display: block;" />
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="font-size: 13.5px; color: #f3f4f6; line-height: 1.65; padding-bottom: 14px;">
+                        <strong style="color: #fca5a5; font-size: 14px;">🚫 QUÉ NO SE DEBE LLEVAR:</strong><br>
+                        • <strong>NO</strong> ninguna clase de short.<br>
+                        • <strong>NO</strong> transparencias ni encajes reveladores.<br>
+                        • <strong>NO</strong> escotes pronunciados ni blusas de tirantes finos.<br>
+                        • <strong>NO</strong> ropa muy ceñida o ajustada (leggings sin cubrir, crop tops).<br>
+                        • <strong>NO</strong> batas cortas o prendas tipo lencería.<br><br>
+                        <strong style="color: #fca5a5;">¿No tienes pijama?</strong> ¡No te preocupes! Puedes asistir en <strong>jean y abrigo</strong>. 🧸
+                      </td>
+                    </tr>
+                    <!-- Imagen 2: Qué no se debe llevar -->
+                    <tr>
+                      <td align="center">
+                        <img src="${cfg.queNoLlevarImgUrl}" alt="Qué no se debe llevar - La Pijamada Real" style="width: 100%; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid #235338; display: block;" />
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+
+              <!-- Pie de página -->
+              <tr>
+                <td style="padding-top: 22px; font-size: 12px; color: #86efac; line-height: 1.5; border-top: 1px solid #1f4731;">
+                  ¡Te esperamos con mucha alegría! Si tienes alguna pregunta, escríbenos por Instagram a <a href="https://www.instagram.com/onetwentyoneicc" target="_blank" style="color: #ffffff; text-decoration: underline;">@onetwentyoneicc</a> o <a href="https://www.instagram.com/jovenes_icc" target="_blank" style="color: #ffffff; text-decoration: underline;">@jovenes_icc</a>.
+                </td>
+              </tr>
+
+            </table>
+            <table width="100%" max-width="540" border="0" cellspacing="0" cellpadding="0" style="max-width: 540px; text-align: center; margin-top: 18px;">
+              <tr>
+                <td style="font-size: 10px; color: #6b7280; line-height: 1.4;">
+                  Ministerio de Jóvenes — Iglesia De Convertidos a Cristo (ICC)<br>
+                  © 2026 Iglesia De Convertidos a Cristo. Todos los derechos reservados.
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </body>
+    </html>
+  `;
+
+  MailApp.sendEmail({
+    to: email,
+    subject: subject,
+    htmlBody: htmlBody,
+    name: cfg.remitente
   });
 }
