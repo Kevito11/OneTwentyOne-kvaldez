@@ -481,6 +481,15 @@ function doPost(e) {
     var isCena = data.eventType === "cena" || data.eventType === "compartir";
     var isCampamento = data.eventType === "campamento";
 
+    // Bloqueo de backend: Registro del Compartir de Jóvenes cerrado por cupo lleno
+    var COMPARTIR_REGISTRO_CERRADO = true;
+    if (isCena && COMPARTIR_REGISTRO_CERRADO) {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "closed",
+        message: "El registro para el Compartir de Jóvenes está cerrado porque el cupo ya se encuentra lleno."
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
     var targetSheetName = "Conferencia";
     if (isVigilia) {
       targetSheetName = "Media Vigilia";

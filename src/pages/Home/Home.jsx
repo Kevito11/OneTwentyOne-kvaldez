@@ -176,9 +176,9 @@ const Home = () => {
                         <div style={{ fontWeight: '700', fontSize: '0.9rem', color: 'var(--text-primary)' }}>Compartir de Jóvenes: Christmas x Grace</div>
                         <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '2px' }}>Sáb. 5 Dic. · 7:00 PM · RD$ 350 p/p</div>
                       </div>
-                      <Link to="/registro?event=cena" style={{ fontSize: '0.8rem', fontWeight: '700', color: '#fca5a5', textDecoration: 'none', padding: '0.38rem 0.75rem', background: 'rgba(239, 68, 68, 0.15)', borderRadius: '20px', flexShrink: 0 }}>
-                        Registro
-                      </Link>
+                      <span style={{ fontSize: '0.76rem', fontWeight: '800', color: '#fca5a5', padding: '0.38rem 0.75rem', background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '20px', flexShrink: 0 }}>
+                        Cupo Lleno
+                      </span>
                     </div>
 
                     {/* Campamento item */}
@@ -195,11 +195,11 @@ const Home = () => {
 
                   <div style={{ display: 'flex', gap: '0.8rem' }}>
                     <Link 
-                      to="/registro?event=cena" 
+                      to="/registro?event=campamento" 
                       className="btn-primary-sm"
                       style={{ flex: 1, margin: 0, padding: '0.75rem 1rem', fontSize: '0.88rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                     >
-                      Ir a Registro
+                      Pre-Registro Campamento
                       <ArrowRight size={14} />
                     </Link>
                     <Link 
@@ -244,7 +244,7 @@ const Home = () => {
             {/* Card 1: Compartir de Jóvenes */}
             <div className="pre-reg-card cena glass-panel">
               <div className="pre-reg-badge">
-                REGISTRO ABIERTO
+                CUPO LLENO · CERRADO
               </div>
               <h3 className="pre-reg-title">Compartir de Jóvenes 2026: Christmas x Grace</h3>
               <p className="pre-reg-desc">
@@ -263,12 +263,12 @@ const Home = () => {
                 </div>
               </div>
 
-              <Link 
-                to="/registro?event=cena" 
+              <div 
                 className="pre-reg-btn"
+                style={{ opacity: 0.65, cursor: 'not-allowed', pointerEvents: 'none', textAlign: 'center' }}
               >
-                Registrarse Ahora
-              </Link>
+                Cupo Lleno — Registro Cerrado
+              </div>
             </div>
 
             {/* Card 2: Campamento */}

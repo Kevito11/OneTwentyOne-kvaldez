@@ -55,14 +55,14 @@ const INSTAGRAM_PUBLICATIONS = [
   },
   {
     id: 'cena-post',
-    badge: 'Próxima Actividad · RD$ 350 p/p',
+    badge: 'Cupo Lleno · Registro Cerrado',
     ministerio: 'Siervos x Jotapece · Jóvenes ICC',
     titulo: 'Compartir de Jóvenes: Christmas x Grace',
     subtitulo: 'Sáb. 05 Dic. · 07:00 PM · 👗 Código de vestimenta: ¡Tu pijama favorita! 🧸',
     horarioTexto: 'Sábado 05 de Diciembre, 2026 · 07:00 PM',
     ubicacion: 'Salón Principal ICC',
     instagramUrl: 'https://www.instagram.com/onetwentyoneicc/',
-    registrationUrl: '/registro?event=cena',
+    registrationUrl: null,
     infoCompleta: {
       descripcion: 'Acompáñanos el Sábado 5 de Diciembre a las 7:00 PM en nuestro tradicional Compartir de Jóvenes: Christmas x Grace (Siervos x Jotapece). Un tiempo especial de comunión, tiempo compartido, dinámicas y agradecimiento al Señor por este año transcurrido.',
       vestimentaTitulo: '👗 Código de vestimenta: ¡Tu pijama favorita!',

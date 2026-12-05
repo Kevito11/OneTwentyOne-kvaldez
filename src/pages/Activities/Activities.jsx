@@ -91,7 +91,7 @@ const activitiesList = [
     location: "Salón Principal ICC",
     mapLink: "https://maps.app.goo.gl/Fu3FiZrv18pzMzdU6",
     description: "Nuestro tradicional compartir de fin de año (Siervos x Jotapece). Un tiempo especial de comunión, tiempo compartido y agradecimiento al Señor. 👗 Código de vestimenta: ¡Tu pijama favorita! (Por favor pijama modesta: pantalones largos o pants y camisetas holgadas. Si no tienes pijama puedes ir en jean y abrigo. 🚫 Estrictamente NO: ninguna clase de short, escotes, transparencias, ropa muy ajustada o prendas tipo lencería. Mantengamos el pudor 🧸)",
-    tag: "Registro Abierto · RD$ 350 p/p",
+    tag: "Cupo Lleno · Registro Cerrado",
     countdownTarget: getDynamicTargetDate(12, 5, 19, 0)
   },
   {
@@ -889,13 +889,22 @@ const Activities = () => {
                       <PaymentInfoBox />
                     </div>
                     <div style={{ textAlign: 'center' }}>
-                      <Link 
-                        to="/registro?event=cena" 
-                        className="btn-primary"
-                        style={{ display: 'inline-flex', padding: '0.8rem 2.2rem', textDecoration: 'none' }}
+                      <div
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          padding: '0.8rem 2rem',
+                          borderRadius: '50px',
+                          background: 'rgba(239, 68, 68, 0.14)',
+                          border: '1px solid rgba(239, 68, 68, 0.4)',
+                          color: '#fca5a5',
+                          fontWeight: '800',
+                          fontSize: '0.95rem'
+                        }}
                       >
-                        Registrarse Ahora
-                      </Link>
+                        🔒 Registro Cerrado — Cupo Lleno
+                      </div>
                     </div>
                   </div>
 

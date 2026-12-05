@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { Ticket, User, Mail, Phone, Home, Star, Printer, RotateCcw, MapPin, CheckCircle, X } from 'lucide-react';
+import { Ticket, User, Mail, Phone, Home, Star, Printer, RotateCcw, MapPin, CheckCircle, X, Lock } from 'lucide-react';
 import QRCode from 'qrcode';
 import { getImageUrl } from '../../config/images';
 import PaymentInfoBox from '../../components/PaymentInfoBox/PaymentInfoBox';
@@ -68,6 +68,9 @@ const Registration = () => {
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
+
+  // Estado de cierre de inscripciones para el Compartir de Jóvenes (Cupo lleno)
+  const COMPARTIR_REGISTRATION_CLOSED = true;
 
   // Selected Event State ('cena' | 'campamento')
   const [selectedEvent, setSelectedEvent] = useState('cena');
@@ -285,6 +288,10 @@ const Registration = () => {
 
   const handleSubmit = async (e) => {
     if (e && e.preventDefault) e.preventDefault();
+    if (selectedEvent === 'cena' && COMPARTIR_REGISTRATION_CLOSED) {
+      setSubmitError('El registro para el Compartir de Jóvenes está cerrado porque el cupo ya se encuentra lleno.');
+      return;
+    }
     if (!formData.firstName.trim() || !formData.email.trim()) {
       setSubmitError('Por favor verifica que tu nombre y correo electrónico estén completos.');
       return;
@@ -395,7 +402,7 @@ const Registration = () => {
                 className={`reg-tab-btn ${selectedEvent === 'cena' ? 'active' : ''}`}
                 onClick={() => handleEventChange('cena')}
               >
-                Compartir de Jóvenes
+                Compartir de Jóvenes {COMPARTIR_REGISTRATION_CLOSED ? '(Cupo Lleno)' : ''}
               </button>
               <button
                 type="button"
@@ -417,7 +424,7 @@ const Registration = () => {
                 <>
                   <span className="subtitle" style={{ color: '#ef4444' }}>
                     <Star size={16} style={{ color: '#ef4444', marginRight: '5px', verticalAlign: 'middle' }} />
-                    Inscripciones Abiertas · Christmas x Grace
+                    {COMPARTIR_REGISTRATION_CLOSED ? 'Registro Cerrado · Cupo Lleno' : 'Inscripciones Abiertas · Christmas x Grace'}
                   </span>
                   <h1 className="title">Compartir de <span className="text-gradient-cena">Jóvenes</span></h1>
                   <p className="description">
@@ -532,6 +539,88 @@ const Registration = () => {
 
             {/* Form Column */}
             <div className="registration-form-container glass-panel" id="confirmar">
+              {selectedEvent === 'cena' && COMPARTIR_REGISTRATION_CLOSED ? (
+                <div
+                  className="animate-fade-in"
+                  style={{
+                    textAlign: 'center',
+                    padding: '2rem 1.25rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '1.1rem'
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '72px',
+                      height: '72px',
+                      borderRadius: '50%',
+                      background: 'rgba(239, 68, 68, 0.14)',
+                      border: '1px solid rgba(239, 68, 68, 0.4)',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      color: '#fca5a5'
+                    }}
+                  >
+                    <Lock size={32} />
+                  </div>
+
+                  <span
+                    style={{
+                      fontSize: '0.76rem',
+                      fontWeight: '800',
+                      letterSpacing: '1.5px',
+                      textTransform: 'uppercase',
+                      color: '#fca5a5',
+                      background: 'rgba(239, 68, 68, 0.15)',
+                      padding: '0.3rem 0.9rem',
+                      borderRadius: '999px',
+                      border: '1px solid rgba(239, 68, 68, 0.35)'
+                    }}
+                  >
+                    Cupo Lleno · Registro Cerrado
+                  </span>
+
+                  <h2 className="form-title" style={{ margin: 0 }}>
+                    ¡Gracias por tu gran entusiasmo!
+                  </h2>
+
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: '1.65', maxWidth: '420px', margin: 0 }}>
+                    El cupo para nuestro <strong>Compartir de Jóvenes ICC 2026: Christmas x Grace</strong> se encuentra <strong>completamente lleno</strong>, por lo que las inscripciones han sido cerradas.
+                  </p>
+
+                  <div
+                    style={{
+                      background: 'rgba(255, 255, 255, 0.03)',
+                      border: '1px solid rgba(255, 255, 255, 0.1)',
+                      borderRadius: '12px',
+                      padding: '1rem 1.15rem',
+                      fontSize: '0.88rem',
+                      color: '#cbd5e1',
+                      lineHeight: '1.55',
+                      width: '100%'
+                    }}
+                  >
+                    Si ya te registraste previamente, puedes consultar aquí mismo todos los detalles, el horario y el código de vestimenta. ¡Nos vemos pronto!
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => handleEventChange('campamento')}
+                    className="submit-btn"
+                    style={{
+                      marginTop: '0.5rem',
+                      background: 'linear-gradient(135deg, #059669 0%, #047857 100%)',
+                      width: '100%'
+                    }}
+                  >
+                    Ver Pre-Registro: Campamento 2027
+                  </button>
+                </div>
+              ) : (
+                <>
               <h2 className="form-title">
                 {selectedEvent === 'cena' ? 'Formulario de Registro' : 'Formulario de Pre-Registro'}
               </h2>
@@ -776,6 +865,8 @@ const Registration = () => {
                         : (selectedEvent === 'cena' ? 'Completar Registro' : 'Completar Pre-Registro'))}
                 </button>
               </form>
+                </>
+              )}
             </div>
 
           </div>
