@@ -15,8 +15,8 @@
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 82% 20%, rgba(201, 74, 69, 0.09) 0%, transparent 52%),
-    radial-gradient(circle at 14% 75%, rgba(100, 149, 184, 0.08) 0%, transparent 52%);
+    radial-gradient(circle at 88% 14%, rgba(29, 78, 216, 0.08) 0%, transparent 48%),
+    radial-gradient(circle at 10% 80%, rgba(15, 118, 110, 0.06) 0%, transparent 48%);
   z-index: -1;
 }
 
@@ -35,9 +35,9 @@
 
 .hero-subtitle {
   font-family: var(--font-heading);
-  color: var(--accent-light);
+  color: var(--accent-color);
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 0.78rem;
   margin-bottom: 1.25rem;
@@ -45,9 +45,9 @@
   align-items: center;
   gap: 0.5rem;
   background: var(--accent-soft);
-  padding: 0.45rem 1rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(201, 74, 69, 0.30);
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent-border-soft);
 }
 
 .hero-title {
@@ -97,13 +97,14 @@
   min-width: 0;
 }
 
-/* Tarjeta Destacada Suave en Marfil */
+/* Tarjeta Bento Destacada con Franja Superior Cobalto */
 .hero-featured-card {
   width: 100%;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  border: 1px solid var(--glass-border);
-  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--accent-color);
+  background: #FFFFFF;
   box-shadow: var(--shadow-md);
   transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
   position: relative;
@@ -258,37 +259,37 @@
   align-items: center;
   justify-content: center;
   gap: 0.65rem;
-  padding: 0.95rem 2.1rem;
-  border-radius: 50px;
+  padding: 0.9rem 1.85rem;
+  border-radius: var(--radius-sm);
   font-weight: 600;
-  font-size: 1rem;
-  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  font-size: 0.98rem;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
 
 .btn-primary {
   background: var(--accent-color);
-  color: #FAF9F6;
+  color: #FFFFFF;
   border: 1px solid transparent;
-  box-shadow: 0 6px 18px var(--accent-glow);
+  box-shadow: 0 4px 14px var(--accent-glow);
 }
 
 .btn-primary:hover {
   background: var(--accent-secondary);
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(61, 107, 94, 0.24);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.24);
 }
 
 .btn-secondary {
-  background: var(--bg-secondary);
+  background: #FFFFFF;
   color: var(--text-primary);
   border: 1px solid var(--border-color);
 }
 
 .btn-secondary:hover {
-  background: var(--bg-tertiary);
-  border-color: var(--glass-border-hover);
-  color: var(--text-primary);
+  background: var(--accent-soft);
+  border-color: var(--accent-border-soft);
+  color: var(--accent-color);
   transform: translateY(-2px);
 }
 
@@ -714,8 +715,8 @@
 }
 
 .faq-item:hover {
-  border-color: var(--glass-border-hover);
-  background: var(--bg-tertiary);
+  border-color: var(--accent-border-soft);
+  background: #FFFFFF;
 }
 
 .faq-question {
@@ -752,8 +753,8 @@
 }
 
 .faq-item.active {
-  border-color: rgba(201, 74, 69, 0.40);
-  background: var(--bg-tertiary);
+  border-color: var(--accent-color);
+  background: #FFFFFF;
   box-shadow: var(--shadow-sm);
 }
 
@@ -1852,9 +1853,9 @@
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Sección de Pre-Registros y FAQ en Tonos Oscuros Suaves */
+/* Franja Blanca Limpia para Pre-Registros */
 .pre-registrations-section {
-  background-color: #111822;
+  background-color: #FFFFFF;
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
 }
@@ -1904,15 +1905,15 @@
 
 .pre-reg-card.campamento .pre-reg-badge {
   background: var(--accent-soft);
-  color: var(--accent-light);
-  border: 1px solid rgba(201, 74, 69, 0.30);
-  border-radius: var(--radius-full);
+  color: var(--accent-color);
+  border: 1px solid var(--accent-border-soft);
+  border-radius: var(--radius-sm);
 }
 
 .pre-reg-card.campamento .pre-reg-btn {
   background: var(--accent-color);
-  color: #FAF9F6 !important;
-  border-radius: var(--radius-full);
+  color: #FFFFFF !important;
+  border-radius: var(--radius-sm);
 }
 
 .pre-reg-card.campamento .pre-reg-btn:hover {

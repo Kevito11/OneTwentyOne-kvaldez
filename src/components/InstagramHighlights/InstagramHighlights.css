@@ -33,23 +33,24 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--accent-light);
+  color: var(--accent-color);
   background: var(--accent-soft);
-  border: 1px solid rgba(201, 74, 69, 0.30);
-  padding: 0.25rem 0.75rem 0.25rem 0.35rem;
-  border-radius: 9999px;
+  border: 1px solid var(--accent-border-soft);
+  padding: 0.28rem 0.8rem 0.28rem 0.35rem;
+  border-radius: var(--radius-sm);
   margin-bottom: 0.5rem;
 }
 
 .ig-kicker-logo {
   width: 20px;
   height: 20px;
-  border-radius: 50%;
-  background: #F8FAFC;
+  border-radius: 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
   padding: 2px;
   object-fit: contain;
   display: block;

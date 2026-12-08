@@ -30,10 +30,10 @@
   line-height: 1.75;
 }
 
-/* Visión y Misión en Tarjetas Suaves */
+/* Visión y Misión en Bento Asimétrico (1.2fr / 0.8fr en PC) */
 .vision-mission-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
   gap: clamp(1.25rem, 2.5vw, 2rem);
   margin-bottom: clamp(3rem, 5vw, 4.5rem);
 }
@@ -45,19 +45,19 @@
 }
 
 .vm-card:first-child {
-  background: #18212E;
-  border: 1px solid rgba(201, 74, 69, 0.30);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border-soft);
 }
 
 .vm-card:last-child {
-  background: var(--bg-secondary);
-  border: 1px solid var(--glass-border);
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
 }
 
 .vm-title {
   font-size: clamp(1.35rem, 2.2vw, 1.75rem);
   margin-bottom: 0.9rem;
-  color: var(--accent-light);
+  color: var(--accent-color);
   font-weight: 700;
 }
 
@@ -166,13 +166,13 @@
 
 .team-image-placeholder,
 .team-member-img {
-  width: 152px;
-  height: 152px;
-  border-radius: 50%;
+  width: 148px;
+  height: 148px;
+  border-radius: var(--radius-md);
   object-fit: cover;
-  border: 2px solid var(--border-color);
+  border: 1px solid var(--border-color);
   margin-bottom: 1.25rem;
-  transition: transform 240ms ease, border-color 240ms ease;
+  transition: transform 220ms ease, border-color 220ms ease;
 }
 
 .team-image-placeholder {

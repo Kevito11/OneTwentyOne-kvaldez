@@ -1,52 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  /* MODO OSCURO DESCANSADO E INTEGRADO AL LOGO 1:21 (Midnight Slate & Warm Crimson) */
-  --bg-primary: #0D1219;          /* Deep Restful Midnight Slate (sin #000 puro) */
-  --bg-secondary: #141C26;        /* Superficie de tarjetas y bloques */
-  --bg-tertiary: #1B2533;         /* Inputs, chips y superficies interactivas */
-  --surface-elevated: #202C3D;
+  /* REBRAND STUDIO LUMINOSO & BENTO: Alabastro, Blanco Puro & Azul Cobalto */
+  --bg-primary: #F5F7FA;          /* Alabastro limpio y luminoso */
+  --bg-secondary: #FFFFFF;        /* Superficies blancas nítidas */
+  --bg-tertiary: #EEF2F7;         /* Inputs, chips y fondos secundarios suaves */
+  --surface-elevated: #FFFFFF;
 
-  /* Tipografía Clara y Descansada (WCAG AA+) */
-  --text-primary: #F1F5F9;        /* Títulos — Blanco pizarra suave */
-  --text-secondary: #CBD5E1;      /* Cuerpo — Gris claro descansado */
-  --text-muted: #94A3B8;          /* Metadatos — Legible (AA) */
+  /* Tipografía en Pizarra / Carbón (WCAG AA+) */
+  --text-primary: #0F172A;        /* Títulos — Pizarra profundo */
+  --text-secondary: #475569;      /* Cuerpo — Pizarra medio legible */
+  --text-muted: #64748B;          /* Metadatos — Gris pizarra claro */
 
-  /* Acento Armonizado con el ':' Carmesí del Logo 1:21 + Azul Pizarra Sereno */
-  --accent-color: #C94A45;        /* Carmesí terracota cálido y sobrio */
-  --accent-secondary: #DC5F59;    /* Hover suave */
-  --accent-light: #F2A09B;        /* Tinte rosado/carmesí suave legible sobre oscuro */
-  --accent-soft: rgba(201, 74, 69, 0.14);
-  --accent-blue: #6495B8;         /* Azul pizarra sereno de apoyo */
-  --accent-gradient: linear-gradient(135deg, #C94A45 0%, #B83D38 100%);
-  --accent-glow: rgba(201, 74, 69, 0.22);
-  --blue-glow: rgba(100, 149, 184, 0.18);
+  /* Acento Principal: Azul Cobalto + Esmeralda Profunda */
+  --accent-color: #1D4ED8;        /* Azul Cobalto moderno y sobrio */
+  --accent-secondary: #1E40AF;    /* Cobalto profundo (hover) */
+  --accent-light: #1D4ED8;        /* Legible sobre superficies claras */
+  --accent-soft: #EFF6FF;         /* Tinte azul muy suave para badges/pills */
+  --accent-border-soft: #BFDBFE;
+  --accent-blue: #0F766E;         /* Esmeralda profunda de apoyo */
+  --accent-gradient: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
+  --accent-glow: rgba(29, 78, 216, 0.16);
+  --blue-glow: rgba(15, 118, 110, 0.16);
 
-  /* Bordes sutiles (1px) y Superficies */
-  --border-color: rgba(148, 163, 184, 0.16);
-  --glass-bg: rgba(20, 28, 38, 0.88);
-  --glass-border: rgba(148, 163, 184, 0.16);
-  --glass-border-hover: rgba(201, 74, 69, 0.42);
-  --glass-glow: rgba(201, 74, 69, 0.08);
+  /* Bordes limpios (1px) y Superficies Bento */
+  --border-color: #E2E8F0;
+  --glass-bg: #FFFFFF;
+  --glass-border: #E2E8F0;
+  --glass-border-hover: #93C5FD;
+  --glass-glow: rgba(29, 78, 216, 0.08);
 
-  /* Sombras suaves y radios moderados */
-  --shadow-sm: 0 4px 14px rgba(4, 8, 15, 0.30);
-  --shadow-md: 0 10px 28px rgba(4, 8, 15, 0.42);
-  --shadow-lg: 0 18px 44px rgba(4, 8, 15, 0.55);
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-lg: 18px;
+  /* Sombras de estudio limpias y esquinas definidas */
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-full: 9999px;
-  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Tipografía Limpia y Moderna */
-  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Tipografía Geométrica Limpia: Outfit + Plus Jakarta Sans */
+  --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Contenedor Fluido Zoom-Safe */
   --container-px: clamp(1rem, 2.5vw, 2.25rem);
-  --max-width: min(94%, 1380px);
+  --max-width: min(94%, 1360px);
 }
 
 *,
@@ -69,12 +70,9 @@ body {
   min-height: 100%;
   font-family: var(--font-body);
   background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(ellipse 70% 45% at 15% 0%, rgba(201, 74, 69, 0.08) 0%, transparent 60%),
-    radial-gradient(ellipse 65% 40% at 85% 12%, rgba(100, 149, 184, 0.08) 0%, transparent 60%);
   color: var(--text-primary);
   font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
-  line-height: 1.7;
+  line-height: 1.68;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -82,9 +80,9 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  line-height: 1.18;
+  line-height: 1.14;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
 }
 
@@ -106,7 +104,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--accent-light);
+  outline: 2px solid var(--accent-color);
   outline-offset: 2px;
 }
 
@@ -120,7 +118,7 @@ video {
   max-width: 100%;
 }
 
-/* Identidad Visual Global del Logo 1:21 (Contenedor armónico sobre oscuro) */
+/* Emblema Limpio del Logo Oficial 1:21 */
 .brand-logo-badge {
   display: inline-flex;
   align-items: center;
@@ -128,19 +126,19 @@ video {
   width: 42px;
   height: 42px;
   padding: 4px;
-  background: #F8FAFC;
-  border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 4px 14px rgba(4, 8, 15, 0.35);
+  background: #FFFFFF;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   flex-shrink: 0;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  transition: transform var(--transition-base), border-color var(--transition-base);
 }
 
 .brand-logo-badge-lg {
   width: 52px;
   height: 52px;
   padding: 5px;
-  border-radius: 13px;
+  border-radius: 12px;
 }
 
 .brand-logo-img {
@@ -153,10 +151,10 @@ video {
 .brand-logo-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
-/* Scrollbar Oscura Suave */
+/* Scrollbar Limpia */
 ::-webkit-scrollbar {
   width: 9px;
 }
@@ -164,7 +162,7 @@ video {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #273447;
+  background: #CBD5E1;
   border-radius: 999px;
   border: 2px solid var(--bg-primary);
 }
@@ -183,7 +181,7 @@ video {
   padding-right: var(--container-px);
 }
 
-/* Tarjetas Oscuras Suaves */
+/* Tarjetas Bento de Estudio (Blanco nítido + borde 1px) */
 .corporate-card,
 .glass-panel {
   background: var(--bg-secondary);
@@ -236,7 +234,7 @@ video {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #F8FAFC 0%, #F2A09B 60%, #D9534F 100%);
+  background: linear-gradient(135deg, #1D4ED8 0%, #0F766E 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -244,10 +242,10 @@ video {
 }
 
 .section-padding {
-  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  padding: clamp(3.5rem, 6.5vw, 5.75rem) 0;
 }
 
-/* Animaciones sutiles */
+/* Animaciones */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
@@ -255,11 +253,11 @@ video {
 
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
-  50% { box-shadow: 0 0 0 7px rgba(201, 74, 69, 0); }
+  50% { box-shadow: 0 0 0 8px rgba(29, 78, 216, 0); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .lightning-bolt {

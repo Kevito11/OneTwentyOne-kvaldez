@@ -144,19 +144,19 @@ const Home = () => {
               <div className="hero-featured-card glass-panel animate-fade-in">
                 <div className="featured-card-details" style={{ padding: '1.75rem 1.5rem 1.5rem' }}>
                   <div style={{ marginBottom: '1rem' }}>
-                    <span className="featured-card-badge" style={{ position: 'static', display: 'inline-flex', alignItems: 'center', background: 'var(--accent-soft)', color: 'var(--accent-light)', border: '1px solid rgba(201, 74, 69, 0.30)' }}>
+                    <span className="featured-card-badge" style={{ position: 'static', display: 'inline-flex', alignItems: 'center', background: 'var(--accent-soft)', color: 'var(--accent-color)', border: '1px solid var(--accent-border-soft)' }}>
                       <Sparkles size={13} style={{ marginRight: '5px' }} />
                       PRÓXIMA ACTIVIDAD
                     </span>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1rem' }}>
                     {/* Campamento item */}
-                    <div style={{ padding: '0.95rem 1.1rem', background: 'rgba(27, 37, 51, 0.85)', borderRadius: '12px', border: '1px solid var(--border-color)', borderLeft: '3px solid var(--accent-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
+                    <div style={{ padding: '1rem 1.15rem', background: '#F8FAFC', borderRadius: '12px', border: '1px solid var(--border-color)', borderLeft: '4px solid var(--accent-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                       <div>
-                        <div style={{ fontWeight: '700', fontSize: '0.95rem', color: 'var(--text-primary)' }}>Campamento Jóvenes 2027</div>
+                        <div style={{ fontWeight: '700', fontSize: '0.96rem', color: 'var(--text-primary)' }}>Campamento Jóvenes 2027</div>
                         <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '2px' }}>16 al 18 de Abril, 2027</div>
                       </div>
-                      <Link to="/registro?event=campamento" style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--accent-light)', textDecoration: 'none', padding: '0.4rem 0.85rem', background: 'var(--accent-soft)', border: '1px solid rgba(201, 74, 69, 0.30)', borderRadius: '999px', flexShrink: 0 }}>
+                      <Link to="/registro?event=campamento" style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--accent-color)', textDecoration: 'none', padding: '0.42rem 0.85rem', background: 'var(--accent-soft)', border: '1px solid var(--accent-border-soft)', borderRadius: '8px', flexShrink: 0 }}>
                         Pre-Registro
                       </Link>
                     </div>

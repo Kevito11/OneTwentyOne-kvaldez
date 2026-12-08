@@ -1,33 +1,15 @@
 .page-header {
-  margin-bottom: clamp(2.5rem, 5vw, 4rem);
-  padding-top: 2rem;
-  text-align: center;
-}
-
-.page-header .subtitle {
-  font-family: var(--font-heading);
-  color: var(--accent-color);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-size: 0.82rem;
-  display: inline-block;
-  margin-bottom: 0.85rem;
-}
-
-.page-header .title {
-  font-size: clamp(2.15rem, 4.5vw, 3.6rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.75rem);
+  padding: 1.5rem 0 1.75rem 1.25rem;
+  border-left: 4px solid var(--accent-color);
+  text-align: left !important;
 }
 
 .page-header .description {
-  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
+  font-size: clamp(0.98rem, 1.25vw, 1.08rem);
   color: var(--text-secondary);
   max-width: 62ch;
-  margin: 0 auto;
+  margin: 0;
   line-height: 1.72;
 }
 
@@ -50,8 +32,14 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .activities-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+
 .activity-card {
-  padding: clamp(1.5rem, 2.8vw, 2.4rem);
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-lg);
@@ -63,12 +51,12 @@
   top: 1.25rem;
   right: 1.25rem;
   background: var(--accent-soft);
-  color: var(--accent-light);
-  padding: 0.35rem 0.9rem;
-  border-radius: var(--radius-full);
+  color: var(--accent-color);
+  padding: 0.32rem 0.85rem;
+  border-radius: var(--radius-sm);
   font-size: 0.74rem;
-  font-weight: 600;
-  border: 1px solid rgba(201, 74, 69, 0.30);
+  font-weight: 700;
+  border: 1px solid var(--accent-border-soft);
 }
 
 .activity-title {
@@ -108,17 +96,18 @@
   color: var(--accent-color);
 }
 
-/* Tarjeta Destacada en Oscuro Elevado con Acento Sutil */
+/* Tarjeta Bento Destacada en Blanco con Tinte Cobalto Suave */
 .activity-card.featured {
   grid-column: 1 / -1;
-  border: 1px solid rgba(201, 74, 69, 0.35);
-  background: linear-gradient(135deg, #192230 0%, #141C26 100%);
+  border: 1px solid var(--accent-border-soft);
+  border-left: 4px solid var(--accent-color);
+  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 65%);
   box-shadow: var(--shadow-md);
 }
 
 .activity-card.featured .activity-tag {
   background: var(--accent-color);
-  color: #FAF9F6;
+  color: #FFFFFF;
   border: none;
 }
 
