@@ -5,9 +5,9 @@
 
 .ig-native-section {
   width: 100%;
-  max-width: 980px;
+  max-width: var(--max-width, min(94%, 1520px));
   margin: 0 auto 3rem auto;
-  padding: 0 1rem;
+  padding: 0 var(--container-px, clamp(1rem, 2.5vw, 2.5rem));
   box-sizing: border-box;
   animation: igNativeFadeIn 0.35s ease-out;
 }
@@ -53,37 +53,35 @@
   letter-spacing: -0.02em;
 }
 
-/* Grilla Responsiva: 2 columnas centradas en escritorio, 1 en móviles */
+/* Grilla Responsiva Fluida (Zoom-Safe con minmax(0, 1fr)) */
 .ig-native-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 440px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: center;
   align-items: start;
-  gap: 1.5rem;
+  gap: clamp(1.25rem, 2.2vw, 2rem);
   width: 100%;
   box-sizing: border-box;
 }
 
-/* Si una expira y queda 1 sola, se centra con un ancho máximo armónico */
 .ig-native-grid.ig-grid-count-1 {
-  grid-template-columns: minmax(0, 480px);
+  grid-template-columns: minmax(0, 620px);
 }
 
-/* Tarjeta individual limpia con Glassmorphism */
+/* Tarjeta Editorial Arquitectónica */
 .ig-native-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: rgba(18, 18, 18, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 14px;
-  padding: 0.85rem;
+  background: var(--bg-secondary, #14161A);
+  border: 1px solid var(--glass-border, rgba(244, 241, 234, 0.16));
+  border-radius: var(--radius-md, 6px);
+  padding: clamp(0.85rem, 1.5vw, 1.15rem);
   box-sizing: border-box;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-md, 6px 6px 0 rgba(0, 0, 0, 0.45));
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   overflow: hidden;
+  min-width: 0;
 }
 
 .ig-native-card:hover {
@@ -428,8 +426,8 @@
 .ig-lightbox-modal {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100dvh;
   z-index: 99999;
   display: flex;
   flex-direction: column;

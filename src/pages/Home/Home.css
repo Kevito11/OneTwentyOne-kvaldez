@@ -1,38 +1,33 @@
-/* Hero Section */
+/* Hero Section — Editorial Arquitectónico Asimétrico (12 Columnas) */
 .hero-section {
   position: relative;
-  min-height: 100vh;
+  min-height: min(92vh, 880px);
   display: flex;
   align-items: center;
-  padding-top: 100px;
-  padding-bottom: 60px;
-  overflow: hidden;
+  padding-top: clamp(6.5rem, 10vw, 8.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--border-color);
+  overflow: clip;
 }
 
 .hero-bg-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 80% 18%, rgba(56, 189, 248, 0.12) 0%, transparent 55%),
-    radial-gradient(circle at 18% 78%, rgba(99, 102, 241, 0.12) 0%, transparent 55%),
-    linear-gradient(180deg, rgba(9, 13, 22, 0.25) 0%, var(--bg-primary) 100%);
+    radial-gradient(circle at 85% 15%, rgba(255, 77, 28, 0.12) 0%, transparent 48%),
+    linear-gradient(180deg, rgba(12, 13, 15, 0.1) 0%, rgba(12, 13, 15, 0.85) 100%);
   z-index: -1;
 }
 
 .hero-bg-overlay::after {
   content: '';
   position: absolute;
-  width: 200%;
-  height: 200%;
-  top: -50%;
-  left: -50%;
-  background-image: 
-    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-  opacity: 0.8;
+  inset: 0;
+  background-image: linear-gradient(90deg, rgba(244, 241, 234, 0.04) 1px, transparent 1px);
+  background-size: 16.666% 100%;
+  pointer-events: none;
   z-index: -2;
 }
 
@@ -46,76 +41,86 @@
 }
 
 .hero-subtitle {
-  font-family: var(--font-heading);
-  color: var(--accent-light);
+  font-family: var(--font-mono);
+  color: var(--accent-color);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-size: 0.82rem;
-  margin-bottom: 1.25rem;
+  font-size: 0.78rem;
+  margin-bottom: 1.5rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(56, 189, 248, 0.10);
-  padding: 0.45rem 1.05rem;
-  border-radius: var(--radius-full);
-  border: 1px solid rgba(56, 189, 248, 0.26);
+  background: rgba(255, 77, 28, 0.10);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 77, 28, 0.35);
 }
 
 .hero-title {
-  font-size: clamp(2.45rem, 6.2vw, 5.25rem);
+  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
   font-weight: 800;
-  line-height: 1.04;
-  margin-bottom: 1.35rem;
-  letter-spacing: -0.035em;
+  line-height: 0.98;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
 }
 
 .hero-description {
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
   color: var(--text-secondary);
-  max-width: 600px;
-  margin-bottom: 2rem;
+  max-width: 54ch;
+  margin-bottom: 2.25rem;
   line-height: 1.72;
 }
 
-/* Hero Split Layout */
+/* Hero Split Asimétrico (7fr / 5fr en PC · 1fr en Tablet/Móvil · Zoom-Safe) */
 .hero-split-layout {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(2rem, 4.5vw, 4.5rem);
+  align-items: stretch;
   width: 100%;
+}
+
+@media (max-width: 1023px) {
+  .hero-split-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .hero-content-col {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
 .hero-featured-col {
   display: flex;
-  justify-content: center;
+  justify-content: stretch;
   align-items: center;
   position: relative;
+  min-width: 0;
 }
 
-/* Featured Cover Card */
+/* Bloque Destacado Arquitectónico (Sin max-width rígido para escalar al zoom) */
 .hero-featured-card {
   width: 100%;
-  max-width: 420px;
   overflow: hidden;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
-  box-shadow: var(--shadow-lg);
+  border-top: 4px solid var(--accent-color);
+  background: var(--bg-secondary);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55);
   transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
   position: relative;
 }
 
 .hero-featured-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--glass-border-hover);
-  box-shadow: var(--shadow-lg), 0 0 32px var(--glass-glow);
+  transform: translate(-3px, -3px);
+  border-color: var(--accent-color);
+  box-shadow: 12px 12px 0 rgba(255, 77, 28, 0.25);
 }
 
 .featured-card-image-wrap {
@@ -1855,19 +1860,78 @@
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
+/* Franja Editorial Invertida (Warm Paper #F4F1EA + Onyx Ink) para Pre-Registros */
+.pre-registrations-section {
+  background-color: var(--paper-bg) !important;
+  color: var(--paper-ink);
+  border-top: 2px solid var(--accent-color);
+  border-bottom: 2px solid var(--paper-ink);
+}
+
+.pre-registrations-section .section-header {
+  text-align: left;
+  margin-bottom: 2.5rem;
+}
+
+.pre-registrations-section .section-header h2 {
+  color: var(--paper-ink);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+}
+
+.pre-registrations-section .section-header p {
+  color: var(--paper-muted);
+  margin-left: 0;
+}
+
 .pre-reg-card.campamento {
-  border: 1px solid rgba(5, 150, 105, 0.15);
-  background: rgba(5, 150, 105, 0.015);
+  border: 2px solid var(--paper-ink);
+  background: var(--paper-surface);
+  color: var(--paper-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 8px 8px 0 var(--paper-ink);
 }
 
 .pre-reg-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  transform: translate(-3px, -3px);
+  box-shadow: 11px 11px 0 var(--accent-color);
 }
 
 .pre-reg-card.campamento:hover {
-  border-color: rgba(5, 150, 105, 0.45);
-  box-shadow: 0 12px 30px rgba(5, 150, 105, 0.08);
+  border-color: var(--paper-ink);
+  box-shadow: 11px 11px 0 var(--accent-color);
+}
+
+.pre-reg-card.campamento .pre-reg-title {
+  color: var(--paper-ink);
+}
+
+.pre-reg-card.campamento .pre-reg-desc,
+.pre-reg-card.campamento .pre-reg-meta-list {
+  color: var(--paper-muted);
+  border-top-color: var(--paper-border);
+}
+
+.pre-reg-card.campamento .pre-reg-badge {
+  background: var(--paper-ink);
+  color: var(--paper-bg);
+  border: 1px solid var(--paper-ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+}
+
+.pre-reg-card.campamento .pre-reg-btn {
+  background: var(--accent-color);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pre-reg-card.campamento .pre-reg-btn:hover {
+  background: var(--paper-ink);
+  box-shadow: none;
+  transform: translateY(-2px);
 }
 
 .pre-reg-badge {

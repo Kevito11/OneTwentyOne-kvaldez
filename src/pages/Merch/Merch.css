@@ -1,57 +1,62 @@
 .merch-header {
-  margin-bottom: 5rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left !important;
   position: relative;
 }
 
 .merch-header .subtitle {
-  font-family: var(--font-heading);
-  color: var(--accent-light);
+  font-family: var(--font-mono);
+  color: var(--accent-color);
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-size: 0.85rem;
-  display: block;
-  margin-bottom: 1rem;
+  font-size: 0.8rem;
+  display: inline-block;
+  margin-bottom: 0.9rem;
 }
 
 .merch-header .title {
-  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  font-size: clamp(2.3rem, 5vw, 4.4rem);
   font-weight: 800;
-  margin-bottom: 1.25rem;
-  letter-spacing: -0.03em;
+  margin-bottom: 1.15rem;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
 }
 
 .merch-header .description {
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
   color: var(--text-secondary);
-  max-width: 720px;
-  margin: 0 auto;
+  max-width: 64ch;
+  margin: 0;
   line-height: 1.72;
 }
 
-/* Floating Cart Trigger Button */
+/* Botón Flotante Arquitectónico */
 .cart-trigger-btn {
   position: fixed;
-  bottom: 1.75rem;
-  right: 1.75rem;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: var(--accent-gradient);
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-color);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 2px solid var(--paper-bg);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 99;
-  box-shadow: 0 10px 28px var(--accent-glow);
-  transition: transform 240ms ease, box-shadow 240ms ease;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.6);
+  transition: transform 200ms ease, background-color 200ms ease;
 }
 
 .cart-trigger-btn:hover {
-  transform: scale(1.06);
-  box-shadow: 0 14px 36px rgba(56, 189, 248, 0.42);
+  transform: translate(-2px, -2px);
+  background: var(--paper-bg);
+  color: var(--paper-ink);
 }
 
 .cart-trigger-btn.has-items {
@@ -60,52 +65,51 @@
 
 .cart-badge {
   position: absolute;
-  top: -4px;
-  right: -4px;
-  background: #ff3333;
-  color: white;
-  font-size: 0.8rem;
+  top: -8px;
+  right: -8px;
+  background: var(--paper-ink);
+  color: var(--paper-bg);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 700;
-  border-radius: 50%;
+  border-radius: var(--radius-sm);
   width: 24px;
   height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid var(--text-primary);
-  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  border: 2px solid var(--paper-bg);
 }
 
-/* Products Grid (1 col Móvil · 2 cols Tablet · 3 cols PC) */
+/* Grilla Editorial Fluida (1 col Móvil · 2 cols Tablet · 3 cols PC · Destacado Asimétrico) */
 .products-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.2vw, 2rem);
   margin-bottom: 5rem;
+  width: 100%;
 }
 
 @media (min-width: 768px) {
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
   }
 }
 
 @media (min-width: 1024px) {
   .products-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.25rem;
   }
 }
 
 .product-card {
   display: flex;
   flex-direction: column;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   height: 100%;
   width: 100%;
-  margin: 0 auto;
+  min-width: 0;
 }
 
 .product-image-container {

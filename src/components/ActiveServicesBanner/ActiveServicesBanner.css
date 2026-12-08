@@ -613,8 +613,8 @@
 .services-lightbox-overlay {
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100dvh;
   background: rgba(5, 7, 12, 0.95);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -691,7 +691,7 @@
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
-  max-width: calc(100vw - 2rem);
+  max-width: calc(100% - 2rem);
   box-sizing: border-box;
   position: relative;
 }
@@ -798,7 +798,7 @@
     margin-top: 0.5rem;
     padding: 0.3rem 0.45rem 0.3rem 0.95rem;
     gap: 0.65rem;
-    max-width: calc(100vw - 1.5rem);
+    max-width: calc(100% - 1.5rem);
   }
 
   .toolbar-ministry-name {

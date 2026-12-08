@@ -22,7 +22,7 @@ function AppContent() {
   const hideLayout = isTicketPage || isPreorderPage || isConfirmPage;
 
   return (
-    <div className="app-container w-full min-h-screen flex flex-col font-sans relative overflow-x-hidden">
+    <div className="app-container w-full min-h-screen flex flex-col font-sans relative overflow-x-clip">
 
       {/* Background Lightning Bolt */}
       <svg className="bg-animal-stripes lightning-bolt" viewBox="0 0 1000 1000" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" xmlns="http://www.w3.org/2000/svg">
