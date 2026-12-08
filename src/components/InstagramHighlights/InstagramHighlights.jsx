@@ -14,6 +14,7 @@ import {
   Info 
 } from 'lucide-react';
 import { getImageUrl } from '../../config/images';
+import { lockBodyScroll, unlockBodyScroll } from '../../utils/scrollLock';
 import './InstagramHighlights.css';
 
 /**
@@ -744,14 +745,8 @@ function PublicationCard({
   };
 
   return (
-    <article className="ig-native-card glass-panel">
-      {/* Cabecera de la tarjeta */}
-      <div className="ig-native-card-header">
-        <span className="ig-native-badge">{post.badge}</span>
-        <span className="ig-native-ministerio">{post.ministerio}</span>
-      </div>
-
-      {/* Visor de Imagen / Carrusel interactivo (Primer clic abre el modal) */}
+    <article className="ig-native-card ig-image-only-card glass-panel">
+      {/* Visor de Imagen / Carrusel interactivo (Solo imagen; tocar abre el visor) */}
       <div
         className="ig-native-image-container is-clickable"
         onClick={handlePhotoClick}
@@ -797,12 +792,6 @@ function PublicationCard({
             <span>{currentIndex + 1} / {images.length}</span>
           </div>
         )}
-
-        {/* Hint sutil para primer clic */}
-        <div className={`ig-tap-hint ${hasMultiple ? 'with-dots' : ''}`}>
-          <Info size={12} />
-          <span>{post.infoCompleta ? 'Toca para leer toda la información' : 'Toca para ampliar foto'}</span>
-        </div>
 
         {/* Flechas de navegación para JOPECE */}
         {hasMultiple && (
@@ -853,37 +842,6 @@ function PublicationCard({
           </div>
         )}
       </div>
-
-      {/* Pie de la tarjeta */}
-      <div className="ig-native-footer">
-        <div className="ig-native-title-col">
-          <h3 className="ig-native-tema">{post.titulo}</h3>
-          <span className="ig-native-subtext">{post.subtitulo}</span>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
-          {post.registrationUrl && (
-            <Link
-              to={post.registrationUrl}
-              className="ig-native-details-btn"
-              style={{ background: 'rgba(239, 68, 68, 0.2)', borderColor: 'rgba(239, 68, 68, 0.45)', color: '#fca5a5', textDecoration: 'none' }}
-              title="Registrarse a la actividad"
-            >
-              <span>Registro</span>
-              <ArrowUpRight size={15} />
-            </Link>
-          )}
-          <button
-            type="button"
-            className="ig-native-details-btn"
-            onClick={() => onOpenModal(post.id, currentIndex)}
-            title={post.infoCompleta ? 'Leer toda la información de la actividad' : 'Ver foto y detalles'}
-          >
-            <span>{post.infoCompleta ? 'Ver info' : 'Ver foto'}</span>
-            <ArrowUpRight size={15} />
-          </button>
-        </div>
-      </div>
     </article>
   );
 }
@@ -922,16 +880,12 @@ export default function InstagramHighlights() {
     return () => clearInterval(timer);
   }, []);
 
-  // 3. Bloquear scroll del fondo al abrir el Lightbox Modal
+  // 3. Bloquear scroll del fondo al abrir el Lightbox Modal (PC y Móvil)
   useEffect(() => {
-    if (activeModalData) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-
+    if (!activeModalData) return;
+    lockBodyScroll();
     return () => {
-      document.body.style.overflow = '';
+      unlockBodyScroll();
     };
   }, [activeModalData]);
 

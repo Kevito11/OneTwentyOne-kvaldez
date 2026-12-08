@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Calendar, Clock, MapPin, ExternalLink, X, ChevronLeft, ChevronRight, Heart, MessageCircle, Send, Bookmark, MoreHorizontal } from 'lucide-react';
+import { Calendar, Clock, MapPin, ExternalLink, X } from 'lucide-react';
 import { getImageUrl } from '../../config/images';
+import { lockBodyScroll, unlockBodyScroll } from '../../utils/scrollLock';
 import './Activities.css';
 
 // Publicación oficial de Instagram de la Media Vigilia
@@ -40,23 +41,6 @@ const getDynamicTargetDate = (month, day, hour = 0, minute = 0) => {
   return target;
 };
 
-const CONFERENCIA_SCHEDULE = [
-  { time: "03:00 PM", type: "Registro", title: "Registro y Recepción", desc: "Recepción de participantes y entrega de acreditaciones." },
-  { time: "04:00 PM", type: "Inicio", title: "Bienvenida e Inicio", desc: "Apertura oficial de la Conferencia Juvenil Sin Filtros." },
-  { time: "04:10 PM", type: "Adoración", title: "Tiempo de Alabanzas", desc: "Tiempo dedicado a cantar al Señor en comunidad." },
-  { time: "04:25 PM", type: "Sesión 1", title: "La Máscara de la Apariencia", desc: "Primera sesión plenaria de la conferencia." },
-  { time: "05:10 PM", type: "Receso", title: "Break", desc: "Un receso para descansar y compartir un refrigerio." },
-  { time: "05:45 PM", type: "Sesión 2", title: "Lo que Dios ve en Secreto", desc: "Segunda sesión plenaria de la conferencia." },
-  { time: "06:30 PM", type: "Adoración", title: "Tiempo de Alabanzas", desc: "Tiempo dedicado a cantar al Señor en comunidad." },
-  { time: "06:40 PM", type: "Receso", title: "Break", desc: "Un receso para descansar y compartir un refrigerio." },
-  { time: "07:10 PM", type: "Actividad", title: "El Aplatana'o", desc: "Espacio dinámico y participativo de la conferencia." },
-  { time: "07:15 PM", type: "Adoración", title: "Tiempo de Alabanzas", desc: "Tiempo dedicado a cantar al Señor en comunidad." },
-  { time: "07:25 PM", type: "Sesión 3", title: "Una Generación Auténtica", desc: "Tercera sesión plenaria de la conferencia." },
-  { time: "08:10 PM", type: "Interacción", title: "Preguntas y Respuestas", desc: "Sección interactiva para resolver dudas con los expositores." },
-  { time: "08:40 PM", type: "Adoración", title: "Tiempo de Alabanzas", desc: "Tiempo dedicado a cantar al Señor en comunidad." },
-  { time: "08:50 PM", type: "Cierre", title: "Cierre", desc: "Palabras finales y despedida del evento." }
-];
-
 const activitiesList = [
   {
     id: 3,
@@ -68,7 +52,14 @@ const activitiesList = [
     description: "Una media vigilia especial conectada con la conferencia 'Sin Filtros' 2026, diseñada con el propósito de preparar nuestros corazones, buscar al Señor en oración unida y clamar por Su gracia sobre la conferencia.",
     tag: "Evento Concluido",
     featured: true,
-    isCompleted: true
+    isCompleted: true,
+    instagramPostId: VIGILIA_INSTAGRAM_POST_ID,
+    instagramUrl: `https://www.instagram.com/p/${VIGILIA_INSTAGRAM_POST_ID}/?img_index=1`,
+    instagramLabel: 'Media Vigilia "RESET"',
+    poster: getImageUrl("/media-vigilia-reset.jpeg"),
+    galleryImages: [
+      getImageUrl("/media-vigilia-reset.jpeg")
+    ]
   },
   {
     id: 0,
@@ -80,7 +71,36 @@ const activitiesList = [
     description: "Un encuentro diseñado para jóvenes con el propósito de compartir en adoración, profundizar en el estudio de la Palabra de Dios y disfrutar de un tiempo de comunión cristiana.",
     tag: "Evento Concluido",
     featured: true,
-    isCompleted: true
+    isCompleted: true,
+    instagramPostId: "DePUCb2nNCn",
+    instagramUrl: "https://www.instagram.com/p/DePUCb2nNCn/?img_index=1",
+    instagramLabel: 'Conferencia "Sin Filtros" 2026',
+    poster: getImageUrl("/sin-filtro-poster.jpeg"),
+    galleryImages: [
+      getImageUrl("/sin-filtro-poster.jpeg"),
+      getImageUrl("/sin-filtros-theme.jpeg"),
+      getImageUrl("/conferencia-juvenil-sin-filtros-amarillo.jpeg"),
+      getImageUrl("/conferencia-juvenil-sin-filtros-naranja.jpeg"),
+      getImageUrl("/expositores-sin-filtros-amarillo.jpeg"),
+      getImageUrl("/expositores-sin-filtros-naranja.jpeg")
+    ]
+  },
+  {
+    id: 7,
+    title: "Compartir de Jóvenes 2026: 'Christmas x Grace'",
+    date: "Sábado 5 de Diciembre, 2026",
+    time: "07:00 PM",
+    location: "Salón Principal ICC",
+    mapLink: "https://maps.app.goo.gl/jRX8PC4S3oVrPMQz6",
+    description: "Nuestro tradicional compartir de fin de año (Siervos x JOPECE). Un tiempo especial de comunión, dinámicas, gratitud y compañerismo cristiano.",
+    tag: "Evento Concluido",
+    featured: true,
+    isCompleted: true,
+    instagramPostId: null,
+    instagramUrl: null,
+    instagramLabel: 'Compartir de Jóvenes 2026',
+    poster: null,
+    galleryImages: []
   },
   {
     id: 6,
@@ -112,14 +132,14 @@ const activitiesList = [
   }
 ];
 
-const ActivityCard = ({ activity, countdowns, onSelect, liveStatus }) => {
+const ActivityCard = ({ activity, countdowns, onSelect, liveStatus, isGridCard = false }) => {
   const isConferencia = activity.id === 0;
   const isVigilia = activity.id === 3;
   const isLiveActive = isConferencia && (liveStatus === 'live_now' || liveStatus === 'live_today');
 
   return (
     <div 
-      className={`activity-card glass-panel ${activity.featured ? 'featured' : ''} ${isVigilia ? 'vigilia-theme' : ''}`}
+      className={`activity-card glass-panel ${activity.featured && !isGridCard ? 'featured' : ''} ${isVigilia ? 'vigilia-theme' : ''}`}
       onClick={() => onSelect(activity)}
       style={{ cursor: 'pointer' }}
       title="Haz clic para ver detalles de esta actividad"
@@ -189,7 +209,7 @@ const ActivityCard = ({ activity, countdowns, onSelect, liveStatus }) => {
                   onSelect(activity);
                 }}
               >
-                {isVigilia ? 'Ver Fotos' : 'Ver Detalles'}
+                Ver Fotos
               </button>
             </>
           )}
@@ -265,10 +285,25 @@ const ActivityCard = ({ activity, countdowns, onSelect, liveStatus }) => {
   );
 };
 
-const Activities = () => {
+// Visor oficial centrado de la publicación de Instagram (sin /captioned/, sin scale() para preservar toques en celular)
+const InstagramPostViewer = ({ postId, title }) => {
+  return (
+    <div className="ig-embed-centered-wrap">
+      <iframe
+        src={`https://www.instagram.com/p/${postId}/embed/`}
+        className="ig-embed-centered-iframe"
+        frameBorder="0"
+        scrolling="no"
+        allowTransparency="true"
+        title={`Publicación de Instagram - ${title}`}
+      />
+    </div>
+  );
+};
+
+const Activities = ({ completedOnly = false }) => {
   const [selectedActivity, setSelectedActivity] = useState(null);
   const [modalScrolled, setModalScrolled] = useState(false);
-  const [showFullSchedule, setShowFullSchedule] = useState(false);
 
   const handleModalScroll = (e) => {
     if (e.target.scrollTop > 40) {
@@ -280,9 +315,6 @@ const Activities = () => {
 
   useEffect(() => {
     setModalScrolled(false);
-    if (!selectedActivity) {
-      setShowFullSchedule(false);
-    }
   }, [selectedActivity]);
 
   // Listen to hash changes for real-time image updates during local testing
@@ -330,34 +362,11 @@ const Activities = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // Load official Instagram embed script when Media Vigilia modal is opened
+  // Prevent background scroll (PC & Mobile), handle modal class and listen to Escape key
   useEffect(() => {
-    if (selectedActivity && selectedActivity.id === 3) {
-      if (window.instgrm) {
-        window.instgrm.Embeds.process();
-      } else {
-        const script = document.createElement('script');
-        script.src = '//www.instagram.com/embed.js';
-        script.async = true;
-        script.onload = () => {
-          if (window.instgrm) {
-            window.instgrm.Embeds.process();
-          }
-        };
-        document.body.appendChild(script);
-      }
-    }
-  }, [selectedActivity]);
-
-  // Prevent background scroll, handle modal class and listen to Escape key
-  useEffect(() => {
-    if (selectedActivity) {
-      document.body.style.overflow = 'hidden';
-      document.body.classList.add('activity-details-open');
-    } else {
-      document.body.style.overflow = '';
-      document.body.classList.remove('activity-details-open');
-    }
+    if (!selectedActivity) return;
+    lockBodyScroll();
+    document.body.classList.add('activity-details-open');
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
@@ -368,7 +377,7 @@ const Activities = () => {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      document.body.style.overflow = '';
+      unlockBodyScroll();
       document.body.classList.remove('activity-details-open');
       window.removeEventListener('keydown', handleKeyDown);
     };
@@ -382,47 +391,33 @@ const Activities = () => {
       <div className="container">
         
         <div className="page-header text-center">
-          <span className="subtitle">Comunidad Activa</span>
-          <h1 className="title">Nuestras <span className="text-gradient">Actividades</span></h1>
+          <span className="subtitle">{completedOnly ? 'Galería de Recuerdos' : 'Comunidad Activa'}</span>
+          <h1 className="title">
+            {completedOnly ? (
+              <>Actividades <span className="text-gradient">Concluidas</span></>
+            ) : (
+              <>Nuestras <span className="text-gradient">Actividades</span></>
+            )}
+          </h1>
           <p className="description">
-            No somos solo un evento anual, somos una familia de fe que camina unida. Encuentra tu lugar y acompáñanos en nuestras reuniones semanales.
+            {completedOnly
+              ? 'Revive y explora las fotos de los eventos especiales que ya hemos celebrado como ministerio.'
+              : 'No somos solo un evento anual, somos una familia de fe que camina unida. Encuentra tu lugar y acompáñanos en nuestras próximas actividades y reuniones semanales.'}
           </p>
         </div>
 
-        <div className="activities-grid">
-          {upcomingActivities.map(activity => (
+        <div className={`activities-grid animate-fade-in ${completedOnly ? 'concluded-grid' : ''}`}>
+          {(completedOnly ? pastActivities : upcomingActivities).map(activity => (
             <ActivityCard 
               key={activity.id} 
               activity={activity} 
               countdowns={countdowns} 
               onSelect={setSelectedActivity} 
               liveStatus={liveStatus}
+              isGridCard={completedOnly}
             />
           ))}
         </div>
-
-        {pastActivities.length > 0 && (
-          <div className="past-activities-section" style={{ marginTop: '5rem' }}>
-            <div className="activities-section-header text-center" style={{ marginBottom: '3rem' }}>
-              <span className="subtitle">Galería de Recuerdos</span>
-              <h2 className="title" style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: '800', letterSpacing: '-1px' }}>Actividades <span className="text-gradient">Concluidas</span></h2>
-              <p className="description" style={{ fontSize: '1.05rem', marginTop: '0.5rem', color: 'var(--text-secondary)' }}>
-                Revive y explora los momentos especiales de los eventos que ya hemos celebrado.
-              </p>
-            </div>
-            <div className="activities-grid">
-              {pastActivities.map(activity => (
-                <ActivityCard 
-                  key={activity.id} 
-                  activity={activity} 
-                  countdowns={countdowns} 
-                  onSelect={setSelectedActivity} 
-                  liveStatus={liveStatus}
-                />
-              ))}
-            </div>
-          </div>
-        )}
 
       </div>
 
@@ -501,351 +496,35 @@ const Activities = () => {
                 </div>
               </div>
 
-              {/* Conferencia specific section: Show YouTube Live, posters, preorder and schedule */}
-              {selectedActivity.id === 0 && (
-                <>
-                  {(liveStatus === 'live_now' || liveStatus === 'live_today') && (
-                    <div className="modal-section" style={{ marginBottom: '3rem' }}>
-                      <div className="glass-panel" style={{ padding: '1.8rem', borderRadius: '16px', border: '1px solid rgba(239, 68, 68, 0.35)', background: 'rgba(239, 68, 68, 0.04)' }}>
-                        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem', marginBottom: '1.2rem' }}>
-                          <div style={{ fontSize: '2.2rem', lineHeight: 1 }}>📺</div>
-                          <div>
-                            <h3 style={{ fontWeight: '800', fontSize: '1.2rem', marginBottom: '0.4rem', color: 'var(--text-primary)' }}>
-                              {liveStatus === 'live_now' ? '🔴 Transmisión en Directo (4:00 PM - 9:00 PM)' : '📺 Transmisión en Vivo Hoy (4:00 PM - 9:00 PM)'}
-                            </h3>
-                            <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: '1.6', margin: 0 }}>
-                              {liveStatus === 'live_now'
-                                ? 'La conferencia está siendo transmitida en vivo a través de nuestro canal oficial de YouTube. Puedes conectarte ahora mismo desde cualquier dispositivo.'
-                                : 'La conferencia será transmitida en directo a través de nuestro canal oficial de YouTube de 4:00 PM a 9:00 PM. Podrás verla gratis desde cualquier lugar.'}
-                            </p>
-                          </div>
-                        </div>
-                        <a
-                          href={YOUTUBE_STREAMS_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-primary"
-                          style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', padding: '0.8rem 2rem', textDecoration: 'none', width: 'fit-content' }}
-                        >
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                          Ver Transmisión en YouTube
-                        </a>
-                      </div>
+              {/* Vista de Fotos de Instagram para TODAS las Actividades Concluidas (Centrado y táctil en celular y PC) */}
+              {selectedActivity.isCompleted && (
+                <div className="modal-section" style={{ marginBottom: '2.5rem' }}>
+                  <h3 className="modal-section-title">Galería de Fotos</h3>
+                  {selectedActivity.instagramPostId ? (
+                    <InstagramPostViewer
+                      key={selectedActivity.instagramPostId}
+                      postId={selectedActivity.instagramPostId}
+                      title={selectedActivity.title}
+                    />
+                  ) : (
+                    <div
+                      className="glass-panel"
+                      style={{
+                        padding: '2.25rem 1.5rem',
+                        textAlign: 'center',
+                        borderRadius: '16px',
+                        border: '1px dashed var(--border-strong)',
+                        background: 'var(--bg-tertiary)',
+                        maxWidth: '460px',
+                        margin: '0 auto'
+                      }}
+                    >
+                      <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.96rem' }}>
+                        La galería de fotos de esta actividad estará disponible próximamente.
+                      </p>
                     </div>
                   )}
-
-                  <div className="modal-section" style={{ marginBottom: '3rem' }}>
-                    <h3 className="modal-section-title">Afiches Oficiales</h3>
-                    <div 
-                      style={{ 
-                        display: 'grid', 
-                        gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', 
-                        gap: '2rem', 
-                        justifyContent: 'center', 
-                        alignItems: 'center' 
-                      }}
-                    >
-                      <div 
-                        className="glass-panel" 
-                        style={{ 
-                          overflow: 'hidden', 
-                          borderRadius: '16px', 
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
-                          background: 'rgba(10, 10, 10, 0.5)',
-                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)'
-                        }}
-                      >
-                        <img 
-                          src={getImageUrl("/sin-filtro-poster.jpeg")} 
-                          alt="Afiche Conferencia Sin Filtros - Opción 1" 
-                          style={{ width: '100%', display: 'block', height: 'auto', objectFit: 'cover' }} 
-                        />
-                      </div>
-                      <div 
-                        className="glass-panel" 
-                        style={{ 
-                          overflow: 'hidden', 
-                          borderRadius: '16px', 
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
-                          background: 'rgba(10, 10, 10, 0.5)',
-                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)'
-                        }}
-                      >
-                        <img 
-                          src={getImageUrl("/sin-filtros-theme.jpeg")} 
-                          alt="Afiche Conferencia Sin Filtros - Opción 2" 
-                          style={{ width: '100%', display: 'block', height: 'auto', objectFit: 'cover' }} 
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Food Pre-Order Section */}
-                  <div className="modal-section" style={{ marginBottom: '3rem', borderTop: '1px solid var(--border-color)', paddingTop: '2rem' }}>
-                    <h3 className="modal-section-title">🍔 Pre-Orden de Comida (Breaks)</h3>
-                    <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '1.5rem', lineHeight: '1.6' }}>
-                      Durante la conferencia contaremos con varios negocios invitados en los recesos. Si ya estás registrado o vas a registrarte ahora, podrás pre-ordenar tus platos con anticipación para asegurar tu comida y agilizar la entrega.
-                    </p>
-
-                    {/* Menús de comida */}
-                    <div style={{ 
-                      display: 'grid', 
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-                      gap: '1.5rem', 
-                      marginTop: '1.5rem',
-                      marginBottom: '2rem'
-                    }}>
-                      {/* Menú #1: Pechurica La Fe */}
-                      <div 
-                        className="glass-panel" 
-                        style={{ 
-                          padding: '1.8rem', 
-                          borderRadius: '16px', 
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
-                          background: 'rgba(10, 10, 10, 0.3)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          minHeight: '250px',
-                          textAlign: 'center',
-                          gap: '1rem'
-                        }}
-                      >
-                        <img 
-                          src={getImageUrl('/pechurica-logo.png')} 
-                          alt="Logo Pechurica La Fe" 
-                          style={{ 
-                            width: '75px', 
-                            height: '75px', 
-                            borderRadius: '50%', 
-                            objectFit: 'cover', 
-                            border: '2px solid rgba(255, 255, 255, 0.1)',
-                            marginBottom: '0.3rem',
-                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)'
-                          }} 
-                        />
-                        <div>
-                          <h4 style={{ fontSize: '1.15rem', fontWeight: '800', marginBottom: '0.3rem', color: 'var(--text-primary)' }}>
-                            Pechurica La Fe
-                          </h4>
-                          <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.4', marginBottom: '0.8rem' }}>
-                            Pechuricas crujientes acompañadas de papas fritas y salsas especiales.
-                          </p>
-                          <a 
-                            href="https://www.instagram.com/pechuricalaferd/" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            style={{ 
-                              display: 'inline-flex', 
-                              alignItems: 'center', 
-                              gap: '6px', 
-                              fontSize: '0.85rem', 
-                              fontWeight: '700', 
-                              color: 'var(--accent-color)', 
-                              textDecoration: 'none' 
-                            }}
-                          >
-                            <span>@pechuricalaferd</span>
-                            <ExternalLink size={12} />
-                          </a>
-                        </div>
-                      </div>
-
-                      {/* Menú #2: Marité Postres Artesanales */}
-                      <div 
-                        className="glass-panel" 
-                        style={{ 
-                          padding: '1.8rem', 
-                          borderRadius: '16px', 
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
-                          background: 'rgba(10, 10, 10, 0.3)',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          minHeight: '250px',
-                          textAlign: 'center',
-                          gap: '1rem'
-                        }}
-                      >
-                        <img 
-                          src={getImageUrl('/marite-logo.png')} 
-                          alt="Logo Marité Postres Artesanales" 
-                          style={{ 
-                            width: '75px', 
-                            height: '75px', 
-                            borderRadius: '50%', 
-                            objectFit: 'cover', 
-                            border: '2px solid rgba(255, 255, 255, 0.1)',
-                            marginBottom: '0.3rem',
-                            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.3)'
-                          }} 
-                        />
-                        <div>
-                          <h4 style={{ fontSize: '1.15rem', fontWeight: '800', marginBottom: '0.3rem', color: 'var(--text-primary)' }}>
-                            Marité Postres Artesanales
-                          </h4>
-                          <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.4', marginBottom: '0.8rem' }}>
-                            Helados artesanales súper cremosos sabor Coco, Coco Fresa, Chinola Cremosa, Dulce de Leche y Bizcocho Marmolado.
-                          </p>
-                          <a 
-                            href="https://www.instagram.com/maritepostresartesanales/" 
-                            target="_blank" 
-                            rel="noopener noreferrer" 
-                            style={{ 
-                              display: 'inline-flex', 
-                              alignItems: 'center', 
-                              gap: '6px', 
-                              fontSize: '0.85rem', 
-                              fontWeight: '700', 
-                              color: 'var(--accent-color)', 
-                              textDecoration: 'none' 
-                            }}
-                          >
-                            <span>@maritepostresartesanales</span>
-                            <ExternalLink size={12} />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-                      <Link 
-                        to="/menu-preorden" 
-                        className="btn-primary"
-                        style={{ 
-                          display: 'inline-flex', 
-                          padding: '0.8rem 2rem', 
-                          textDecoration: 'none', 
-                          alignItems: 'center', 
-                          gap: '8px', 
-                          width: 'fit-content'
-                        }}
-                      >
-                        <span>Pre-ordenar Comida Ahora</span>
-                      </Link>
-                      <span style={{ fontSize: '0.85rem', color: 'var(--accent-light)', fontStyle: 'italic' }}>
-                        * Asegura tu comida/refrigerio con anticipación y retírala sin filas en los recesos de la conferencia.
-                      </span>
-                    </div>
-                  </div>
-                  <div className="modal-section" style={{ marginBottom: '3rem' }}>
-                    <h3 className="modal-section-title">Programa de la Conferencia</h3>
-                    <div className="timeline-container" style={{ maxWidth: '100%' }}>
-                      {(showFullSchedule ? CONFERENCIA_SCHEDULE : CONFERENCIA_SCHEDULE.slice(0, 3)).map((item, idx) => (
-                        <div key={idx} className="timeline-item glass-panel animate-fade-in">
-                          <div className="timeline-time">
-                            <span className="time-hour">{item.time}</span>
-                            <span className="time-type">{item.type}</span>
-                          </div>
-                          <div className="timeline-details">
-                            <h3>{item.title}</h3>
-                            <p>{item.desc}</p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2rem' }}>
-                      <button 
-                        onClick={() => setShowFullSchedule(!showFullSchedule)}
-                        className="btn-secondary-sm"
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '8px',
-                          padding: '0.65rem 1.5rem',
-                          borderRadius: '50px',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          color: 'var(--text-primary)',
-                          cursor: 'pointer',
-                          fontWeight: '700',
-                          transition: 'all 0.2s ease',
-                          fontSize: '0.88rem'
-                        }}
-                      >
-                        <span>{showFullSchedule ? 'Ver Menos' : 'Ver Programa Completo'}</span>
-                        <span style={{ fontSize: '0.8rem', transform: showFullSchedule ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 0.2s ease' }}>▼</span>
-                      </button>
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {/* Media Vigilia RESET specific section: Official Instagram Live Embed */}
-              {selectedActivity.id === 3 && (
-                <>
-                  <div className="modal-section" style={{ marginBottom: '3rem' }}>
-                    <h3 className="modal-section-title">Fotos del Evento (Instagram)</h3>
-                    <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', lineHeight: '1.6' }}>
-                      Explora la publicación oficial de nuestra Media Vigilia <strong>"RESET"</strong> directamente desde Instagram:
-                    </p>
-                    
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', maxWidth: '540px', margin: '0 auto' }}>
-                      <iframe
-                        src={`https://www.instagram.com/p/${VIGILIA_INSTAGRAM_POST_ID}/embed/captioned/`}
-                        width="100%"
-                        height="720"
-                        frameBorder="0"
-                        scrolling="no"
-                        allowTransparency="true"
-                        style={{
-                          border: 'none',
-                          borderRadius: '16px',
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          width: '100%',
-                          maxWidth: '540px',
-                          minHeight: '680px',
-                          boxShadow: '0 12px 36px rgba(0, 0, 0, 0.4)'
-                        }}
-                        title="Publicación oficial de Instagram Media Vigilia RESET"
-                      ></iframe>
-                      
-                      <a 
-                        href={`https://www.instagram.com/p/${VIGILIA_INSTAGRAM_POST_ID}/?img_index=1`}
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="btn-primary"
-                        style={{ marginTop: '1.2rem', display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '0.75rem 1.8rem', textDecoration: 'none' }}
-                      >
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                        Abrir publicación en Instagram
-                      </a>
-                    </div>
-                  </div>
-
-                  <div className="modal-section" style={{ marginBottom: '3rem' }}>
-                    <h3 className="modal-section-title">Afiche Oficial del Evento</h3>
-                    <div 
-                      style={{ 
-                        display: 'flex', 
-                        justifyContent: 'center', 
-                        alignItems: 'center' 
-                      }}
-                    >
-                      <div 
-                        className="glass-panel" 
-                        style={{ 
-                          overflow: 'hidden', 
-                          borderRadius: '16px', 
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
-                          background: 'rgba(10, 10, 10, 0.5)',
-                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
-                          maxWidth: '320px',
-                          width: '100%'
-                        }}
-                      >
-                        <img 
-                          src={getImageUrl("/media-vigilia-reset.jpeg")} 
-                          alt="Afiche Oficial Media Vigilia RESET" 
-                          style={{ width: '100%', display: 'block', height: 'auto', objectFit: 'cover' }} 
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </>
+                </div>
               )}
 
               {/* Campamento de Jóvenes specific section */}

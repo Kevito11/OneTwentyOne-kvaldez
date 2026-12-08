@@ -5,9 +5,9 @@
 
 .ig-native-section {
   width: 100%;
-  max-width: var(--max-width, min(94%, 1520px));
-  margin: 0 auto 3rem auto;
-  padding: 0 var(--container-px, clamp(1rem, 2.5vw, 2.5rem));
+  max-width: 100%;
+  margin: 0 auto 2.75rem auto;
+  padding: 0;
   box-sizing: border-box;
   animation: igNativeFadeIn 0.35s ease-out;
 }
@@ -76,10 +76,10 @@
 }
 
 .ig-native-grid.ig-grid-count-1 {
-  grid-template-columns: minmax(0, 620px);
+  grid-template-columns: minmax(0, min(100%, 720px));
 }
 
-/* Tarjeta Suave en Marfil */
+/* Tarjeta Unificada Día y Noche */
 .ig-native-card {
   position: relative;
   display: flex;
@@ -90,15 +90,26 @@
   padding: clamp(0.85rem, 1.5vw, 1.15rem);
   box-sizing: border-box;
   box-shadow: var(--shadow-md);
-  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.24s ease;
   overflow: hidden;
   min-width: 0;
+  animation: subtleClickPulse 4.4s ease-in-out infinite;
+}
+
+.ig-native-card:nth-child(even) {
+  animation-delay: 1.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ig-native-card {
+    animation: none;
+  }
 }
 
 .ig-native-card:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: var(--glass-border-hover);
   transform: translateY(-2px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--shadow-lg);
 }
 
 /* Cabecera interna de la tarjeta */
@@ -108,25 +119,25 @@
   align-items: center;
   margin-bottom: 0.65rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-color);
   gap: 0.5rem;
 }
 
 .ig-native-badge {
   font-size: 0.7rem;
   font-weight: 700;
-  color: var(--accent-blue, #0ea5e9);
-  background: rgba(14, 165, 233, 0.12);
-  border: 1px solid rgba(14, 165, 233, 0.28);
-  padding: 0.2rem 0.55rem;
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border-soft);
+  padding: 0.22rem 0.6rem;
   border-radius: 6px;
   white-space: nowrap;
 }
 
 .ig-native-ministerio {
   font-size: 0.76rem;
-  color: var(--text-secondary, #94a3b8);
-  font-weight: 500;
+  color: var(--text-secondary);
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -137,11 +148,19 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  background: #09090b;
+  background: var(--bg-tertiary);
   border-radius: 10px;
   overflow: hidden;
   user-select: none;
   display: block;
+}
+
+.ig-native-card.ig-image-only-card {
+  padding: 0;
+}
+
+.ig-native-card.ig-image-only-card .ig-native-image-container {
+  border-radius: calc(var(--radius-lg) - 1px);
 }
 
 /* Track de carrusel con CSS Scroll Snap nativo (Mobile y Desktop) */
@@ -152,6 +171,7 @@
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
+  touch-action: pan-x pan-y;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE / Edge */
@@ -307,22 +327,23 @@
   z-index: 3;
 }
 
-/* Flechas de navegación interactiva */
+/* Flechas de navegación interactiva (PC y Celular) */
 .ig-nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 32px;
-  height: 32px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(15, 23, 34, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   z-index: 4;
+  touch-action: manipulation;
   transition: background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
   padding: 0;
   outline: none;
@@ -879,10 +900,10 @@
   gap: 0.35rem;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 0.4rem 0.75rem;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 0.44rem 0.8rem;
   border-radius: 8px;
   cursor: pointer;
   transition: all 0.2s ease;
@@ -890,9 +911,9 @@
 }
 
 .ig-native-details-btn:hover {
-  background: var(--accent-color, #f59e0b);
-  border-color: var(--accent-color, #f59e0b);
-  color: #000000;
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-bg);
+  color: var(--text-on-accent);
   transform: translateY(-1px);
 }
 
@@ -905,7 +926,7 @@
 }
 
 .ig-native-title-link:hover .ig-native-tema {
-  color: var(--accent-color, #f59e0b);
+  color: var(--accent-light);
 }
 
 /* Pie de la tarjeta */
@@ -915,7 +936,7 @@
   align-items: center;
   margin-top: 0.85rem;
   padding-top: 0.65rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid var(--border-color);
   gap: 0.75rem;
   flex-wrap: wrap;
 }
@@ -929,9 +950,9 @@
 }
 
 .ig-native-tema {
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  color: #ffffff;
+  color: var(--text-primary);
   margin: 0;
   white-space: nowrap;
   overflow: hidden;
@@ -939,8 +960,8 @@
 }
 
 .ig-native-subtext {
-  font-size: 0.73rem;
-  color: #94a3b8;
+  font-size: 0.75rem;
+  color: var(--text-muted);
 }
 
 .ig-native-link-btn {
@@ -949,10 +970,10 @@
   gap: 0.35rem;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 0.4rem 0.75rem;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  padding: 0.44rem 0.8rem;
   border-radius: 8px;
   text-decoration: none;
   transition: all 0.2s ease;
@@ -960,9 +981,9 @@
 }
 
 .ig-native-link-btn:hover {
-  background: var(--accent-color, #f59e0b);
-  border-color: var(--accent-color, #f59e0b);
-  color: #000000;
+  background: var(--accent-btn-bg);
+  border-color: var(--accent-btn-bg);
+  color: var(--text-on-accent);
   transform: translateY(-1px);
 }
 
@@ -972,18 +993,18 @@
 
 @media (max-width: 768px) {
   .ig-native-grid {
-    grid-template-columns: 1fr;
-    max-width: 440px;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 100%;
     gap: 1.25rem;
   }
 
   .ig-native-section {
     margin-bottom: 2.25rem;
-    padding: 0 0.75rem;
+    padding: 0;
   }
 
   .ig-native-card {
-    padding: 0.75rem;
+    padding: 0.85rem;
   }
 }
 
@@ -1023,9 +1044,11 @@
   position: relative;
   z-index: 20;
   width: 100%;
-  height: 100vh;
+  height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
   padding: 4.5rem 1rem 3rem 1rem;
   box-sizing: border-box;

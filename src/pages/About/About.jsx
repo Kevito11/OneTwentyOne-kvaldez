@@ -47,7 +47,7 @@ const About = () => {
         {/* Vision & Mission Grid */}
         <section className="vision-mission-grid">
           <div className="vm-card glass-panel">
-            <div style={{ display: 'inline-flex', padding: '0.8rem', borderRadius: '12px', background: 'rgba(245, 158, 11, 0.1)', color: 'var(--accent-color)', marginBottom: '1.2rem' }}>
+            <div style={{ display: 'inline-flex', padding: '0.8rem', borderRadius: '12px', background: 'var(--accent-soft)', color: 'var(--accent-light)', marginBottom: '1.2rem' }}>
               <Shield size={28} />
             </div>
             <h2 className="vm-title">Nuestra Visión</h2>
@@ -57,7 +57,7 @@ const About = () => {
           </div>
 
           <div className="vm-card glass-panel">
-            <div style={{ display: 'inline-flex', padding: '0.8rem', borderRadius: '12px', background: 'rgba(6, 182, 212, 0.1)', color: 'var(--accent-blue)', marginBottom: '1.2rem' }}>
+            <div style={{ display: 'inline-flex', padding: '0.8rem', borderRadius: '12px', background: 'var(--accent-sage-soft)', color: 'var(--accent-blue)', marginBottom: '1.2rem' }}>
               <Users size={28} />
             </div>
             <h2 className="vm-title">Nuestra Misión</h2>
@@ -96,9 +96,9 @@ const About = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-secondary"
-                style={{ fontSize: '0.95rem', padding: '0.8rem 1.8rem', display: 'flex', alignItems: 'center', gap: '0.5rem', border: '1px solid rgba(239, 68, 68, 0.25)', background: 'rgba(239, 68, 68, 0.05)' }}
+                style={{ fontSize: '0.95rem', padding: '0.8rem 1.8rem', display: 'flex', alignItems: 'center', gap: '0.5rem', border: '1px solid var(--status-danger-border)', background: 'var(--status-danger-bg)' }}
               >
-                <span style={{ color: '#ef4444', display: 'flex', alignItems: 'center' }}>
+                <span style={{ color: 'var(--status-danger)', display: 'flex', alignItems: 'center' }}>
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
                     <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />

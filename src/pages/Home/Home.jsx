@@ -142,54 +142,32 @@ const Home = () => {
 
             <div className="hero-featured-col">
               <div className="hero-featured-card glass-panel animate-fade-in">
-                <div className="featured-card-details" style={{ padding: '1.75rem 1.5rem 1.5rem' }}>
-                  <div style={{ marginBottom: '1rem' }}>
-                    <span className="featured-card-badge" style={{ position: 'static', display: 'inline-flex', alignItems: 'center', background: 'var(--accent-soft)', color: 'var(--accent-color)', border: '1px solid var(--accent-border-soft)' }}>
-                      <Sparkles size={13} style={{ marginRight: '5px' }} />
-                      PRÓXIMA ACTIVIDAD
-                    </span>
-                  </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1rem' }}>
-                    {/* Campamento item */}
-                    <div style={{ padding: '1rem 1.15rem', background: '#F8FAFC', borderRadius: '12px', border: '1px solid var(--border-color)', borderLeft: '4px solid var(--accent-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
-                      <div>
-                        <div style={{ fontWeight: '700', fontSize: '0.96rem', color: 'var(--text-primary)' }}>Campamento Jóvenes 2027</div>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '2px' }}>16 al 18 de Abril, 2027</div>
-                      </div>
-                      <Link to="/registro?event=campamento" style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--accent-color)', textDecoration: 'none', padding: '0.42rem 0.85rem', background: 'var(--accent-soft)', border: '1px solid var(--accent-border-soft)', borderRadius: '8px', flexShrink: 0 }}>
-                        Pre-Registro
-                      </Link>
+                <div className="featured-card-details">
+                  <span className="featured-card-badge">
+                    <Sparkles size={13} />
+                    PRÓXIMA ACTIVIDAD
+                  </span>
+                  <div className="featured-activity-row">
+                    <div>
+                      <div className="featured-activity-title">Campamento Jóvenes 2027</div>
+                      <div className="featured-activity-date">16 al 18 de Abril, 2027</div>
                     </div>
+                    <Link to="/registro?event=campamento" className="featured-activity-chip">
+                      Pre-Registro
+                    </Link>
                   </div>
 
-                  <div style={{ display: 'flex', gap: '0.8rem' }}>
-                    <Link 
-                      to="/registro?event=campamento" 
+                  <div className="featured-card-actions">
+                    <Link
+                      to="/registro?event=campamento"
                       className="btn-primary-sm"
-                      style={{ flex: 1, margin: 0, padding: '0.75rem 1rem', fontSize: '0.88rem', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                     >
                       Pre-Registro Campamento
                       <ArrowRight size={14} />
                     </Link>
-                    <Link 
-                      to="/actividades" 
+                    <Link
+                      to="/actividades"
                       className="btn-secondary-sm"
-                      style={{ 
-                        flex: 1, 
-                        fontSize: '0.88rem', 
-                        padding: '0.75rem 1rem', 
-                        borderRadius: '50px',
-                        border: '1px solid var(--border-color)',
-                        background: 'var(--bg-tertiary)',
-                        color: 'var(--text-primary)',
-                        cursor: 'pointer',
-                        fontWeight: '700',
-                        textAlign: 'center',
-                        textDecoration: 'none',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center'
-                      }}
                     >
                       Ver Actividades
                     </Link>
@@ -209,7 +187,7 @@ const Home = () => {
             <p>Asegura tu cupo con anticipación en nuestras próximas actividades especiales. Los montos de cobro y métodos de pago se notificarán más adelante.</p>
           </div>
 
-          <div className="pre-regs-grid" style={{ maxWidth: '540px', margin: '0 auto', gridTemplateColumns: '1fr' }}>
+          <div className="pre-regs-grid">
             {/* Card: Campamento */}
             <div className="pre-reg-card campamento glass-panel">
               <div className="pre-reg-badge">
@@ -222,11 +200,11 @@ const Home = () => {
               
               <div className="pre-reg-meta-list">
                 <div className="pre-reg-meta-item">
-                  <Calendar size={14} style={{ color: '#059669' }} />
+                  <Calendar size={14} />
                   <span>16 al 18 de Abril, 2027</span>
                 </div>
                 <div className="pre-reg-meta-item">
-                  <Clock size={14} style={{ color: '#059669' }} />
+                  <Clock size={14} />
                   <span>Precio: Por anunciar</span>
                 </div>
               </div>

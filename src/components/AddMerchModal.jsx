@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { ShoppingBag, X, Check, Loader, Plus, Minus, AlertCircle, Sparkles, AlertTriangle, ArrowLeft, HelpCircle } from 'lucide-react';
 import { getImageUrl } from '../config/images';
+import { lockBodyScroll, unlockBodyScroll } from '../utils/scrollLock';
 import './AddMerchModal.css';
 
 const PRODUCTS = [
@@ -105,16 +106,13 @@ const AddMerchModal = ({
   }, [existingMerchItems, existingMerchTotal, participantName]);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      setErrorMessage('');
-      setSuccessState(null);
-      setIsConfirmStep(false);
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!isOpen) return;
+    lockBodyScroll();
+    setErrorMessage('');
+    setSuccessState(null);
+    setIsConfirmStep(false);
     return () => {
-      document.body.style.overflow = '';
+      unlockBodyScroll();
     };
   }, [isOpen]);
 

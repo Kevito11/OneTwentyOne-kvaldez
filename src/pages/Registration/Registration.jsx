@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Ticket, User, Mail, Phone, Home, Star, Printer, RotateCcw, MapPin, CheckCircle, X } from 'lucide-react';
 import QRCode from 'qrcode';
+import { lockBodyScroll, unlockBodyScroll } from '../../utils/scrollLock';
 import './Registration.css';
 
 // Mock QR Code SVG
@@ -147,19 +148,13 @@ const Registration = () => {
     }
   }, [isRegistered, ticketCode]);
 
-  // Lock body scroll on successful registration overlay
+  // Lock body scroll on successful registration overlay (PC y Móvil)
   useEffect(() => {
-    if (isRegistered) {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      document.body.style.overflow = 'hidden';
-      document.body.classList.add('success-overlay-active');
-    } else {
-      document.body.style.overflow = '';
-      document.body.classList.remove('success-overlay-active');
-      window.scrollTo({ top: 0, behavior: 'instant' });
-    }
+    if (!isRegistered) return;
+    lockBodyScroll();
+    document.body.classList.add('success-overlay-active');
     return () => {
-      document.body.style.overflow = '';
+      unlockBodyScroll();
       document.body.classList.remove('success-overlay-active');
     };
   }, [isRegistered]);
@@ -286,18 +281,18 @@ const Registration = () => {
             {/* Info Column */}
             <div className="registration-info animate-fade-in">
               <>
-                  <span className="subtitle" style={{ color: '#059669' }}>
-                    <Star size={16} style={{ color: '#059669', marginRight: '5px', verticalAlign: 'middle' }} />
+                  <span className="subtitle" style={{ color: 'var(--accent-blue)' }}>
+                    <Star size={16} style={{ color: 'var(--accent-blue)', marginRight: '5px', verticalAlign: 'middle' }} />
                     Pre-Registro: Campamento 2027
                   </span>
-                  <h1 className="title">Campamento <span className="text-gradient-camp">Jóvenes ICC</span></h1>
+                  <h1 className="title">Campamento <span className="text-gradient">Jóvenes ICC</span></h1>
                   <p className="description">
                     Reserva tu cupo para el Campamento de Jóvenes 2027, del <strong>16 al 18 de Abril de 2027</strong>. Tres días apartados para buscar al Señor, estudiar Su palabra y disfrutar de actividades en comunidad.
                   </p>
 
                   <div className="ticket-perks">
                     <div className="perk-item">
-                      <div className="perk-icon" style={{ background: 'rgba(5, 150, 105, 0.1)', color: '#059669' }}><Star size={24} /></div>
+                      <div className="perk-icon"><Star size={24} /></div>
                       <div>
                         <h3>Devocionales & Plenarias</h3>
                         <p>Tiempo de instrucción profunda enfocado en la vida cristiana y edificación mutua.</p>
@@ -305,7 +300,7 @@ const Registration = () => {
                     </div>
 
                     <div className="perk-item">
-                      <div className="perk-icon" style={{ background: 'rgba(5, 150, 105, 0.1)', color: '#059669' }}><Star size={24} /></div>
+                      <div className="perk-icon"><Star size={24} /></div>
                       <div>
                         <h3>Deportes & Fogatas</h3>
                         <p>Juegos de equipo, fogatas nocturnas y dinámicas competitivas al aire libre.</p>
@@ -313,13 +308,13 @@ const Registration = () => {
                     </div>
                   </div>
 
-                  <div className="free-pass-badge" style={{ borderLeft: '4px solid #059669' }}>
+                  <div className="free-pass-badge" style={{ borderLeft: '4px solid var(--accent-blue)' }}>
                     <span className="badge-title">Pre-Registro Abierto</span>
-                    <span className="badge-price" style={{ fontSize: '1.8rem', color: '#059669' }}>POR ANUNCIAR</span>
+                    <span className="badge-price" style={{ fontSize: '1.8rem', color: 'var(--accent-blue)' }}>POR ANUNCIAR</span>
                     <span className="badge-note">* Esta actividad tendrá un costo. Al pre-registrarte aseguras tu cupo, y te avisaremos por correo y redes una vez se abran las inscripciones formales con los montos y métodos de pago.</span>
                   </div>
 
-                  <div className="registration-poster-wrapper glass-panel" style={{ border: '1px dashed rgba(5, 150, 105, 0.3)', padding: '3.5rem 2rem', textAlign: 'center', background: 'rgba(5, 150, 105, 0.02)', borderRadius: '16px' }}>
+                  <div className="registration-poster-wrapper glass-panel" style={{ border: '1px dashed var(--status-success-border)', padding: '3rem 2rem', textAlign: 'center', background: 'var(--accent-sage-soft)', borderRadius: '16px', marginTop: '1.5rem' }}>
                     <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>🏕️</div>
                     <h4 style={{ fontSize: '1.2rem', marginBottom: '0.5rem', fontWeight: '700' }}>Portada en Proceso</h4>
                     <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', lineHeight: '1.5' }}>
@@ -521,7 +516,7 @@ const Registration = () => {
                     <div className="ticket-header">
                       <div className="ticket-event-info">
                         <span className="ticket-event-label">{eventDetails.label}</span>
-                        <span className="ticket-event-name text-gradient" style={{ backgroundImage: `linear-gradient(90deg, #fff 0%, ${eventDetails.color} 100%)` }}>
+                        <span className="ticket-event-name text-gradient">
                           {eventDetails.name}
                         </span>
                         <span className="ticket-event-subtitle">
@@ -565,7 +560,7 @@ const Registration = () => {
 
                       <div className="ticket-info-item">
                         <span className="ticket-info-label">Costo</span>
-                        <span className="ticket-info-value free-badge" style={{ background: 'rgba(255, 255, 255, 0.05)', color: 'var(--text-secondary)', border: '1px solid rgba(255, 255, 255, 0.1)' }}>
+                        <span className="ticket-info-value free-badge" style={{ background: 'var(--bg-tertiary)', color: 'var(--text-secondary)', border: '1px solid var(--border-color)' }}>
                           POR ANUNCIAR
                         </span>
                       </div>

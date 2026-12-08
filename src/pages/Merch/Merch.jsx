@@ -187,18 +187,18 @@ const Merch = () => {
         </div>
 
         {/* Acordeón / Pestaña de Actividades */}
-        <div style={{ maxWidth: '420px', margin: '0 auto 4rem auto' }}>
+        <div style={{ width: '100%', maxWidth: '520px', margin: '0 auto 4rem auto' }}>
           {ACTIVITIES_MERCH.map(activity => {
             const isActivityOpen = expandedActivity === activity.id;
             return (
               <div 
                 key={activity.id} 
-                className="activity-accordion-item glass-panel animate-fade-in" 
+                className="activity-accordion-item glass-panel interactive-glow animate-fade-in" 
                 style={{ 
                   borderRadius: '16px', 
                   overflow: 'hidden', 
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  background: 'rgba(255, 255, 255, 0.01)',
+                  border: '1px solid var(--border-color)',
+                  background: 'var(--bg-secondary)',
                   transition: 'all 0.3s ease',
                   marginBottom: '1.5rem'
                 }}
@@ -208,7 +208,7 @@ const Merch = () => {
                   onClick={() => setExpandedActivity(isActivityOpen ? null : activity.id)}
                   style={{
                     width: '100%',
-                    background: isActivityOpen ? 'rgba(255, 255, 255, 0.03)' : 'transparent',
+                    background: isActivityOpen ? 'var(--bg-tertiary)' : 'transparent',
                     border: 'none',
                     padding: '1.25rem 1.5rem',
                     display: 'flex',
@@ -370,7 +370,7 @@ const Merch = () => {
                                 width: '6px',
                                 height: '6px',
                                 borderRadius: '50%',
-                                background: currentSlide === idx ? 'var(--accent-color, #ffffff)' : 'rgba(255,255,255,0.2)',
+                                background: currentSlide === idx ? 'var(--accent-color)' : 'var(--border-strong)',
                                 border: 'none',
                                 padding: 0,
                                 cursor: 'pointer',
@@ -385,8 +385,8 @@ const Merch = () => {
                           disabled={currentSlide === 1}
                           onClick={() => setCurrentSlide(prev => prev + 1)}
                           style={{
-                            background: '#ffffff',
-                            color: '#000000',
+                            background: 'var(--accent-btn-bg)',
+                            color: 'var(--text-on-accent)',
                             border: 'none',
                             padding: '0.5rem 1rem',
                             borderRadius: '30px',

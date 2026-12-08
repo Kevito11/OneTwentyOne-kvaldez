@@ -6,8 +6,22 @@
   <link rel="icon" type="image/png" href="/logo-121.png" />
   <link rel="apple-touch-icon" href="/logo-121.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#F5F7FA" />
+  <meta name="theme-color" content="#0F1722" />
   <meta name="description" content="Sitio web oficial de OneTwentyOne (Siervos Para Cristo), Ministerio de Jóvenes de la Iglesia De Convertidos a Cristo (ICC)." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('icc_theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0F1722' : '#F2F6FA');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />

@@ -21,6 +21,47 @@ function AppContent() {
   const isConfirmPage = location.pathname.startsWith('/confirmar-asistencia');
   const hideLayout = isTicketPage || isPreorderPage || isConfirmPage;
 
+  // Dinamismo global: Scroll Reveal suave en secciones y tarjetas al entrar en pantalla
+  useEffect(() => {
+    if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const selectors = [
+      'section',
+      '.speaker-card',
+      '.activity-card',
+      '.faq-item',
+      '.vm-card',
+      '.team-card',
+      '.pre-reg-card',
+      '.ig-native-card'
+    ].join(', ');
+
+    const nodes = Array.from(document.querySelectorAll(selectors));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    nodes.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.92) {
+        el.classList.add('reveal-ready');
+        observer.observe(el);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [location.pathname]);
+
   return (
     <div className="app-container w-full min-h-screen flex flex-col font-sans relative overflow-x-clip">
 
@@ -36,6 +77,7 @@ function AppContent() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/actividades" element={<Activities />} />
+          <Route path="/actividades/concluidas" element={<Activities completedOnly />} />
           <Route path="/registro" element={<Registration />} />
           <Route path="/nosotros" element={<About />} />
           <Route path="/merch" element={<Merch />} />

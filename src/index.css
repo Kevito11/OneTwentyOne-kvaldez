@@ -1,53 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  /* REBRAND STUDIO LUMINOSO & BENTO: Alabastro, Blanco Puro & Azul Cobalto */
-  --bg-primary: #F5F7FA;          /* Alabastro limpio y luminoso */
-  --bg-secondary: #FFFFFF;        /* Superficies blancas nítidas */
-  --bg-tertiary: #EEF2F7;         /* Inputs, chips y fondos secundarios suaves */
-  --surface-elevated: #FFFFFF;
+/* =========================================================================
+   SISTEMA VISUAL UNIFICADO: AZUL NOCHE DESCANSADO & AZUL DÍA SUAVE
+   Sincronizado automáticamente con el dispositivo (prefers-color-scheme)
+   ========================================================================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
 
-  /* Tipografía en Pizarra / Carbón (WCAG AA+) */
-  --text-primary: #0F172A;        /* Títulos — Pizarra profundo */
-  --text-secondary: #475569;      /* Cuerpo — Pizarra medio legible */
-  --text-muted: #64748B;          /* Metadatos — Gris pizarra claro */
+  /* Superficies Oscuras Azuladas Descansadas (Azul Noche / Pizarra Profunda) */
+  --bg-primary: #0F1722;
+  --bg-secondary: #162131;
+  --bg-tertiary: #1E2C40;
+  --bg-section-alt: #121B28;
+  --surface-elevated: #1B283A;
+  --surface-overlay: rgba(10, 16, 26, 0.88);
+  --navbar-bg: rgba(15, 23, 34, 0.88);
+  --navbar-bg-scrolled: rgba(15, 23, 34, 0.97);
+  --footer-bg: #121B28;
+  --code-bg: #1E2C40;
 
-  /* Acento Principal: Azul Cobalto + Esmeralda Profunda */
-  --accent-color: #1D4ED8;        /* Azul Cobalto moderno y sobrio */
-  --accent-secondary: #1E40AF;    /* Cobalto profundo (hover) */
-  --accent-light: #1D4ED8;        /* Legible sobre superficies claras */
-  --accent-soft: #EFF6FF;         /* Tinte azul muy suave para badges/pills */
-  --accent-border-soft: #BFDBFE;
-  --accent-blue: #0F766E;         /* Esmeralda profunda de apoyo */
-  --accent-gradient: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
-  --accent-glow: rgba(29, 78, 216, 0.16);
-  --blue-glow: rgba(15, 118, 110, 0.16);
+  /* Tipografía Azul-Hielo Suave (WCAG AA+) */
+  --text-primary: #EEF4FA;
+  --text-secondary: #B9C8DA;
+  --text-muted: #8499B2;
+  --text-on-accent: #FFFFFF;
 
-  /* Bordes limpios (1px) y Superficies Bento */
-  --border-color: #E2E8F0;
-  --glass-bg: #FFFFFF;
-  --glass-border: #E2E8F0;
-  --glass-border-hover: #93C5FD;
-  --glass-glow: rgba(29, 78, 216, 0.08);
+  /* Acento Principal Azulado: Azul Cobalto Sereno + Cian Suave */
+  --accent-color: #5294EB;
+  --accent-btn-bg: #2E6FD1;
+  --accent-btn-hover: #3F80E0;
+  --accent-secondary: #255EB6;
+  --accent-light: #7DB3FF;
+  --accent-soft: rgba(82, 148, 235, 0.14);
+  --accent-border-soft: rgba(82, 148, 235, 0.36);
+  --accent-blue: #4EB8C8;
+  --accent-sage-soft: rgba(78, 184, 200, 0.14);
+  --accent-gradient: linear-gradient(135deg, #7DB3FF 0%, #4F8FEA 55%, #2E6FD1 100%);
+  --accent-glow: rgba(82, 148, 235, 0.24);
+  --blue-glow: rgba(78, 184, 200, 0.20);
 
-  /* Sombras de estudio limpias y esquinas definidas */
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 14px 34px rgba(15, 23, 42, 0.09), 0 2px 6px rgba(15, 23, 42, 0.04);
+  /* Estados Semánticos Armonizados */
+  --status-success: #4BB59D;
+  --status-success-bg: rgba(75, 181, 157, 0.14);
+  --status-success-border: rgba(75, 181, 157, 0.34);
+  --status-warning: #E5AE58;
+  --status-warning-bg: rgba(229, 174, 88, 0.14);
+  --status-warning-border: rgba(229, 174, 88, 0.34);
+  --status-danger: #E57373;
+  --status-danger-bg: rgba(229, 115, 115, 0.14);
+  --status-danger-border: rgba(229, 115, 115, 0.34);
+
+  /* Bordes y Superficies */
+  --border-color: rgba(224, 236, 250, 0.12);
+  --border-strong: rgba(224, 236, 250, 0.22);
+  --glass-bg: #162131;
+  --glass-border: rgba(224, 236, 250, 0.12);
+  --glass-border-hover: rgba(239, 68, 68, 0.72);
+  --glass-glow: rgba(239, 68, 68, 0.16);
+  --glow-red: #EF4444;
+  --glow-red-soft: rgba(239, 68, 68, 0.36);
+  --glow-red-inner: rgba(239, 68, 68, 0.12);
+
+  /* Sombras Suaves */
+  --shadow-sm: 0 2px 6px rgba(4, 10, 20, 0.28);
+  --shadow-md: 0 8px 24px rgba(4, 10, 20, 0.38);
+  --shadow-lg: 0 18px 44px rgba(4, 10, 20, 0.50);
+
+  /* Radios y Transiciones */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-full: 9999px;
   --transition-base: 220ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Tipografía Geométrica Limpia: Outfit + Plus Jakarta Sans */
+  /* Tipografía */
   --font-heading: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Contenedor Fluido Zoom-Safe */
-  --container-px: clamp(1rem, 2.5vw, 2.25rem);
-  --max-width: min(94%, 1360px);
+  /* Contenedor Fluido 100% Pantalla a Cualquier Zoom (PC y Móvil) */
+  --container-px: clamp(1rem, 3.2vw, 3.75rem);
+  --max-width: 100%;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Superficies Claras Azuladas Suaves (Niebla Azul / Hielo Limpio) */
+  --bg-primary: #F2F6FA;
+  --bg-secondary: #FAFBFD;
+  --bg-tertiary: #E5EDF6;
+  --bg-section-alt: #EBF1F8;
+  --surface-elevated: #FFFFFF;
+  --surface-overlay: rgba(235, 241, 248, 0.90);
+  --navbar-bg: rgba(250, 251, 253, 0.90);
+  --navbar-bg-scrolled: rgba(250, 251, 253, 0.98);
+  --footer-bg: #E5EDF6;
+  --code-bg: #DCE6F2;
+
+  /* Tipografía en Azul Pizarra Oscuro (Cero negro puro) */
+  --text-primary: #142030;
+  --text-secondary: #43556B;
+  --text-muted: #697D96;
+  --text-on-accent: #FFFFFF;
+
+  /* Acento Principal Azulado en Modo Día (WCAG AA+) */
+  --accent-color: #2563EB;
+  --accent-btn-bg: #2563EB;
+  --accent-btn-hover: #1D4ED8;
+  --accent-secondary: #1D4ED8;
+  --accent-light: #2563EB;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --accent-border-soft: rgba(37, 99, 235, 0.30);
+  --accent-blue: #0F7685;
+  --accent-sage-soft: rgba(15, 118, 133, 0.10);
+  --accent-gradient: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+  --accent-glow: rgba(37, 99, 235, 0.18);
+  --blue-glow: rgba(15, 118, 133, 0.16);
+
+  /* Estados Semánticos en Modo Día */
+  --status-success: #1E7A66;
+  --status-success-bg: rgba(30, 122, 102, 0.10);
+  --status-success-border: rgba(30, 122, 102, 0.30);
+  --status-warning: #A36518;
+  --status-warning-bg: rgba(163, 101, 24, 0.10);
+  --status-warning-border: rgba(163, 101, 24, 0.30);
+  --status-danger: #B84239;
+  --status-danger-bg: rgba(184, 66, 57, 0.10);
+  --status-danger-border: rgba(184, 66, 57, 0.30);
+
+  /* Bordes y Superficies */
+  --border-color: #D4DFEC;
+  --border-strong: #BCCBE0;
+  --glass-bg: #FAFBFD;
+  --glass-border: #D4DFEC;
+  --glass-border-hover: rgba(220, 38, 38, 0.65);
+  --glass-glow: rgba(220, 38, 38, 0.12);
+  --glow-red: #DC2626;
+  --glow-red-soft: rgba(220, 38, 38, 0.28);
+  --glow-red-inner: rgba(220, 38, 38, 0.08);
+
+  /* Sombras Limpias */
+  --shadow-sm: 0 2px 6px rgba(20, 32, 48, 0.05);
+  --shadow-md: 0 8px 22px rgba(20, 32, 48, 0.07);
+  --shadow-lg: 0 16px 38px rgba(20, 32, 48, 0.11);
 }
 
 *,
@@ -63,6 +160,7 @@ html {
   width: 100%;
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-primary);
 }
 
 body {
@@ -71,11 +169,12 @@ body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
   color: var(--text-primary);
-  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.04rem);
   line-height: 1.68;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -118,7 +217,7 @@ video {
   max-width: 100%;
 }
 
-/* Emblema Limpio del Logo Oficial 1:21 */
+/* Emblema Limpio del Logo Oficial 1:21 (destaca en Día y Noche) */
 .brand-logo-badge {
   display: inline-flex;
   align-items: center;
@@ -126,9 +225,9 @@ video {
   width: 42px;
   height: 42px;
   padding: 4px;
-  background: #FFFFFF;
+  background: #FCFBF7;
   border-radius: 10px;
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-sm);
   flex-shrink: 0;
   transition: transform var(--transition-base), border-color var(--transition-base);
@@ -154,7 +253,7 @@ video {
   line-height: 1.08;
 }
 
-/* Scrollbar Limpia */
+/* Scrollbar Adaptable */
 ::-webkit-scrollbar {
   width: 9px;
 }
@@ -162,7 +261,7 @@ video {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: var(--border-strong);
   border-radius: 999px;
   border: 2px solid var(--bg-primary);
 }
@@ -170,7 +269,7 @@ video {
   background: var(--accent-color);
 }
 
-/* Contenedor Fluido y Adaptable al Zoom (Móvil · Tablet · PC) */
+/* Contenedor Fluido 100% Pantalla (Móvil · Tablet · PC · Cualquier Zoom) */
 .container,
 .corporate-container {
   width: 100%;
@@ -181,14 +280,16 @@ video {
   padding-right: var(--container-px);
 }
 
-/* Tarjetas Bento de Estudio (Blanco nítido + borde 1px) */
+/* Tarjetas Unificadas con Autoiluminación Constante de Bordes */
 .corporate-card,
 .glass-panel {
   background: var(--bg-secondary);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+  color: var(--text-primary);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), background-color 240ms ease;
+  animation: borderAuraPulse 3.8s ease-in-out infinite;
 }
 
 .corporate-card {
@@ -197,9 +298,9 @@ video {
 
 .corporate-card:hover,
 .glass-panel:hover {
-  border-color: var(--glass-border-hover);
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
+  border-color: var(--accent-color);
+  box-shadow: var(--shadow-lg), 0 0 28px var(--accent-glow);
+  transform: translateY(-3px);
 }
 
 /* Grillas Fluidas con minmax(0, 1fr) */
@@ -234,7 +335,7 @@ video {
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #1D4ED8 0%, #0F766E 100%);
+  background: var(--accent-gradient);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -242,7 +343,7 @@ video {
 }
 
 .section-padding {
-  padding: clamp(3.5rem, 6.5vw, 5.75rem) 0;
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
 }
 
 /* Animaciones */
@@ -253,7 +354,157 @@ video {
 
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
-  50% { box-shadow: 0 0 0 8px rgba(29, 78, 216, 0); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+
+/* Autoiluminación constante y automática en ROJO en los bordes de menús y tarjetas */
+@keyframes borderAuraPulse {
+  0%, 100% {
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-md), 0 0 0 0 transparent;
+  }
+  50% {
+    border-color: var(--glow-red);
+    box-shadow: var(--shadow-md), 0 0 24px var(--glow-red-soft), inset 0 0 12px var(--glow-red-inner);
+  }
+}
+
+@keyframes subtleClickPulse {
+  0%, 100% {
+    border-color: var(--glass-border);
+    box-shadow: var(--shadow-md), 0 0 0 0 transparent;
+  }
+  50% {
+    border-color: var(--glow-red);
+    box-shadow: var(--shadow-md), 0 0 26px var(--glow-red-soft), inset 0 0 14px var(--glow-red-inner);
+  }
+}
+
+@keyframes sectionEdgeGlow {
+  0%, 100% {
+    border-top-color: var(--border-color);
+    border-bottom-color: var(--border-color);
+  }
+  50% {
+    border-top-color: var(--glow-red-soft);
+    border-bottom-color: var(--glow-red-soft);
+  }
+}
+
+@keyframes ambientFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(1.5%, -1.5%, 0) scale(1.04);
+  }
+}
+
+/* Aplicado de forma escalonada a tarjetas, acordeones y paneles */
+.interactive-glow,
+.team-card,
+.vm-card,
+.church-section,
+.free-pass-badge,
+.registration-form-container,
+.speaker-card,
+.pre-reg-card,
+.hero-featured-card,
+.faq-item,
+.activity-card,
+.ig-native-card {
+  animation: borderAuraPulse 3.8s ease-in-out infinite;
+}
+
+.team-card:nth-child(2n),
+.speaker-card:nth-child(2n),
+.activity-card:nth-child(2n),
+.faq-item:nth-child(2n),
+.vm-card:nth-child(2n) {
+  animation-delay: 1.1s;
+}
+
+.team-card:nth-child(3n),
+.speaker-card:nth-child(3n),
+.activity-card:nth-child(3n),
+.faq-item:nth-child(3n) {
+  animation-delay: 2.2s;
+}
+
+/* Dinamismo al hacer scroll (Scroll Reveal) */
+.reveal-ready {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Micro-interacción dinámica en botones principales */
+.btn-primary,
+.nav-btn,
+.pre-reg-btn,
+.submit-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.nav-btn:active,
+.pre-reg-btn:active,
+.submit-btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corporate-card,
+  .glass-panel,
+  .interactive-glow,
+  .team-card,
+  .vm-card,
+  .church-section,
+  .free-pass-badge,
+  .registration-form-container,
+  .speaker-card,
+  .pre-reg-card,
+  .hero-featured-card,
+  .faq-item,
+  .activity-card,
+  .ig-native-card {
+    animation: none !important;
+  }
+  .reveal-ready {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Bloqueo estricto de scroll de fondo cuando hay un modal/menú/lightbox abierto */
+html.scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+body.scroll-locked {
+  position: fixed !important;
+  left: 0;
+  right: 0;
+  width: 100% !important;
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+  touch-action: none;
+}
+
+.modal-scroll-region {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 .animate-fade-in {
@@ -278,15 +529,16 @@ video {
   }
 }
 
-/* Payment Instructions Card Styles */
+/* =========================================================================
+   TARJETA DE INSTRUCCIONES DE PAGO (Adaptada a Día y Noche)
+   ========================================================================= */
 .merch-payment-card {
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
   padding: 1.5rem;
   margin-bottom: 1.5rem;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(4px);
+  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -296,7 +548,7 @@ video {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border-color);
   padding-bottom: 0.6rem;
 }
 
@@ -304,7 +556,7 @@ video {
   font-size: 1.1rem;
   font-weight: 800;
   margin: 0;
-  color: white;
+  color: var(--text-primary);
 }
 
 .merch-payment-desc {
@@ -325,16 +577,17 @@ video {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 12px;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   padding: 0.75rem 1rem;
   transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .merch-account-item:hover {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-border-soft);
 }
 
 .merch-bank-info {
@@ -346,14 +599,15 @@ video {
 .merch-bank-name {
   font-weight: 700;
   font-size: 0.9rem;
+  color: var(--text-primary);
 }
 
 .merch-bank-name.banreservas {
-  color: #60a5fa; /* Modern Blue */
+  color: var(--accent-light);
 }
 
 .merch-bank-name.popular {
-  color: #34d399; /* Modern Green */
+  color: var(--accent-blue);
 }
 
 .merch-account-type {
@@ -370,21 +624,22 @@ video {
 }
 
 .merch-account-number-row code {
-  font-family: monospace;
-  font-size: 1.05rem;
-  color: white;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 1.02rem;
+  color: var(--text-primary);
+  background: var(--code-bg);
+  border: 1px solid var(--border-color);
+  padding: 0.25rem 0.55rem;
   border-radius: 6px;
   letter-spacing: 0.5px;
 }
 
 .copy-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   color: var(--text-secondary);
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -394,59 +649,56 @@ video {
 }
 
 .copy-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: white;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--accent-soft);
+  color: var(--accent-light);
+  border-color: var(--accent-border-soft);
 }
 
 .copy-btn svg.copied {
-  color: #34d399;
+  color: var(--status-success);
 }
 
 .merch-beneficiary-info {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border-color);
   padding-top: 0.8rem;
 }
 
 .merch-beneficiary-info strong {
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .merch-payment-footer-note {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(245, 158, 11, 0.05);
-  border: 1px solid rgba(245, 158, 11, 0.15);
+  background: var(--status-warning-bg);
+  border: 1px solid var(--status-warning-border);
   padding: 0.75rem 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   font-size: 0.85rem;
-  color: #fbd590;
+  color: var(--status-warning);
   line-height: 1.4;
   margin-top: 0.2rem;
 }
 
-/* WhatsApp Link interaction */
 .merch-payment-footer-note.wa-link {
   transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
 }
 
 .merch-payment-footer-note.wa-link:hover {
-  background: rgba(245, 158, 11, 0.1);
-  border-color: rgba(245, 158, 11, 0.35);
+  border-color: var(--accent-color);
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.05);
 }
 
 .copy-btn.mini {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   border-radius: 6px;
   display: inline-flex;
   align-items: center;
@@ -461,11 +713,11 @@ video {
 }
 
 .rnc-row code {
-  font-family: monospace;
+  font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: white;
-  background: rgba(0, 0, 0, 0.3);
-  padding: 0.1rem 0.3rem;
+  color: var(--text-primary);
+  background: var(--code-bg);
+  padding: 0.1rem 0.35rem;
   border-radius: 4px;
 }
 
@@ -475,16 +727,15 @@ video {
 }
 
 .ticket-action-btn.wa-send-proof {
-  background: #25d366 !important; /* WhatsApp Green */
-  color: white !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25) !important;
+  background: var(--accent-blue) !important;
+  color: var(--text-on-accent) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--shadow-sm) !important;
 }
 
 .ticket-action-btn.wa-send-proof:hover {
-  background: #20ba5a !important;
+  filter: brightness(1.08);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45) !important;
 }
 
 @media print {
@@ -499,190 +750,13 @@ body.lightbox-active .main-content {
   z-index: 2500 !important;
 }
 
-/* Yellow Theme active starting August 1st, 2026 */
-body.yellow-theme {
-  --bg-primary: #030202; /* Negro PDF */
-  --text-primary: #E1D2BD; /* Crema PDF */
-  --accent-color: #F8C118; /* Amarillo PDF */
-  --accent-light: #E1D2BD; /* Crema PDF */
-  --accent-blue: #F8C118; /* Amarillo PDF */
-  --accent-gradient: linear-gradient(135deg, #F8C118 0%, #b48906 50%, #543f02 100%);
-  --accent-glow: rgba(248, 193, 24, 0.08);
-  --blue-glow: rgba(248, 193, 24, 0.12);
-
-  background-color: #030202 !important;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(248, 193, 24, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(217, 119, 6, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(248, 193, 24, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(248, 193, 24, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(217, 119, 6, 0.10) 0px, transparent 60%) !important;
-}
-
-/* Orange Theme active starting August 24th, 2026 */
-body.orange-theme {
-  --bg-primary: #030202; /* Negro PDF */
-  --text-primary: #E1D2BD; /* Crema PDF */
-  --accent-color: #FF3800; /* Naranja PDF */
-  --accent-light: #E1D2BD; /* Crema PDF */
-  --accent-blue: #FF3800; /* Naranja PDF */
-  --accent-gradient: linear-gradient(135deg, #FF3800 0%, #ea580c 50%, #7c2d12 100%);
-  --accent-glow: rgba(255, 56, 0, 0.08);
-  --blue-glow: rgba(255, 56, 0, 0.12);
-
-  background-color: #030202 !important;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(255, 56, 0, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(249, 115, 22, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(255, 56, 0, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(255, 56, 0, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(249, 115, 22, 0.10) 0px, transparent 60%) !important;
-}
-
-/* Media Vigilia (RESET) custom neon red-orange/peach theme overrides */
-body.vigilia-mode {
-  --accent-color: #FF3800; /* Neon Red-Orange */
-  --accent-light: #fddfd6; /* Peach Accent */
-  --accent-blue: #FF3800; /* Neon Red-Orange */
-  --accent-gradient: linear-gradient(135deg, #fddfd6 0%, #FF3800 50%, #7c2d12 100%);
-  --accent-glow: rgba(255, 56, 0, 0.08);
-  --blue-glow: rgba(255, 56, 0, 0.12);
-
-  background-color: #030202 !important; /* Deep black */
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(255, 56, 0, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(249, 115, 22, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(255, 56, 0, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(255, 56, 0, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(249, 115, 22, 0.10) 0px, transparent 60%) !important;
-}
-
-/* Local scoped theme class for components representing Media Vigilia (RESET) */
-.vigilia-theme {
-  --accent-color: #FF3800 !important;
-  --accent-light: #fddfd6 !important;
-  --accent-blue: #FF3800 !important;
-  --accent-gradient: linear-gradient(135deg, #fddfd6 0%, #FF3800 50%, #7c2d12 100%) !important;
-  --accent-glow: rgba(255, 56, 0, 0.08) !important;
-  --blue-glow: rgba(255, 56, 0, 0.12) !important;
-}
-
-/* Background Lightning Bolt Watermark */
-.bg-animal-stripes.lightning-bolt {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
-  pointer-events: none;
-  color: var(--accent-color);
-  opacity: 0.08; /* Clearly visible cyan/sapphire diagonal ray */
-  transition: color 0.8s ease, opacity 0.8s ease;
-}
-
-/* Transparencia del footer para que pase el fondo con luces */
-.footer,
-body.yellow-theme .footer,
-body.orange-theme .footer,
-body.vigilia-mode .footer {
-  background-color: transparent !important;
-  border-top: 1px solid rgba(0, 210, 255, 0.12) !important;
-}
-
-/* Correcciones del Hero para el tema por defecto y personalizados */
-.hero-bg-overlay {
-  background: 
-    radial-gradient(circle at 80% 20%, rgba(0, 210, 255, 0.15) 0%, transparent 60%),
-    radial-gradient(circle at 20% 80%, rgba(59, 130, 246, 0.12) 0%, transparent 55%),
-    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 100%) !important;
-}
-body.yellow-theme .hero-bg-overlay {
-  background: 
-    radial-gradient(circle at 80% 20%, rgba(248, 193, 24, 0.12) 0%, transparent 60%),
-    radial-gradient(circle at 20% 80%, rgba(217, 119, 6, 0.08) 0%, transparent 55%),
-    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 100%) !important;
-}
-
-body.orange-theme .hero-bg-overlay {
-  background: 
-    radial-gradient(circle at 80% 20%, rgba(255, 56, 0, 0.12) 0%, transparent 60%),
-    radial-gradient(circle at 20% 80%, rgba(249, 115, 22, 0.08) 0%, transparent 55%),
-    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 100%) !important;
-}
-
-body.vigilia-mode .hero-bg-overlay {
-  background: 
-    radial-gradient(circle at 80% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 60%),
-    radial-gradient(circle at 20% 80%, rgba(99, 102, 241, 0.1) 0%, transparent 55%),
-    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.4) 0%, transparent 100%) !important;
-}
-
-/* Ensure RESET Media Vigilia Ticket style overrides take priority over yellow/orange global themes */
-body.yellow-theme .ticket-card.ticket-reset,
-body.orange-theme .ticket-card.ticket-reset,
-body.yellow-theme.vigilia-mode .ticket-card,
-body.orange-theme.vigilia-mode .ticket-card,
-.ticket-card.ticket-reset {
-  border-color: rgba(255, 56, 0, 0.35) !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 56, 0, 0.12) !important;
-}
-
-body.yellow-theme .ticket-card.ticket-reset .ticket-top::before,
-body.yellow-theme .ticket-card.ticket-reset .ticket-top::after,
-body.orange-theme .ticket-card.ticket-reset .ticket-top::before,
-body.orange-theme .ticket-card.ticket-reset .ticket-top::after,
-body.yellow-theme.vigilia-mode .ticket-card .ticket-top::before,
-body.yellow-theme.vigilia-mode .ticket-card .ticket-top::after,
-body.orange-theme.vigilia-mode .ticket-card .ticket-top::before,
-body.orange-theme.vigilia-mode .ticket-card .ticket-top::after,
-.ticket-card.ticket-reset .ticket-top::before,
-.ticket-card.ticket-reset .ticket-top::after {
-  border-color: rgba(255, 56, 0, 0.35) !important;
-}
-
-body.yellow-theme .ticket-card.ticket-reset .ticket-event-label,
-body.orange-theme .ticket-card.ticket-reset .ticket-event-label,
-body.yellow-theme.vigilia-mode .ticket-card .ticket-event-label,
-body.orange-theme.vigilia-mode .ticket-card .ticket-event-label,
-.ticket-card.ticket-reset .ticket-event-label {
-  color: #FF3800 !important;
-}
-
-body.yellow-theme .ticket-card.ticket-reset .t-logo-sub,
-body.orange-theme .ticket-card.ticket-reset .t-logo-sub,
-body.yellow-theme.vigilia-mode .ticket-card .t-logo-sub,
-body.orange-theme.vigilia-mode .ticket-card .t-logo-sub,
-.ticket-card.ticket-reset .t-logo-sub {
-  color: #FF3800 !important;
-}
-
-/* Specific high-specificity override for the success screen overlay */
-.ticket-success-container.vigilia-theme,
-body.yellow-theme .ticket-success-container.vigilia-theme,
-body.orange-theme .ticket-success-container.vigilia-theme {
-  --accent-color: #FF3800 !important;
-  --accent-light: #fddfd6 !important;
-  --accent-blue: #FF3800 !important;
-  --accent-gradient: linear-gradient(135deg, #fddfd6 0%, #FF3800 50%, #7c2d12 100%) !important;
-  --accent-glow: rgba(255, 56, 0, 0.08) !important;
-  --blue-glow: rgba(255, 56, 0, 0.12) !important;
-  background-color: #030202 !important;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(255, 56, 0, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(249, 115, 22, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(255, 56, 0, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(255, 56, 0, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(249, 115, 22, 0.10) 0px, transparent 60%) !important;
-}
-
 /* Card Concluido / Completed Card Style */
 .card-completed-wrapper {
   margin: 1.5rem 0 2rem 0;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--bg-tertiary);
   padding: 1.5rem 1.2rem;
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -690,13 +764,13 @@ body.orange-theme .ticket-success-container.vigilia-theme {
 }
 
 .completed-badge {
-  background: rgba(255, 56, 0, 0.08);
+  background: var(--accent-soft);
   color: var(--accent-light);
   padding: 0.35rem 1rem;
-  border-radius: 50px;
+  border-radius: var(--radius-full);
   font-size: 0.8rem;
   font-weight: 700;
-  border: 1px solid rgba(255, 56, 0, 0.2);
+  border: 1px solid var(--accent-border-soft);
   margin-bottom: 0.8rem;
   display: inline-flex;
   align-items: center;
@@ -713,5 +787,3 @@ body.orange-theme .ticket-success-container.vigilia-theme {
 .completed-btn {
   transition: all 0.3s ease;
 }
-
-

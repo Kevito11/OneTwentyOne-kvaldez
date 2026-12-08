@@ -1,14 +1,15 @@
 /* =========================================================================
-   FOOTER CONTRASTADO EN PIZARRA PROFUNDO (#0F172A) CON LOGO 1:21
+   FOOTER UNIFICADO (Responde 100% a Modo Noche y Modo Día Cálido · Logo 1:21)
    ========================================================================= */
 .footer {
-  background-color: #0F172A;
-  color: #F8FAFC;
+  background-color: var(--footer-bg);
+  color: var(--text-primary);
   padding: clamp(3rem, 6vw, 4.75rem) 0 2rem;
-  border-top: 3px solid var(--accent-color);
+  border-top: 2px solid var(--accent-color);
   margin-top: auto;
   position: relative;
   overflow: clip;
+  transition: background-color 240ms ease, color 240ms ease;
 }
 
 .footer-grid {
@@ -17,7 +18,7 @@
   gap: clamp(2rem, 4vw, 3.5rem);
   margin-bottom: 2.75rem;
   padding-bottom: 2.25rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .footer-logo {
@@ -32,12 +33,12 @@
   font-weight: 800;
   font-size: clamp(1.35rem, 2.2vw, 1.65rem);
   letter-spacing: -0.02em;
-  color: #F8FAFC;
+  color: var(--text-primary);
 }
 
 .footer-logo .logo-subtext {
   font-size: 0.72rem;
-  color: #93C5FD;
+  color: var(--accent-light);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
@@ -45,15 +46,15 @@
 }
 
 .footer-description {
-  color: #CBD5E1;
+  color: var(--text-secondary);
   font-size: 0.93rem;
   line-height: 1.7;
   margin-bottom: 1.5rem;
-  max-width: 42ch;
+  max-width: 44ch;
 }
 
 .footer strong {
-  color: #F8FAFC !important;
+  color: var(--text-primary) !important;
 }
 
 .social-links {
@@ -68,14 +69,15 @@
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.08);
-  color: #F8FAFC;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
 }
 
 .social-icon:hover {
-  background: var(--accent-color);
-  border-color: var(--accent-color);
+  background: var(--accent-btn-bg);
+  color: var(--text-on-accent);
+  border-color: var(--accent-btn-bg);
   transform: translateY(-2px);
 }
 
@@ -83,7 +85,7 @@
   font-size: 0.95rem;
   font-weight: 700;
   margin-bottom: 1.1rem;
-  color: #F8FAFC;
+  color: var(--text-primary);
 }
 
 .footer-links {
@@ -93,7 +95,7 @@
 }
 
 .footer-links a {
-  color: #CBD5E1;
+  color: var(--text-secondary);
   font-size: 0.92rem;
   display: inline-flex;
   align-items: center;
@@ -102,7 +104,7 @@
 }
 
 .footer-links a:hover {
-  color: #93C5FD;
+  color: var(--accent-light);
   transform: translateX(2px);
 }
 
@@ -122,17 +124,17 @@
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
-  color: #CBD5E1;
+  color: var(--text-secondary);
   font-size: 0.92rem;
   line-height: 1.55;
 }
 
 .contact-link:hover {
-  color: #93C5FD;
+  color: var(--accent-light);
 }
 
 .contact-icon {
-  color: #60A5FA;
+  color: var(--accent-light);
   flex-shrink: 0;
   margin-top: 3px;
 }
@@ -142,8 +144,8 @@
   align-items: center;
   font-size: 0.86rem;
   font-weight: 600;
-  color: #FFFFFF;
-  background: var(--accent-color);
+  color: var(--text-on-accent);
+  background: var(--accent-btn-bg);
   border: 1px solid transparent;
   padding: 0.55rem 1.05rem;
   border-radius: var(--radius-sm);
@@ -151,13 +153,13 @@
 }
 
 .contact-link-church:hover {
-  background: #2563EB;
+  background: var(--accent-btn-hover);
   transform: translateY(-1px);
 }
 
 .footer-bottom {
   text-align: center;
-  color: #94A3B8;
+  color: var(--text-muted);
   font-size: 0.83rem;
 }
 

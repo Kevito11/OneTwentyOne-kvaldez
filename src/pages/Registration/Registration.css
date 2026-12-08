@@ -56,8 +56,8 @@
 }
 
 .perk-icon {
-  background: rgba(56, 189, 248, 0.12);
-  color: var(--accent-color);
+  background: var(--accent-sage-soft);
+  color: var(--accent-blue);
   width: 48px;
   height: 48px;
   border-radius: var(--radius-sm);
@@ -65,7 +65,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  border: 1px solid rgba(56, 189, 248, 0.25);
+  border: 1px solid var(--status-success-border);
 }
 
 .perk-item h3 {
@@ -135,7 +135,7 @@
 .registration-form-container {
   padding: clamp(1.5rem, 3.5vw, 2.75rem);
   border-radius: var(--radius-lg);
-  background: #FFFFFF;
+  background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-top: 4px solid var(--accent-color);
   min-width: 0;
@@ -199,7 +199,7 @@
 .registration-form select {
   width: 100%;
   padding: 0.9rem 1rem 0.9rem 2.9rem;
-  background: #F8FAFC;
+  background: var(--bg-tertiary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   color: var(--text-primary);
@@ -217,7 +217,7 @@
 .registration-form input:focus,
 .registration-form select:focus {
   outline: none;
-  background: #FFFFFF;
+  background: var(--bg-secondary);
   border-color: var(--accent-color);
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
@@ -227,8 +227,8 @@
 }
 
 .submit-btn {
-  background: var(--accent-color);
-  color: #FFFFFF;
+  background: var(--accent-btn-bg);
+  color: var(--text-on-accent);
   border: 1px solid transparent;
   padding: 0.95rem 1.5rem;
   border-radius: var(--radius-sm);
@@ -242,10 +242,10 @@
 }
 
 .submit-btn:hover:not(:disabled) {
-  background: var(--accent-secondary);
-  color: #FFFFFF;
+  background: var(--accent-btn-hover);
+  color: var(--text-on-accent);
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.25);
+  box-shadow: 0 8px 22px var(--accent-glow);
 }
 
 /* Digital Ticket Styles */
@@ -254,7 +254,7 @@
   inset: 0;
   width: 100%;
   height: 100dvh;
-  background: rgba(15, 23, 42, 0.88);
+  background: var(--surface-overlay);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   z-index: 950;
@@ -270,84 +270,17 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: var(--bg-primary, #000);
-  background-image: 
-    radial-gradient(at 10% 20%, rgba(255, 255, 255, 0.02) 0px, transparent 55%),
-    radial-gradient(at 90% 80%, rgba(136, 136, 136, 0.03) 0px, transparent 55%),
-    radial-gradient(at 50% 50%, rgba(255, 255, 255, 0.01) 0px, transparent 50%);
-  background-attachment: fixed;
+  background-color: var(--bg-primary);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 3rem 1.5rem 5rem;
   gap: 2.5rem;
   width: 100%;
-}
-
-body.vigilia-mode .ticket-success-container {
-  background-color: #040208 !important;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(124, 58, 237, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(79, 70, 229, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(124, 58, 237, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(124, 58, 237, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(99, 102, 241, 0.10) 0px, transparent 60%) !important;
-}
-
-body.yellow-theme .ticket-success-container {
-  background-color: #030202 !important;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(248, 193, 24, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(217, 119, 6, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(248, 193, 24, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(248, 193, 24, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(217, 119, 6, 0.10) 0px, transparent 60%) !important;
-}
-
-body.orange-theme .ticket-success-container {
-  background-color: #030202 !important;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(255, 56, 0, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(249, 115, 22, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(255, 56, 0, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(255, 56, 0, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(249, 115, 22, 0.10) 0px, transparent 60%) !important;
-}
-
-/* Theme overrides for success ticket card styling */
-body.yellow-theme .ticket-card {
-  border-color: rgba(248, 193, 24, 0.35);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(248, 193, 24, 0.12);
-}
-
-body.yellow-theme .ticket-top::before, body.yellow-theme .ticket-top::after {
-  border-color: rgba(248, 193, 24, 0.35);
-}
-
-body.yellow-theme .ticket-card .ticket-event-label {
-  color: #F8C118;
-}
-
-body.yellow-theme .ticket-card .t-logo-sub {
-  color: #F8C118;
-}
-
-body.orange-theme .ticket-card {
-  border-color: rgba(255, 56, 0, 0.35);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 56, 0, 0.12);
-}
-
-body.orange-theme .ticket-top::before, body.orange-theme .ticket-top::after {
-  border-color: rgba(255, 56, 0, 0.35);
-}
-
-body.orange-theme .ticket-card .ticket-event-label {
-  color: #FF3800;
-}
-
-body.orange-theme .ticket-card .t-logo-sub {
-  color: #FF3800;
 }
 
 .success-header {
@@ -368,20 +301,19 @@ body.orange-theme .ticket-card .t-logo-sub {
 
 .ticket-card {
   width: 100%;
-  background: rgba(10, 10, 10, 0.85);
-  backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-strong);
   border-radius: 24px;
   display: flex;
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.05);
+  box-shadow: var(--shadow-lg);
 }
 
 .ticket-top {
   padding: 2.5rem;
-  border-bottom: 2px dashed rgba(255, 255, 255, 0.1);
+  border-bottom: 2px dashed var(--border-color);
   position: relative;
 }
 
@@ -395,7 +327,7 @@ body.orange-theme .ticket-card .t-logo-sub {
   border-radius: 50%;
   bottom: -14px;
   z-index: 10;
-  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border: 1.5px solid var(--border-strong);
 }
 
 .ticket-top::before {
@@ -483,13 +415,13 @@ body.orange-theme .ticket-card .t-logo-sub {
 }
 
 .ticket-info-value.free-badge {
-  color: #10b981; /* Emerald green for free access */
+  color: var(--status-success);
   font-weight: 800;
 }
 
 .ticket-bottom {
   padding: 2.2rem 2.5rem;
-  background: rgba(4, 9, 20, 0.4);
+  background: var(--bg-tertiary);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -517,23 +449,25 @@ body.orange-theme .ticket-card .t-logo-sub {
 }
 
 .ticket-action-btn.print {
-  background: var(--accent-gradient);
-  color: white;
-  box-shadow: 0 4px 15px rgba(245, 158, 11, 0.2);
+  background: var(--accent-btn-bg);
+  color: var(--text-on-accent);
+  box-shadow: 0 4px 15px var(--accent-glow);
 }
 
 .ticket-action-btn.print:hover {
-  box-shadow: 0 6px 20px rgba(6, 182, 212, 0.3);
+  background: var(--accent-btn-hover);
+  box-shadow: 0 6px 20px var(--accent-glow);
   transform: translateY(-2px);
 }
 
 .ticket-action-btn.nav {
-  background: rgba(10, 17, 36, 0.7);
+  background: var(--bg-tertiary);
   color: var(--text-primary);
 }
 
 .ticket-action-btn.nav:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--accent-soft);
+  border-color: var(--accent-border-soft);
   transform: translateY(-2px);
 }
 
@@ -1479,82 +1413,24 @@ body.orange-theme .ticket-card .t-logo-sub {
   }
 }
 
-/* Success Screen - RESET Media Vigilia Local Theme Overrides (High Specificity) */
-body.yellow-theme .ticket-success-container.vigilia-theme,
-body.orange-theme .ticket-success-container.vigilia-theme,
-.ticket-success-container.vigilia-theme {
-  --accent-color: #FF3800 !important;
-  --accent-light: #fddfd6 !important;
-  --accent-blue: #FF3800 !important;
-  --accent-gradient: linear-gradient(135deg, #fddfd6 0%, #FF3800 50%, #7c2d12 100%) !important;
-  --accent-glow: rgba(255, 56, 0, 0.08) !important;
-  --blue-glow: rgba(255, 56, 0, 0.12) !important;
-  background-color: #030202 !important;
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(255, 56, 0, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(249, 115, 22, 0.12) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(255, 56, 0, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(255, 56, 0, 0.14) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(249, 115, 22, 0.10) 0px, transparent 60%) !important;
-}
-
-body.yellow-theme .ticket-success-container.vigilia-theme .ticket-card,
-body.orange-theme .ticket-success-container.vigilia-theme .ticket-card,
-body.yellow-theme .ticket-card.ticket-reset,
-body.orange-theme .ticket-card.ticket-reset,
-.ticket-card.ticket-reset {
-  border-color: rgba(255, 56, 0, 0.35) !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 56, 0, 0.12) !important;
-}
-
-body.yellow-theme .ticket-success-container.vigilia-theme .ticket-top::before,
-body.yellow-theme .ticket-success-container.vigilia-theme .ticket-top::after,
-body.orange-theme .ticket-success-container.vigilia-theme .ticket-top::before,
-body.orange-theme .ticket-success-container.vigilia-theme .ticket-top::after,
-body.yellow-theme .ticket-card.ticket-reset .ticket-top::before,
-body.yellow-theme .ticket-card.ticket-reset .ticket-top::after,
-body.orange-theme .ticket-card.ticket-reset .ticket-top::before,
-body.orange-theme .ticket-card.ticket-reset .ticket-top::after,
-.ticket-card.ticket-reset .ticket-top::before,
-.ticket-card.ticket-reset .ticket-top::after {
-  border-color: rgba(255, 56, 0, 0.35) !important;
-}
-
-body.yellow-theme .ticket-success-container.vigilia-theme .ticket-event-label,
-body.orange-theme .ticket-success-container.vigilia-theme .ticket-event-label,
-body.yellow-theme .ticket-card.ticket-reset .ticket-event-label,
-body.orange-theme .ticket-card.ticket-reset .ticket-event-label,
-.ticket-card.ticket-reset .ticket-event-label {
-  color: #FF3800 !important;
-}
-
-body.yellow-theme .ticket-success-container.vigilia-theme .t-logo-sub,
-body.orange-theme .ticket-success-container.vigilia-theme .t-logo-sub,
-body.yellow-theme .ticket-card.ticket-reset .t-logo-sub,
-body.orange-theme .ticket-card.ticket-reset .t-logo-sub,
-.ticket-card.ticket-reset .t-logo-sub {
-  color: #FF3800 !important;
-}
-
-/* Custom Campamento Ticket Theme */
+/* Unificado para Tickets de Campamento (Día y Noche) */
 .ticket-card.ticket-camp {
-  border: 1.5px solid rgba(5, 150, 105, 0.35) !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(5, 150, 105, 0.12) !important;
+  border: 1.5px solid var(--status-success-border) !important;
+  box-shadow: var(--shadow-lg) !important;
 }
 
 .ticket-card.ticket-camp .ticket-event-label,
 .ticket-card.ticket-camp .t-logo-sub {
-  color: #059669 !important;
+  color: var(--accent-blue) !important;
 }
 
 .ticket-card.ticket-camp .ticket-top::before,
 .ticket-card.ticket-camp .ticket-top::after {
-  border-color: rgba(5, 150, 105, 0.35) !important;
+  border-color: var(--status-success-border) !important;
 }
 
-/* Custom Text Gradient Classes to prevent WebKit clipping bugs */
 .text-gradient-camp {
-  background: linear-gradient(90deg, #a7f3d0 0%, #059669 100%) !important;
+  background: var(--accent-gradient) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   background-clip: text !important;
