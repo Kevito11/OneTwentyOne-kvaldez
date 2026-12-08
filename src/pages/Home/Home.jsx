@@ -144,19 +144,19 @@ const Home = () => {
               <div className="hero-featured-card glass-panel animate-fade-in">
                 <div className="featured-card-details" style={{ padding: '1.75rem 1.5rem 1.5rem' }}>
                   <div style={{ marginBottom: '1rem' }}>
-                    <span className="featured-card-badge" style={{ position: 'static', display: 'inline-flex', alignItems: 'center', background: 'rgba(6, 78, 59, 0.9)', color: '#6ee7b7', border: '1px solid rgba(52, 211, 153, 0.35)' }}>
+                    <span className="featured-card-badge" style={{ position: 'static', display: 'inline-flex', alignItems: 'center', background: 'var(--accent-soft)', color: 'var(--accent-color)', border: '1px solid #C6DDD3' }}>
                       <Sparkles size={13} style={{ marginRight: '5px' }} />
                       PRÓXIMA ACTIVIDAD
                     </span>
                   </div>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1rem' }}>
                     {/* Campamento item */}
-                    <div style={{ padding: '0.85rem 1rem', background: 'rgba(5, 150, 105, 0.08)', borderRadius: '12px', borderLeft: '3px solid #059669', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
+                    <div style={{ padding: '0.95rem 1.1rem', background: '#EEF5F1', borderRadius: '12px', border: '1px solid #D1E3DA', borderLeft: '3px solid var(--accent-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
                       <div>
-                        <div style={{ fontWeight: '700', fontSize: '0.9rem', color: 'var(--text-primary)' }}>Campamento Jóvenes 2027</div>
-                        <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '2px' }}>16 al 18 de Abril, 2027</div>
+                        <div style={{ fontWeight: '700', fontSize: '0.95rem', color: 'var(--text-primary)' }}>Campamento Jóvenes 2027</div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginTop: '2px' }}>16 al 18 de Abril, 2027</div>
                       </div>
-                      <Link to="/registro?event=campamento" style={{ fontSize: '0.8rem', fontWeight: '700', color: '#34d399', textDecoration: 'none', padding: '0.38rem 0.75rem', background: 'rgba(5, 150, 105, 0.15)', borderRadius: '20px', flexShrink: 0 }}>
+                      <Link to="/registro?event=campamento" style={{ fontSize: '0.8rem', fontWeight: '600', color: 'var(--accent-color)', textDecoration: 'none', padding: '0.4rem 0.85rem', background: '#FAF9F6', border: '1px solid #C6DDD3', borderRadius: '999px', flexShrink: 0 }}>
                         Pre-Registro
                       </Link>
                     </div>
@@ -179,8 +179,8 @@ const Home = () => {
                         fontSize: '0.88rem', 
                         padding: '0.75rem 1rem', 
                         borderRadius: '50px',
-                        border: '1px solid rgba(255, 255, 255, 0.15)',
-                        background: 'rgba(255, 255, 255, 0.05)',
+                        border: '1px solid var(--border-color)',
+                        background: 'var(--bg-tertiary)',
                         color: 'var(--text-primary)',
                         cursor: 'pointer',
                         fontWeight: '700',
@@ -202,7 +202,7 @@ const Home = () => {
       </section>
 
       {/* Active Pre-Registrations Section */}
-      <section className="pre-registrations-section section-padding" style={{ backgroundColor: 'rgba(10, 10, 10, 0.25)' }}>
+      <section className="pre-registrations-section section-padding">
         <div className="container">
           <div className="section-header">
             <h2>Pre-Registros <span className="text-gradient">Disponibles</span></h2>
@@ -243,7 +243,7 @@ const Home = () => {
       </section>
 
       {/* FAQ Section */}
-      <section className="faq-section section-padding" style={{ backgroundColor: 'rgba(10, 10, 10, 0.45)' }}>
+      <section className="faq-section section-padding">
         <div className="container">
           <div className="section-header">
             <h2>Preguntas <span className="text-gradient">Frecuentes</span></h2>

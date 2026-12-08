@@ -1,12 +1,11 @@
-/* Hero Section — Editorial Arquitectónico Asimétrico (12 Columnas) */
+/* Hero Section — Sereno, Aireado y Limpio (Zoom-Safe) */
 .hero-section {
   position: relative;
-  min-height: min(92vh, 880px);
+  min-height: min(86vh, 800px);
   display: flex;
   align-items: center;
-  padding-top: clamp(6.5rem, 10vw, 8.5rem);
-  padding-bottom: clamp(3.5rem, 6vw, 5rem);
-  border-bottom: 1px solid var(--border-color);
+  padding-top: clamp(6.5rem, 10vw, 8.25rem);
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
   overflow: clip;
 }
 
@@ -16,19 +15,13 @@
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 85% 15%, rgba(255, 77, 28, 0.12) 0%, transparent 48%),
-    linear-gradient(180deg, rgba(12, 13, 15, 0.1) 0%, rgba(12, 13, 15, 0.85) 100%);
+    radial-gradient(circle at 82% 20%, rgba(61, 107, 94, 0.08) 0%, transparent 52%),
+    radial-gradient(circle at 14% 75%, rgba(70, 99, 122, 0.06) 0%, transparent 52%);
   z-index: -1;
 }
 
 .hero-bg-overlay::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(90deg, rgba(244, 241, 234, 0.04) 1px, transparent 1px);
-  background-size: 16.666% 100%;
-  pointer-events: none;
-  z-index: -2;
+  content: none;
 }
 
 .hero-container {
@@ -41,45 +34,45 @@
 }
 
 .hero-subtitle {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   color: var(--accent-color);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   font-size: 0.78rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: rgba(255, 77, 28, 0.10);
-  padding: 0.45rem 0.9rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 77, 28, 0.35);
+  background: var(--accent-soft);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid #C6DDD3;
 }
 
 .hero-title {
-  font-size: clamp(2.5rem, 5.6vw, 5.4rem);
+  font-size: clamp(2.35rem, 5vw, 4.35rem);
   font-weight: 800;
-  line-height: 0.98;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+  line-height: 1.08;
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
 }
 
 .hero-description {
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  font-size: clamp(1rem, 1.25vw, 1.12rem);
   color: var(--text-secondary);
-  max-width: 54ch;
-  margin-bottom: 2.25rem;
-  line-height: 1.72;
+  max-width: 56ch;
+  margin-bottom: 2rem;
+  line-height: 1.75;
 }
 
-/* Hero Split Asimétrico (7fr / 5fr en PC · 1fr en Tablet/Móvil · Zoom-Safe) */
+/* Hero Split Equilibrado (Zoom-Safe) */
 .hero-split-layout {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr);
   gap: clamp(2rem, 4.5vw, 4.5rem);
-  align-items: stretch;
+  align-items: center;
   width: 100%;
 }
 
@@ -104,23 +97,22 @@
   min-width: 0;
 }
 
-/* Bloque Destacado Arquitectónico (Sin max-width rígido para escalar al zoom) */
+/* Tarjeta Destacada Suave en Marfil */
 .hero-featured-card {
   width: 100%;
   overflow: hidden;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--glass-border);
-  border-top: 4px solid var(--accent-color);
   background: var(--bg-secondary);
-  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-md);
   transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
   position: relative;
 }
 
 .hero-featured-card:hover {
-  transform: translate(-3px, -3px);
-  border-color: var(--accent-color);
-  box-shadow: 12px 12px 0 rgba(255, 77, 28, 0.25);
+  transform: translateY(-3px);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-lg);
 }
 
 .featured-card-image-wrap {
@@ -237,27 +229,27 @@
 
 .btn-primary-sm {
   background: var(--accent-gradient);
-  color: #12100e;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #FAF9F6;
+  border: 1px solid transparent;
   padding: 0.75rem 1.5rem;
   border-radius: 50px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.92rem;
   text-align: center;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
   margin-top: 0.4rem;
   display: block;
 }
 
 .btn-primary-sm:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 15px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 6px 16px var(--accent-glow);
 }
 
 .hero-cta {
   display: flex;
-  gap: 1.5rem;
-  margin-bottom: 3.5rem;
+  gap: 1.15rem;
+  margin-bottom: 3rem;
   flex-wrap: wrap;
 }
 
@@ -265,46 +257,46 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 1.1rem 2.4rem;
+  gap: 0.65rem;
+  padding: 0.95rem 2.1rem;
   border-radius: 50px;
-  font-weight: 700;
-  font-size: 1.05rem;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: pointer;
 }
 
 .btn-primary {
-  background: var(--accent-gradient);
-  color: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1);
+  background: var(--accent-color);
+  color: #FAF9F6;
+  border: 1px solid transparent;
+  box-shadow: 0 6px 18px var(--accent-glow);
 }
 
 .btn-primary:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--accent-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(61, 107, 94, 0.24);
 }
 
 .btn-secondary {
-  background: rgba(10, 10, 10, 0.5);
+  background: var(--bg-secondary);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
-  backdrop-filter: blur(8px);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.2);
-  transform: translateY(-4px);
+  background: var(--accent-soft);
+  border-color: #B4C4BC;
+  color: var(--accent-color);
+  transform: translateY(-2px);
 }
 
 .hero-meta {
   display: flex;
   gap: 2.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.75rem;
   flex-wrap: wrap;
 }
 
@@ -714,16 +706,16 @@
 }
 
 .faq-item {
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
   overflow: hidden;
-  transition: all 0.3s ease;
-  background: rgba(10, 10, 10, 0.3);
+  transition: all 0.25s ease;
+  background: var(--bg-secondary);
 }
 
 .faq-item:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(20, 20, 20, 0.5);
+  border-color: var(--glass-border-hover);
+  background: #FFFFFF;
 }
 
 .faq-question {
@@ -760,9 +752,9 @@
 }
 
 .faq-item.active {
-  border-color: rgba(255, 255, 255, 0.35);
-  background: rgba(20, 20, 20, 0.6);
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.05);
+  border-color: #B4C4BC;
+  background: #F4F8F6;
+  box-shadow: var(--shadow-sm);
 }
 
 .faq-icon {
@@ -1860,78 +1852,73 @@
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-/* Franja Editorial Invertida (Warm Paper #F4F1EA + Onyx Ink) para Pre-Registros */
+/* Sección de Pre-Registros y FAQ en Tonos Suaves */
 .pre-registrations-section {
-  background-color: var(--paper-bg) !important;
-  color: var(--paper-ink);
-  border-top: 2px solid var(--accent-color);
-  border-bottom: 2px solid var(--paper-ink);
+  background-color: #ECEAE3;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.faq-section {
+  background-color: var(--bg-primary);
 }
 
 .pre-registrations-section .section-header {
-  text-align: left;
+  text-align: center;
   margin-bottom: 2.5rem;
 }
 
 .pre-registrations-section .section-header h2 {
-  color: var(--paper-ink);
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
+  color: var(--text-primary);
 }
 
 .pre-registrations-section .section-header p {
-  color: var(--paper-muted);
-  margin-left: 0;
+  color: var(--text-secondary);
+  margin-inline: auto;
 }
 
 .pre-reg-card.campamento {
-  border: 2px solid var(--paper-ink);
-  background: var(--paper-surface);
-  color: var(--paper-ink);
-  border-radius: var(--radius-md);
-  box-shadow: 8px 8px 0 var(--paper-ink);
+  border: 1px solid var(--glass-border);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
-.pre-reg-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 11px 11px 0 var(--accent-color);
-}
-
+.pre-reg-card:hover,
 .pre-reg-card.campamento:hover {
-  border-color: var(--paper-ink);
-  box-shadow: 11px 11px 0 var(--accent-color);
+  transform: translateY(-3px);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-lg);
 }
 
 .pre-reg-card.campamento .pre-reg-title {
-  color: var(--paper-ink);
+  color: var(--text-primary);
 }
 
 .pre-reg-card.campamento .pre-reg-desc,
 .pre-reg-card.campamento .pre-reg-meta-list {
-  color: var(--paper-muted);
-  border-top-color: var(--paper-border);
+  color: var(--text-secondary);
+  border-top-color: var(--border-color);
 }
 
 .pre-reg-card.campamento .pre-reg-badge {
-  background: var(--paper-ink);
-  color: var(--paper-bg);
-  border: 1px solid var(--paper-ink);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  border: 1px solid #C6DDD3;
+  border-radius: var(--radius-full);
 }
 
 .pre-reg-card.campamento .pre-reg-btn {
   background: var(--accent-color);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  color: #FAF9F6 !important;
+  border-radius: var(--radius-full);
 }
 
 .pre-reg-card.campamento .pre-reg-btn:hover {
-  background: var(--paper-ink);
-  box-shadow: none;
-  transform: translateY(-2px);
+  background: var(--accent-secondary);
+  box-shadow: 0 6px 18px var(--accent-glow);
+  transform: translateY(-1px);
 }
 
 .pre-reg-badge {

@@ -1,43 +1,41 @@
 .page-header {
-  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
   padding-top: 2rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid var(--border-color);
-  text-align: left !important;
+  text-align: center;
 }
 
 .page-header .subtitle {
-  font-family: var(--font-mono);
+  font-family: var(--font-heading);
   color: var(--accent-color);
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   display: inline-block;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .page-header .title {
-  font-size: clamp(2.25rem, 5vw, 4.2rem);
+  font-size: clamp(2.15rem, 4.5vw, 3.6rem);
   font-weight: 800;
-  margin-bottom: 1.15rem;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
+  margin-bottom: 1rem;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 .page-header .description {
-  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+  font-size: clamp(0.98rem, 1.25vw, 1.1rem);
   color: var(--text-secondary);
-  max-width: 64ch;
-  margin: 0;
-  line-height: 1.7;
+  max-width: 62ch;
+  margin: 0 auto;
+  line-height: 1.72;
 }
 
 .text-center {
   text-align: center;
 }
 
-/* Grilla Editorial Asimétrica de 12 Columnas (Zoom-Safe con minmax(0, 1fr)) */
+/* Grilla Limpia y Aireada (1 col Móvil · 2 cols Tablet y PC · Zoom-Safe) */
 .activities-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -52,24 +50,11 @@
   }
 }
 
-@media (min-width: 1024px) {
-  .activities-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .activities-grid > .activity-card:not(.featured):nth-child(even) {
-    grid-column: span 7;
-  }
-  .activities-grid > .activity-card:not(.featured):nth-child(odd) {
-    grid-column: span 5;
-  }
-}
-
 .activity-card {
-  padding: clamp(1.5rem, 2.8vw, 2.5rem);
+  padding: clamp(1.5rem, 2.8vw, 2.4rem);
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius-md);
-  border-left: 3px solid var(--accent-color);
+  border-radius: var(--radius-lg);
   min-width: 0;
 }
 
@@ -77,30 +62,27 @@
   position: absolute;
   top: 1.25rem;
   right: 1.25rem;
-  background: var(--bg-tertiary);
-  color: var(--accent-light);
-  padding: 0.35rem 0.85rem;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  border: 1px solid rgba(255, 77, 28, 0.35);
-  letter-spacing: 0.06em;
+  background: var(--accent-soft);
+  color: var(--accent-color);
+  padding: 0.35rem 0.9rem;
+  border-radius: var(--radius-full);
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid #C6DDD3;
 }
 
 .activity-title {
-  font-size: clamp(1.25rem, 2vw, 1.65rem);
-  margin-top: 1.5rem;
-  margin-bottom: 0.85rem;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  margin-top: 1.35rem;
+  margin-bottom: 0.8rem;
   padding-right: 6.5rem;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+  font-weight: 700;
+  color: var(--text-primary);
 }
 
 .activity-desc {
   color: var(--text-secondary);
-  margin-bottom: 1.6rem;
+  margin-bottom: 1.5rem;
   font-size: 0.95rem;
   line-height: 1.68;
 }
@@ -126,38 +108,23 @@
   color: var(--accent-color);
 }
 
-/* Tarjeta Destacada: Bloque Editorial Invertido a Ancho Completo */
+/* Tarjeta Destacada en Verde Salvia Pálido */
 .activity-card.featured {
-  grid-column: 1 / -1 !important;
-  border: 2px solid var(--paper-bg);
-  border-left: 6px solid var(--accent-color);
-  background: var(--paper-bg);
-  color: var(--paper-ink);
-  box-shadow: 10px 10px 0 rgba(255, 77, 28, 0.3);
-}
-
-.activity-card.featured .activity-title,
-.activity-card.featured .detail-item {
-  color: var(--paper-ink);
-}
-
-.activity-card.featured .activity-desc {
-  color: var(--paper-muted);
-}
-
-.activity-card.featured .activity-details {
-  border-top-color: var(--paper-border);
+  grid-column: 1 / -1;
+  border: 1px solid #C2D7CD;
+  background: linear-gradient(135deg, #F6FAF8 0%, #FAF9F6 100%);
+  box-shadow: var(--shadow-md);
 }
 
 .activity-card.featured .activity-tag {
   background: var(--accent-color);
-  color: #ffffff;
+  color: #FAF9F6;
   border: none;
 }
 
 .activity-card.featured:hover {
-  border-color: var(--accent-color);
-  box-shadow: 12px 12px 0 rgba(255, 77, 28, 0.45);
+  border-color: var(--accent-secondary);
+  box-shadow: var(--shadow-lg);
 }
 
 @media (max-width: 900px) {

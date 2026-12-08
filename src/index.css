@@ -1,58 +1,52 @@
 @import "tailwindcss";
 
 :root {
-  /* REBRAND EDITORIAL ARQUITECTÓNICO: Onyx Ink, Warm Paper & Signal Vermilion */
-  --bg-primary: #0C0D0F;          /* Architectural Onyx Ink */
-  --bg-secondary: #14161A;        /* Matte Slate Surface */
-  --bg-tertiary: #1D2026;         /* Structural Elevated Block */
-  --surface-elevated: #23272F;
+  /* PALETA SUAVE Y DESCANSADA: Warm Stone, Soft Ivory & Eucalyptus Sage */
+  --bg-primary: #F3F1EC;          /* Piedra cálida suave (bajo cansancio visual) */
+  --bg-secondary: #FAF9F6;        /* Marfil / blanco roto para tarjetas y bloques */
+  --bg-tertiary: #EAE7E0;         /* Lino cálido para inputs y pills suaves */
+  --surface-elevated: #FFFFFF;
 
-  /* Superficie Contrastante Editorial (Papel / Hueso) */
-  --paper-bg: #F4F1EA;
-  --paper-surface: #FFFFFF;
-  --paper-ink: #0C0D0F;
-  --paper-muted: #4B5563;
-  --paper-border: rgba(12, 13, 15, 0.16);
+  /* Tinta Carbón Suave (nunca negro puro #000 sobre blanco puro) */
+  --text-primary: #1F2927;        /* Títulos — Carbón suave con alto contraste AA+ */
+  --text-secondary: #4B5855;      /* Cuerpo — Gris salvia descansado (AA+) */
+  --text-muted: #6C7875;          /* Metadatos y pies — Legible (AA) */
 
-  /* Jerarquía de Texto sobre Onyx (WCAG AA+) */
-  --text-primary: #F7F5F0;        /* Warm Crisp Alabaster */
-  --text-secondary: #C8CCD4;      /* High-Contrast Cool Grey */
-  --text-muted: #9399A6;          /* Readable Technical Grey */
+  /* Acento Principal: Verde Salvia / Eucalipto + Azul Pizarra Sereno */
+  --accent-color: #3D6B5E;        /* Salvia / Eucalipto profundo */
+  --accent-secondary: #4E7D6F;    /* Salvia suave (hover) */
+  --accent-light: #3D6B5E;        /* Salvia legible sobre fondos claros */
+  --accent-soft: #E4EFEA;         /* Tinte salvia muy pálido para badges */
+  --accent-blue: #46637A;         /* Azul pizarra sereno */
+  --accent-gradient: linear-gradient(135deg, #3D6B5E 0%, #4E7D6F 100%);
+  --accent-glow: rgba(61, 107, 94, 0.16);
+  --blue-glow: rgba(70, 99, 122, 0.14);
 
-  /* Acento Controlado: Signal Vermilion + Amber Editorial */
-  --accent-color: #FF4D1C;        /* Signal Vermilion */
-  --accent-light: #FFD6C9;        /* Soft Vermilion Tint */
-  --accent-blue: #FF4D1C;         /* Unified Editorial Accent */
-  --accent-secondary: #F97316;    /* Warm Editorial Orange */
-  --accent-gradient: linear-gradient(135deg, #FF4D1C 0%, #F97316 100%);
-  --accent-glow: rgba(255, 77, 28, 0.28);
-  --blue-glow: rgba(249, 115, 22, 0.22);
+  /* Bordes y Superficies muy suaves */
+  --border-color: #D8DDD9;
+  --glass-bg: #FAF9F6;
+  --glass-border: #DCE1DD;
+  --glass-border-hover: #B4C4BC;
+  --glass-glow: rgba(61, 107, 94, 0.08);
 
-  /* Líneas Arquitectónicas (1px nítido) */
-  --border-color: rgba(244, 241, 234, 0.14);
-  --glass-bg: #14161A;
-  --glass-border: rgba(244, 241, 234, 0.16);
-  --glass-border-hover: #FF4D1C;
-  --glass-glow: rgba(255, 77, 28, 0.12);
-
-  /* Geometría Arquitectónica (Bordes definidos y sombras desplazadas) */
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
-  --shadow-md: 6px 6px 0 rgba(0, 0, 0, 0.45);
-  --shadow-lg: 10px 10px 0 rgba(255, 77, 28, 0.22);
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+  /* Sombras difusas y radios moderados */
+  --shadow-sm: 0 2px 10px rgba(31, 41, 39, 0.04);
+  --shadow-md: 0 8px 26px rgba(31, 41, 39, 0.06);
+  --shadow-lg: 0 16px 40px rgba(31, 41, 39, 0.09);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
-  --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Tipografía Expresiva Editorial */
-  --font-heading: 'Syne', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  /* Tipografía Tranquila y Moderna */
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Contenedor Fluido Zoom-Safe */
-  --container-px: clamp(1rem, 2.5vw, 2.5rem);
-  --max-width: min(94%, 1520px);
+  --container-px: clamp(1rem, 2.5vw, 2.25rem);
+  --max-width: min(94%, 1380px);
 }
 
 *,
@@ -75,14 +69,12 @@ body {
   min-height: 100%;
   font-family: var(--font-body);
   background-color: var(--bg-primary);
-  /* Sutil retícula arquitectónica de plano editorial */
   background-image:
-    linear-gradient(rgba(244, 241, 234, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+    radial-gradient(ellipse 75% 45% at 15% 0%, rgba(61, 107, 94, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 40% at 88% 12%, rgba(70, 99, 122, 0.05) 0%, transparent 60%);
   color: var(--text-primary);
-  font-size: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
-  line-height: 1.65;
+  font-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.02rem);
+  line-height: 1.7;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -90,9 +82,9 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  line-height: 1.06;
-  font-weight: 800;
-  letter-spacing: -0.03em;
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -128,21 +120,23 @@ video {
   max-width: 100%;
 }
 
-/* Scrollbar Arquitectónica */
+/* Scrollbar Suave */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #2D313B;
+  background: #C7CECA;
+  border-radius: 999px;
+  border: 2px solid var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-color);
+  background: var(--accent-secondary);
 }
 
-/* Contenedor 100% Fluido y Adaptable al Zoom (PC, Ultrawide, Tablet y Móvil) */
+/* Contenedor Fluido y Adaptable al Zoom (Móvil · Tablet · PC) */
 .container,
 .corporate-container {
   width: 100%;
@@ -153,12 +147,12 @@ video {
   padding-right: var(--container-px);
 }
 
-/* Bloques Arquitectónicos (Reemplazan al glassmorphism borroso anterior) */
+/* Tarjetas Suaves en Marfil */
 .corporate-card,
 .glass-panel {
   background: var(--bg-secondary);
   border: 1px solid var(--glass-border);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
   transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
@@ -171,10 +165,10 @@ video {
 .glass-panel:hover {
   border-color: var(--glass-border-hover);
   box-shadow: var(--shadow-lg);
-  transform: translate(-2px, -2px);
+  transform: translateY(-2px);
 }
 
-/* Grillas Fluidas con minmax(0, 1fr) para cero desborde al hacer zoom */
+/* Grillas Fluidas con minmax(0, 1fr) */
 .corporate-grid-3 {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -206,7 +200,7 @@ video {
 }
 
 .text-gradient {
-  background: var(--accent-gradient);
+  background: linear-gradient(135deg, #3D6B5E 0%, #46637A 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -214,25 +208,24 @@ video {
 }
 
 .section-padding {
-  padding: clamp(3.5rem, 7vw, 6.5rem) 0;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
 }
 
-/* Animaciones */
+/* Animaciones sutiles */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(14px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse-glow {
   0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
-  50% { box-shadow: 0 0 0 8px rgba(255, 77, 28, 0); }
+  50% { box-shadow: 0 0 0 7px rgba(61, 107, 94, 0); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Ocultar el rayo decorativo anterior para una estética editorial limpia */
 .lightning-bolt {
   display: none !important;
 }
