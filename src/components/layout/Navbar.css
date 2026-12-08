@@ -7,7 +7,7 @@
   left: 0;
   width: 100%;
   z-index: 1000;
-  padding: 0.85rem 0;
+  padding: calc(0.85rem + env(safe-area-inset-top, 0px)) 0 0.85rem;
   background: var(--navbar-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -17,7 +17,7 @@
 
 .navbar.scrolled {
   background: var(--navbar-bg-scrolled);
-  padding: 0.68rem 0;
+  padding: calc(0.68rem + env(safe-area-inset-top, 0px)) 0 0.68rem;
   box-shadow: var(--shadow-md);
 }
 

@@ -82,6 +82,7 @@
   /* Contenedor Fluido 100% Pantalla a Cualquier Zoom (PC y Móvil) */
   --container-px: clamp(1rem, 3.2vw, 3.75rem);
   --max-width: 100%;
+  --navbar-height: calc(76px + env(safe-area-inset-top, 0px));
 }
 
 [data-theme="light"] {
@@ -343,7 +344,12 @@ video {
 }
 
 .section-padding {
-  padding: clamp(3rem, 6vw, 5.5rem) 0;
+  padding: clamp(2.25rem, 5vw, 4.75rem) 0;
+}
+
+/* Compensación global para la barra superior fija (PC y Celular) */
+.main-content.with-navbar {
+  padding-top: var(--navbar-height);
 }
 
 /* Animaciones */

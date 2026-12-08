@@ -73,7 +73,7 @@ function AppContent() {
       </svg>
 
       {!hideLayout && <Navbar />}
-      <main className="main-content w-full flex-1">
+      <main className={`main-content w-full flex-1 ${!hideLayout ? 'with-navbar' : ''}`}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/actividades" element={<Activities />} />
