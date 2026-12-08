@@ -1855,11 +1855,6 @@
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.pre-reg-card.cena {
-  border: 1px solid rgba(219, 39, 119, 0.15);
-  background: rgba(219, 39, 119, 0.015);
-}
-
 .pre-reg-card.campamento {
   border: 1px solid rgba(5, 150, 105, 0.15);
   background: rgba(5, 150, 105, 0.015);
@@ -1868,11 +1863,6 @@
 .pre-reg-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-}
-
-.pre-reg-card.cena:hover {
-  border-color: rgba(219, 39, 119, 0.45);
-  box-shadow: 0 12px 30px rgba(219, 39, 119, 0.08);
 }
 
 .pre-reg-card.campamento:hover {
@@ -1889,12 +1879,6 @@
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.5px;
-}
-
-.pre-reg-card.cena .pre-reg-badge {
-  background: rgba(219, 39, 119, 0.1);
-  color: #db2777;
-  border: 1px solid rgba(219, 39, 119, 0.25);
 }
 
 .pre-reg-card.campamento .pre-reg-badge {
@@ -1952,16 +1936,6 @@
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
-}
-
-.pre-reg-card.cena .pre-reg-btn {
-  background: #db2777;
-}
-
-.pre-reg-card.cena .pre-reg-btn:hover {
-  background: #ec4899;
-  box-shadow: 0 0 15px rgba(219, 39, 119, 0.4);
-  transform: scale(1.02);
 }
 
 .pre-reg-card.campamento .pre-reg-btn {

@@ -142,45 +142,14 @@ const Home = () => {
 
             <div className="hero-featured-col">
               <div className="hero-featured-card glass-panel animate-fade-in">
-                <div className="featured-card-image-wrap">
-                  <span className="featured-card-badge" style={{ background: 'rgba(13, 33, 22, 0.9)', color: '#86efac', border: '1px solid rgba(134, 239, 172, 0.35)' }}>
-                    <Sparkles size={13} style={{ marginRight: '5px', verticalAlign: 'middle' }} />
-                    PRÓXIMAS ACTIVIDADES
-                  </span>
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => window.dispatchEvent(new CustomEvent('open-cena-modal'))}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        window.dispatchEvent(new CustomEvent('open-cena-modal'));
-                      }
-                    }}
-                    title="Toca para abrir el flyer y leer toda la información del Compartir de Jóvenes 2026"
-                    style={{ cursor: 'pointer', position: 'relative' }}
-                  >
-                    <img
-                      src={getImageUrl("/cena-jovenes-2026.jpeg")}
-                      alt="Compartir de Jóvenes 2026 - Christmas x Grace"
-                      className="featured-card-poster"
-                    />
+                <div className="featured-card-details" style={{ padding: '1.75rem 1.5rem 1.5rem' }}>
+                  <div style={{ marginBottom: '1rem' }}>
+                    <span className="featured-card-badge" style={{ position: 'static', display: 'inline-flex', alignItems: 'center', background: 'rgba(6, 78, 59, 0.9)', color: '#6ee7b7', border: '1px solid rgba(52, 211, 153, 0.35)' }}>
+                      <Sparkles size={13} style={{ marginRight: '5px' }} />
+                      PRÓXIMA ACTIVIDAD
+                    </span>
                   </div>
-                </div>
-
-                <div className="featured-card-details" style={{ padding: '1.5rem' }}>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '0.5rem' }}>
-                    {/* Compartir item */}
-                    <div style={{ padding: '0.85rem 1rem', background: 'rgba(239, 68, 68, 0.08)', borderRadius: '12px', borderLeft: '3px solid #ef4444', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                      <div>
-                        <div style={{ fontWeight: '700', fontSize: '0.9rem', color: 'var(--text-primary)' }}>Compartir de Jóvenes: Christmas x Grace</div>
-                        <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '2px' }}>Sáb. 5 Dic. · 7:00 PM · RD$ 350 p/p</div>
-                      </div>
-                      <span style={{ fontSize: '0.76rem', fontWeight: '800', color: '#fca5a5', padding: '0.38rem 0.75rem', background: 'rgba(239, 68, 68, 0.12)', border: '1px solid rgba(239, 68, 68, 0.35)', borderRadius: '20px', flexShrink: 0 }}>
-                        Cupo Lleno
-                      </span>
-                    </div>
-
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '1rem' }}>
                     {/* Campamento item */}
                     <div style={{ padding: '0.85rem 1rem', background: 'rgba(5, 150, 105, 0.08)', borderRadius: '12px', borderLeft: '3px solid #059669', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
                       <div>
@@ -240,38 +209,8 @@ const Home = () => {
             <p>Asegura tu cupo con anticipación en nuestras próximas actividades especiales. Los montos de cobro y métodos de pago se notificarán más adelante.</p>
           </div>
 
-          <div className="pre-regs-grid">
-            {/* Card 1: Compartir de Jóvenes */}
-            <div className="pre-reg-card cena glass-panel">
-              <div className="pre-reg-badge">
-                CUPO LLENO · CERRADO
-              </div>
-              <h3 className="pre-reg-title">Compartir de Jóvenes 2026: Christmas x Grace</h3>
-              <p className="pre-reg-desc">
-                Acompáñanos a celebrar juntos este año de fe y bendición (Siervos x Jotapece).<br /><br />
-                <strong>👗 Código de vestimenta: ¡Tu pijama favorita!</strong> (Pantalones largos o pants y camisetas holgadas. Si no tienes pijama, puedes ir en <strong>jean y abrigo</strong>. <strong>🚫 Estrictamente NO:</strong> ninguna clase de short, escotes, transparencias, ropa muy ajustada ni prendas tipo lencería. ¡La idea es estar cómodos y abrigaditos con pudor! 🧸)
-              </p>
-              
-              <div className="pre-reg-meta-list">
-                <div className="pre-reg-meta-item">
-                  <Calendar size={14} style={{ color: '#db2777' }} />
-                  <span>Sábado 5 de Diciembre, 2026 · 7:00 PM</span>
-                </div>
-                <div className="pre-reg-meta-item">
-                  <Clock size={14} style={{ color: '#db2777' }} />
-                  <span>Costo: RD$ 350 p/p (Cuentas ICC)</span>
-                </div>
-              </div>
-
-              <div 
-                className="pre-reg-btn"
-                style={{ opacity: 0.65, cursor: 'not-allowed', pointerEvents: 'none', textAlign: 'center' }}
-              >
-                Cupo Lleno — Registro Cerrado
-              </div>
-            </div>
-
-            {/* Card 2: Campamento */}
+          <div className="pre-regs-grid" style={{ maxWidth: '540px', margin: '0 auto', gridTemplateColumns: '1fr' }}>
+            {/* Card: Campamento */}
             <div className="pre-reg-card campamento glass-panel">
               <div className="pre-reg-badge">
                 PRE-REGISTRO

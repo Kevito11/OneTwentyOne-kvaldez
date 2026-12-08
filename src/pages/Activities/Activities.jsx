@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Clock, MapPin, ExternalLink, X, ChevronLeft, ChevronRight, Heart, MessageCircle, Send, Bookmark, MoreHorizontal } from 'lucide-react';
 import { getImageUrl } from '../../config/images';
-import PaymentInfoBox from '../../components/PaymentInfoBox/PaymentInfoBox';
 import './Activities.css';
 
 // Publicación oficial de Instagram de la Media Vigilia
@@ -82,17 +81,6 @@ const activitiesList = [
     tag: "Evento Concluido",
     featured: true,
     isCompleted: true
-  },
-  {
-    id: 5,
-    title: "Compartir de Jóvenes 2026: 'Christmas x Grace'",
-    date: "Sábado 5 de Diciembre, 2026",
-    time: "07:00 PM · Costo: RD$ 350 p/p · Temática: Pijamas",
-    location: "Salón Principal ICC",
-    mapLink: "https://maps.app.goo.gl/Fu3FiZrv18pzMzdU6",
-    description: "Nuestro tradicional compartir de fin de año (Siervos x Jotapece). Un tiempo especial de comunión, tiempo compartido y agradecimiento al Señor. 👗 Código de vestimenta: ¡Tu pijama favorita! (Por favor pijama modesta: pantalones largos o pants y camisetas holgadas. Si no tienes pijama puedes ir en jean y abrigo. 🚫 Estrictamente NO: ninguna clase de short, escotes, transparencias, ropa muy ajustada o prendas tipo lencería. Mantengamos el pudor 🧸)",
-    tag: "Cupo Lleno · Registro Cerrado",
-    countdownTarget: getDynamicTargetDate(12, 5, 19, 0)
   },
   {
     id: 6,
@@ -852,80 +840,6 @@ const Activities = () => {
                         <img 
                           src={getImageUrl("/media-vigilia-reset.jpeg")} 
                           alt="Afiche Oficial Media Vigilia RESET" 
-                          style={{ width: '100%', display: 'block', height: 'auto', objectFit: 'cover' }} 
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </>
-              )}
-
-              {/* Compartir de Jóvenes specific section */}
-              {selectedActivity.id === 5 && (
-                <>
-                  <div className="modal-section" style={{ marginBottom: '3rem' }}>
-                    <h3 className="modal-section-title">Registro & Métodos de Pago (RD$ 350 p/p)</h3>
-                    <p style={{ color: 'var(--text-secondary)', marginBottom: '1.2rem', lineHeight: '1.6' }}>
-                      Inscríbete para nuestro Compartir de Jóvenes 2026: <strong>Christmas x Grace</strong>. El costo es de <strong>RD$ 350 por persona</strong> (esta actividad no requiere boleto físico ni digital; al registrarte recibirás un correo de confirmación con toda la información).
-                    </p>
-                    <div className="glass-panel" style={{ padding: '1.2rem 1.5rem', borderRadius: '14px', border: '1px solid rgba(250, 204, 21, 0.3)', background: 'rgba(250, 204, 21, 0.05)', marginBottom: '1.2rem' }}>
-                      <div style={{ fontSize: '0.88rem', fontWeight: '800', color: '#fde047', marginBottom: '0.45rem' }}>
-                        👗 Código de vestimenta: ¡Tu pijama favorita!
-                      </div>
-                      <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: '1.6' }}>
-                        (<strong>Nota importante:</strong> Para mantener un ambiente súper cómodo, familiar y respetuoso para todos, te pedimos que tu pijama sea modesta y con pudor (pantalones largos o tipo pants y camisetas holgadas).
-                        <br /><br />
-                        <strong style={{ color: '#fca5a5' }}>🚫 Qué NO se debe llevar:</strong><br />
-                        • <strong>NO</strong> ninguna clase de short.<br />
-                        • <strong>NO</strong> transparencias ni encajes reveladores.<br />
-                        • <strong>NO</strong> escotes pronunciados ni blusas de tirantes finos.<br />
-                        • <strong>NO</strong> ropa ceñida o muy ajustada (leggings sin cubrir, crop tops, etc.).<br />
-                        • <strong>NO</strong> batas cortas o prendas tipo lencería.<br /><br />
-                        💡 <em>¿No tienes pijama?</em> ¡No te preocupes! Puedes asistir en <strong>jean y abrigo</strong>.<br /><br />
-                        ¡La idea es estar cómodos y abrigaditos! 🧸)
-                      </p>
-                    </div>
-                    <div style={{ marginBottom: '1.5rem' }}>
-                      <PaymentInfoBox />
-                    </div>
-                    <div style={{ textAlign: 'center' }}>
-                      <div
-                        style={{
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          padding: '0.8rem 2rem',
-                          borderRadius: '50px',
-                          background: 'rgba(239, 68, 68, 0.14)',
-                          border: '1px solid rgba(239, 68, 68, 0.4)',
-                          color: '#fca5a5',
-                          fontWeight: '800',
-                          fontSize: '0.95rem'
-                        }}
-                      >
-                        🔒 Registro Cerrado — Cupo Lleno
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="modal-section" style={{ marginBottom: '3rem' }}>
-                    <h3 className="modal-section-title">Afiche Oficial del Evento</h3>
-                    <div style={{ display: 'flex', justifyContent: 'center' }}>
-                      <div 
-                        className="glass-panel" 
-                        style={{ 
-                           overflow: 'hidden', 
-                          borderRadius: '16px', 
-                          border: '1px solid rgba(255, 255, 255, 0.08)',
-                          background: 'rgba(10, 10, 10, 0.5)',
-                          boxShadow: '0 10px 30px rgba(0, 0, 0, 0.5)',
-                          maxWidth: '340px',
-                          width: '100%'
-                        }}
-                      >
-                        <img 
-                          src={getImageUrl("/cena-jovenes-2026.jpeg")} 
-                          alt="Afiche Oficial Compartir de Jóvenes 2026 - Christmas x Grace" 
                           style={{ width: '100%', display: 'block', height: 'auto', objectFit: 'cover' }} 
                         />
                       </div>

@@ -1510,22 +1510,6 @@ body.orange-theme .ticket-card.ticket-reset .t-logo-sub,
   color: #FF3800 !important;
 }
 
-/* Custom Cena Ticket Theme */
-.ticket-card.ticket-cena {
-  border: 1.5px solid rgba(219, 39, 119, 0.35) !important;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(219, 39, 119, 0.12) !important;
-}
-
-.ticket-card.ticket-cena .ticket-event-label,
-.ticket-card.ticket-cena .t-logo-sub {
-  color: #db2777 !important;
-}
-
-.ticket-card.ticket-cena .ticket-top::before,
-.ticket-card.ticket-cena .ticket-top::after {
-  border-color: rgba(219, 39, 119, 0.35) !important;
-}
-
 /* Custom Campamento Ticket Theme */
 .ticket-card.ticket-camp {
   border: 1.5px solid rgba(5, 150, 105, 0.35) !important;
@@ -1543,17 +1527,6 @@ body.orange-theme .ticket-card.ticket-reset .t-logo-sub,
 }
 
 /* Custom Text Gradient Classes to prevent WebKit clipping bugs */
-.text-gradient-cena {
-  background: linear-gradient(90deg, #fbcfe8 0%, #db2777 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  background-clip: text !important;
-  color: transparent !important;
-  display: inline-block;
-  padding-bottom: 0.08em;
-  vertical-align: bottom;
-}
-
 .text-gradient-camp {
   background: linear-gradient(90deg, #a7f3d0 0%, #059669 100%) !important;
   -webkit-background-clip: text !important;

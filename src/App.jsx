@@ -13,15 +13,13 @@ import Merch from './pages/Merch/Merch';
 import TicketVerification from './pages/TicketVerification/TicketVerification';
 import PreOrderMenu from './pages/PreOrderMenu/PreOrderMenu';
 import ConfirmAttendance from './pages/ConfirmAttendance/ConfirmAttendance';
-import ReportPayment from './pages/ReportPayment/ReportPayment';
 
 function AppContent() {
   const location = useLocation();
   const isTicketPage = location.pathname.startsWith('/ticket/');
   const isPreorderPage = location.pathname.startsWith('/menu-preorden');
   const isConfirmPage = location.pathname.startsWith('/confirmar-asistencia');
-  const isReportPaymentPage = location.pathname.startsWith('/reportar-pago');
-  const hideLayout = isTicketPage || isPreorderPage || isConfirmPage || isReportPaymentPage;
+  const hideLayout = isTicketPage || isPreorderPage || isConfirmPage;
 
   return (
     <div className="app-container w-full min-h-screen flex flex-col font-sans relative overflow-x-hidden">
@@ -44,7 +42,6 @@ function AppContent() {
           <Route path="/ticket/:code" element={<TicketVerification />} />
           <Route path="/menu-preorden" element={<PreOrderMenu />} />
           <Route path="/confirmar-asistencia" element={<ConfirmAttendance />} />
-          <Route path="/reportar-pago" element={<ReportPayment />} />
         </Routes>
       </main>
 

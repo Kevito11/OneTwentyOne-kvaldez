@@ -113,9 +113,7 @@ export const CRITICAL_IMAGES = [
   "/servicios/portada-121-actual.jpg",
   "/servicios/portada-jpc-actual.jpg",
   "/assets/121-13-11-2026.jpeg",
-  "/servicios/121-13-11-2026.jpeg",
-  "/cena-jovenes-2026.jpeg",
-  "/assets/cena-jovenes-2026.jpeg"
+  "/servicios/121-13-11-2026.jpeg"
 ];
 
 // Precarga automática al cargar el módulo en el navegador

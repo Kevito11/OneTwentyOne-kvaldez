@@ -13,7 +13,6 @@ import {
   X, 
   Info 
 } from 'lucide-react';
-import PaymentInfoBox from '../PaymentInfoBox/PaymentInfoBox';
 import './InstagramHighlights.css';
 
 /**
@@ -51,47 +50,6 @@ const INSTAGRAM_PUBLICATIONS = [
       startMinute: 0,
       endHour: 22,    // 10:00 PM (22:00)
       endMinute: 0
-    }
-  },
-  {
-    id: 'cena-post',
-    badge: 'Cupo Lleno · Registro Cerrado',
-    ministerio: 'Siervos x Jotapece · Jóvenes ICC',
-    titulo: 'Compartir de Jóvenes: Christmas x Grace',
-    subtitulo: 'Sáb. 05 Dic. · 07:00 PM · 👗 Código de vestimenta: ¡Tu pijama favorita! 🧸',
-    horarioTexto: 'Sábado 05 de Diciembre, 2026 · 07:00 PM',
-    ubicacion: 'Salón Principal ICC',
-    instagramUrl: 'https://www.instagram.com/onetwentyoneicc/',
-    registrationUrl: null,
-    infoCompleta: {
-      descripcion: 'Acompáñanos el Sábado 5 de Diciembre a las 7:00 PM en nuestro tradicional Compartir de Jóvenes: Christmas x Grace (Siervos x Jotapece). Un tiempo especial de comunión, tiempo compartido, dinámicas y agradecimiento al Señor por este año transcurrido.',
-      vestimentaTitulo: '👗 Código de vestimenta: ¡Tu pijama favorita!',
-      vestimentaTexto: 'Para mantener un ambiente cómodo, familiar y respetuoso, te pedimos que tu pijama sea modesta (pantalones largos o tipo pants y camisetas holgadas).\n\n💡 ¿No tienes pijama? ¡No te preocupes! Puedes asistir en jean y abrigo.\n\n🚫 Qué NO se debe llevar:\n• NO ninguna clase de short.\n• NO transparencias ni encajes reveladores.\n• NO escotes pronunciados ni tirantes finos.\n• NO ropa muy ceñida o ajustada (crop tops, leggings sin cubrir).\n• NO batas cortas o prendas tipo lencería.\n\n¡La idea es estar cómodos y abrigaditos! 🧸',
-      costo: 'RD$ 350 P/P',
-      notaBoleto: 'Este compartir no requiere ningún tipo de boleto o ticket de entrada. Al completar tu registro recibirás un correo electrónico de confirmación con toda la información.',
-      cuentas: [
-        { banco: 'Banreservas (Cuenta Corriente)', numero: '0102401330' },
-        { banco: 'Banco Popular (Cuenta Corriente RD$)', numero: '805943297' }
-      ],
-      rnc: '424-00200-2',
-      correoIglesia: 'secretaria@convertidosacristo.org'
-    },
-    images: [
-      '/cena-jovenes-2026.jpeg'
-    ],
-    // Fecha y hora de inicio: Sábado 5 de Diciembre 2026 a las 19:00 (7:00 PM)
-    fechaInicio: new Date(2026, 11, 5, 19, 0, 0),
-    // Fecha y hora de expiración estricta: Sábado 5 de Diciembre 2026 a las 22:30 (10:30 PM)
-    fechaFin: new Date(2026, 11, 5, 22, 30, 0),
-    schedule: {
-      year: 2026,
-      month: 12,
-      day: 5,
-      dayOfWeek: 6,   // Sábado
-      startHour: 19,  // 07:00 PM (19:00)
-      startMinute: 0,
-      endHour: 22,    // 10:30 PM (22:30)
-      endMinute: 30
     }
   }
 ];
@@ -338,7 +296,7 @@ function InstagramLightboxModal({ post, initialSlideIndex = 0, onClose }) {
     setIsManualUIHidden(prev => !prev);
   };
 
-  // Vista enriquecida con scroll para eventos con información detallada (ej. Compartir de Jóvenes 2026)
+  // Vista enriquecida con scroll para eventos con información detallada
   if (post.infoCompleta) {
     const info = post.infoCompleta;
     return (
@@ -424,22 +382,6 @@ function InstagramLightboxModal({ post, initialSlideIndex = 0, onClose }) {
                 </div>
               )}
 
-              {/* Cuentas Bancarias y Costo con Botones de Copiar */}
-              {info.cuentas && info.cuentas.length > 0 && (
-                <div className="ig-details-box ig-details-payment">
-                  <div className="ig-details-payment-header">
-                    <div>
-                      <span className="ig-details-payment-label">Costo por Persona</span>
-                      <div className="ig-details-payment-price">{info.costo}</div>
-                    </div>
-                  </div>
-                  {info.notaBoleto && (
-                    <p className="ig-details-payment-note">* {info.notaBoleto}</p>
-                  )}
-                  <PaymentInfoBox />
-                </div>
-              )}
-
               {/* Botones de Acción */}
               <div className="ig-details-actions">
                 {post.registrationUrl && (
@@ -449,7 +391,7 @@ function InstagramLightboxModal({ post, initialSlideIndex = 0, onClose }) {
                     className="ig-lightbox-cta-btn ig-details-cta"
                   >
                     <Sparkles size={16} />
-                    <span>Registrarse al Compartir ({info.costo})</span>
+                    <span>Registrarse ({info.costo})</span>
                     <ArrowUpRight size={16} />
                   </Link>
                 )}
@@ -655,10 +597,10 @@ function InstagramLightboxModal({ post, initialSlideIndex = 0, onClose }) {
             to={post.registrationUrl}
             onClick={onClose}
             className="ig-lightbox-cta-btn"
-            title="Ir al formulario de registro del Compartir de Jóvenes"
+            title="Ir al formulario de registro"
           >
             <Sparkles size={15} />
-            <span>Registrarse al Compartir (RD$ 350 p/p)</span>
+            <span>Ir al Registro</span>
             <ArrowUpRight size={15} />
           </Link>
         ) : (
@@ -924,7 +866,7 @@ function PublicationCard({
               to={post.registrationUrl}
               className="ig-native-details-btn"
               style={{ background: 'rgba(239, 68, 68, 0.2)', borderColor: 'rgba(239, 68, 68, 0.45)', color: '#fca5a5', textDecoration: 'none' }}
-              title="Registrarse al Compartir de Jóvenes"
+              title="Registrarse a la actividad"
             >
               <span>Registro</span>
               <ArrowUpRight size={15} />
@@ -968,15 +910,6 @@ export default function InstagramHighlights() {
     evaluatePreview();
     window.addEventListener('hashchange', evaluatePreview);
     return () => window.removeEventListener('hashchange', evaluatePreview);
-  }, []);
-
-  // Permitir abrir el modal de la Cena desde cualquier flyer del Home
-  useEffect(() => {
-    const handleOpenCena = () => {
-      setActiveModalData({ postId: 'cena-post', initialIndex: 0 });
-    };
-    window.addEventListener('open-cena-modal', handleOpenCena);
-    return () => window.removeEventListener('open-cena-modal', handleOpenCena);
   }, []);
 
   // 2. Temporizador en cliente: evalúa cada 30 segundos si la actividad venció o cambió de estado
