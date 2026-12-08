@@ -1,38 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;700;800;900&display=swap');
 @import "tailwindcss";
 
 :root {
-  /* Colors - Tema 3: Azul Zafiro & Cyan Eléctrico */
-  --bg-primary: #030712; /* Deep Obsidian Blue Night */
-  --bg-secondary: #0a101f; /* Midnight Blue */
-  --bg-tertiary: #111827; /* Rich Dark Slate Blue */
-  
-  --text-primary: #F8FAFC; /* Crisp Pure High-Contrast White */
-  --text-secondary: #94A3B8; /* Slate Blue-Grey */
-  --text-muted: #64748B; /* Muted Slate */
+  /* Nueva Identidad Visual: Obsidian Slate & Indigo-Sky (WCAG AA+) */
+  --bg-primary: #090D16;        /* Deep Midnight Slate */
+  --bg-secondary: #0F1623;      /* Elevated Card/Section Surface */
+  --bg-tertiary: #162033;       /* Interactive Surface / Inputs */
+  --surface-elevated: #131C2E;
 
-  /* Accent Colors - Electric Cyan & Sapphire Blue */
-  --accent-color: #00D2FF; /* Cyan Eléctrico Neón */
-  --accent-light: #E0F2FE; /* Ice White Cyan Tint */
-  --accent-blue: #3B82F6; /* Sapphire Electric Blue */
-  --accent-secondary: #3B82F6;
-  --accent-gradient: linear-gradient(135deg, #00D2FF 0%, #3B82F6 50%, #1D4ED8 100%);
-  --accent-glow: rgba(0, 210, 255, 0.25);
-  --blue-glow: rgba(59, 130, 246, 0.20);
+  --text-primary: #F8FAFC;      /* High-Contrast Crisp White */
+  --text-secondary: #CBD5E1;    /* Readable Cool Slate (AA+) */
+  --text-muted: #94A3B8;        /* Muted Metadata (AA) */
 
-  /* Borders & Glassmorphism */
-  --border-color: rgba(0, 210, 255, 0.15);
-  --glass-bg: rgba(10, 16, 31, 0.85);
-  --glass-border: rgba(0, 210, 255, 0.20);
-  --glass-glow: rgba(0, 210, 255, 0.05);
+  /* Acento Principal: Sky & Indigo (Vibrante pero sobrio) */
+  --accent-color: #38BDF8;      /* Sky 400 */
+  --accent-light: #BAE6FD;      /* Sky 200 */
+  --accent-blue: #6366F1;       /* Indigo 500 */
+  --accent-secondary: #0EA5E9;  /* Sky 500 */
+  --accent-gradient: linear-gradient(135deg, #38BDF8 0%, #6366F1 100%);
+  --accent-glow: rgba(56, 189, 248, 0.22);
+  --blue-glow: rgba(99, 102, 241, 0.20);
 
-  /* Typography */
-  --font-body: 'Inter', sans-serif;
-  --font-heading: 'Poppins', 'Outfit', sans-serif;
+  /* Bordes sutiles (1px) y Superficies */
+  --border-color: rgba(148, 163, 184, 0.14);
+  --glass-bg: rgba(15, 22, 35, 0.80);
+  --glass-border: rgba(148, 163, 184, 0.16);
+  --glass-border-hover: rgba(56, 189, 248, 0.36);
+  --glass-glow: rgba(56, 189, 248, 0.06);
 
-  /* Spacing */
-  --container-px: 2rem;
-  --max-width: 80rem; /* max-w-7xl (1280px) */
+  /* Sombras & Radios consistentes */
+  --shadow-sm: 0 4px 16px rgba(2, 6, 23, 0.35);
+  --shadow-md: 0 12px 32px rgba(2, 6, 23, 0.45);
+  --shadow-lg: 0 24px 56px rgba(2, 6, 23, 0.6);
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-full: 9999px;
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Tipografía Moderna: Plus Jakarta Sans + Inter */
+  --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  /* Espaciado y Contenedores */
+  --container-px: 1.5rem;
+  --max-width: 1240px;
 }
 
 * {
@@ -42,70 +53,93 @@
   scroll-behavior: smooth;
 }
 
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
 body {
   font-family: var(--font-body);
   background-color: var(--bg-primary);
-  background-image: 
-    radial-gradient(at 15% 15%, rgba(0, 210, 255, 0.15) 0px, transparent 60%),
-    radial-gradient(at 85% 20%, rgba(59, 130, 246, 0.14) 0px, transparent 60%),
-    radial-gradient(at 50% 50%, rgba(0, 210, 255, 0.04) 0px, transparent 70%),
-    radial-gradient(at 85% 85%, rgba(29, 78, 216, 0.15) 0px, transparent 60%),
-    radial-gradient(at 15% 80%, rgba(0, 210, 255, 0.08) 0px, transparent 60%);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(56, 189, 248, 0.10) 0%, transparent 65%),
+    radial-gradient(ellipse 65% 45% at 88% 10%, rgba(99, 102, 241, 0.11) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(14, 165, 233, 0.06) 0%, transparent 65%);
   background-attachment: fixed;
   color: var(--text-primary);
-  line-height: 1.6;
-  overflow-x: hidden;
+  font-size: 1rem;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.4s ease;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  line-height: 1.2;
-  font-weight: 700;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color var(--transition-base), transform var(--transition-base), background-color var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
 }
 
 ul {
   list-style: none;
 }
 
-/* Scrollbar Customization */
+/* Scrollbar Refinada */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 9px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--bg-tertiary);
-  border-radius: 5px;
+  border-radius: 999px;
   border: 2px solid var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-color);
 }
 
-/* Utilities & Responsive Fluid Containers (WordPress / Corporate Edge-to-Edge) */
+/* Contenedores Fluidos Responsivos (Móvil 16px → Tablet 24px → PC 1240px) */
 .container,
 .corporate-container {
   width: 100%;
   max-width: var(--max-width);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
 }
 
-@media (min-width: 640px) {
+@media (min-width: 768px) {
   .container,
   .corporate-container {
-    padding-left: 1.5rem; /* sm:px-6 */
+    padding-left: 1.5rem;
     padding-right: 1.5rem;
   }
 }
@@ -113,30 +147,28 @@ ul {
 @media (min-width: 1024px) {
   .container,
   .corporate-container {
-    padding-left: 2rem; /* lg:px-8 */
+    padding-left: 2rem;
     padding-right: 2rem;
   }
 }
 
-@media (min-width: 1536px) {
+@media (min-width: 1440px) {
   .container,
   .corporate-container {
-    max-width: 88rem; /* Soporte Ultra-Wide expansivo */
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    max-width: 1280px;
   }
 }
 
-/* Corporate Card & Modules */
+/* Corporate Card & Superficies */
 .corporate-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
-  border-radius: 1.25rem;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
   padding: 1.25rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 @media (min-width: 768px) {
@@ -146,39 +178,42 @@ ul {
 }
 
 .corporate-card:hover {
-  border-color: rgba(0, 210, 255, 0.35);
-  box-shadow: 0 12px 40px 0 rgba(0, 210, 255, 0.12);
-  transform: translateY(-2px);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-lg), 0 0 28px var(--glass-glow);
+  transform: translateY(-3px);
 }
 
-/* Fluid Grid System (Móvil a Ultra-Wide) */
+/* Sistema de Grillas Responsivas */
 .corporate-grid-3 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 768px) {
   .corporate-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
   }
 }
 
 @media (min-width: 1024px) {
   .corporate-grid-3 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
   }
 }
 
 .corporate-grid-12 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 @media (min-width: 1024px) {
   .corporate-grid-12 {
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem;
   }
 }
 
@@ -188,50 +223,56 @@ ul {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.15));
 }
 
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
-  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .glass-panel:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px 0 rgba(255, 255, 255, 0.03);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-lg);
 }
 
 .section-padding {
-  padding: 8rem 0;
+  padding: clamp(4.25rem, 8vw, 7rem) 0;
 }
 
-/* Animations */
+/* Animaciones */
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(30px); }
+  from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 15px var(--accent-glow); }
-  50% { box-shadow: 0 0 25px rgba(255, 255, 255, 0.35); }
+  0%, 100% { box-shadow: 0 0 14px var(--accent-glow); }
+  50% { box-shadow: 0 0 26px var(--blue-glow); }
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
+/* Accesibilidad Táctil en Móvil (< 768px) */
+@media (max-width: 767px) {
   :root {
-    --container-px: 1.5rem;
+    --container-px: 1rem;
   }
-  .section-padding {
-    padding: 5rem 0;
+  button,
+  .btn-primary,
+  .btn-secondary,
+  .submit-btn,
+  .nav-btn,
+  .pre-reg-btn,
+  input,
+  select {
+    min-height: 44px;
   }
 }
 

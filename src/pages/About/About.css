@@ -115,80 +115,95 @@
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 3.5rem;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+}
+
+@media (min-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .team-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
 }
 
 .team-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  background: rgba(20, 20, 20, 0.4);
-  padding: 2.5rem 2rem;
-  border-radius: 20px;
+  background: var(--glass-bg);
+  padding: 2.25rem 1.75rem;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--glass-border);
-  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
 }
 
 .team-card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(225, 48, 108, 0.25);
-  box-shadow: 0 10px 30px rgba(225, 48, 108, 0.05);
+  transform: translateY(-4px);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--shadow-md), 0 0 24px var(--glass-glow);
 }
 
 .team-image-placeholder {
-  width: 160px;
-  height: 160px;
+  width: 152px;
+  height: 152px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 100%);
-  border: 2px solid rgba(255, 255, 255, 0.06);
+  border: 2px solid var(--glass-border);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.5rem;
   color: var(--accent-light);
   font-family: var(--font-heading);
   text-transform: uppercase;
-  letter-spacing: 2px;
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.12em;
+  transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
+  box-shadow: var(--shadow-sm);
 }
 
 .team-card:hover .team-image-placeholder {
-  border-color: var(--accent-blue);
-  color: white;
-  background: linear-gradient(135deg, #1e1136 0%, #e1306c 100%);
-  transform: scale(1.06) rotate(5deg);
-  box-shadow: 0 8px 30px rgba(225, 48, 108, 0.3);
+  border-color: var(--accent-color);
+  color: #ffffff;
+  background: var(--accent-gradient);
+  transform: scale(1.04);
+  box-shadow: 0 10px 28px var(--accent-glow);
 }
 
 .team-member-img {
-  width: 160px;
-  height: 160px;
+  width: 152px;
+  height: 152px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(255, 255, 255, 0.06);
-  margin-bottom: 1.8rem;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  border: 2px solid var(--glass-border);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
 }
 
 .team-card:hover .team-member-img {
-  border-color: var(--accent-blue);
-  transform: scale(1.06) rotate(5deg);
-  box-shadow: 0 8px 30px rgba(225, 48, 108, 0.3);
+  border-color: var(--accent-color);
+  transform: scale(1.04);
+  box-shadow: 0 10px 28px var(--accent-glow);
 }
 
 .team-card h3 {
-  font-size: 1.4rem;
-  margin-bottom: 0.6rem;
+  font-size: 1.3rem;
+  margin-bottom: 0.45rem;
   font-weight: 700;
 }
 
 .team-card p {
-  color: var(--accent-blue);
-  font-size: 0.95rem;
+  color: var(--accent-color);
+  font-size: 0.92rem;
   font-weight: 600;
 }
 
