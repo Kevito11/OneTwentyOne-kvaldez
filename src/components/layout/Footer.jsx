@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { MapPin, Mail } from 'lucide-react';
+import { getImageUrl } from '../../config/images';
 import './Footer.css';
 
 const InstagramIcon = ({ size }) => (
@@ -31,8 +32,17 @@ const Footer = () => {
           
           <div className="footer-col">
             <div className="footer-logo">
-              <span className="logo-text text-gradient">Jóvenes</span>
-              <span className="logo-subtext">Ministerio ICC</span>
+              <span className="brand-logo-badge brand-logo-badge-lg">
+                <img
+                  src={getImageUrl('/logo-121.png')}
+                  alt="Logo 1:21"
+                  className="brand-logo-img"
+                />
+              </span>
+              <span className="brand-logo-text">
+                <span className="logo-text">OneTwentyOne</span>
+                <span className="logo-subtext">Ministerio de Jóvenes ICC</span>
+              </span>
             </div>
             <p className="footer-description">
               Nuestro anhelo: generaciones con una profunda relación con el Padre, viviendo el propósito de Dios para sus vidas.
@@ -58,7 +68,7 @@ const Footer = () => {
                 className="contact-link"
                 style={{ fontSize: '0.9rem', display: 'flex', alignItems: 'center' }}
               >
-                <InstagramIcon size={18} className="contact-icon" style={{ color: 'var(--accent-blue)', filter: 'drop-shadow(0 0 5px rgba(6, 182, 212, 0.4))' }} />
+                <InstagramIcon size={18} className="contact-icon" />
                 <span>OneTwentyOne (18+): <strong style={{ color: 'var(--text-primary)' }}>@onetwentyoneicc</strong></span>
               </a>
               

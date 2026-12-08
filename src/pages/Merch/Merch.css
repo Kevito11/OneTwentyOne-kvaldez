@@ -6,7 +6,7 @@
 
 .merch-header .subtitle {
   font-family: var(--font-heading);
-  color: var(--accent-color);
+  color: var(--accent-light);
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;

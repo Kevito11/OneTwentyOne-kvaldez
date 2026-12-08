@@ -1,8 +1,8 @@
 /* =========================================================================
-   FOOTER SERENO Y AIREADO (Lino Cálido · Tinta Carbón Suave · Salvia)
+   FOOTER OSCURO DESCANSADO CON LOGO 1:21 INTEGRADO
    ========================================================================= */
 .footer {
-  background-color: #EAE7E0;
+  background-color: #101620;
   padding: clamp(3rem, 6vw, 4.75rem) 0 2rem;
   border-top: 1px solid var(--border-color);
   margin-top: auto;
@@ -20,27 +20,27 @@
 }
 
 .footer-logo {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.1;
-  margin-bottom: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
 }
 
 .footer-logo .logo-text {
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: clamp(1.65rem, 2.8vw, 2.1rem);
-  letter-spacing: -0.025em;
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
 .footer-logo .logo-subtext {
-  font-size: 0.76rem;
-  color: var(--accent-color);
+  font-size: 0.74rem;
+  color: var(--accent-light);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   font-weight: 600;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .footer-description {
@@ -63,14 +63,14 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: var(--bg-secondary);
+  background: var(--bg-tertiary);
   color: var(--text-primary);
   border: 1px solid var(--border-color);
 }
 
 .social-icon:hover {
   background: var(--accent-color);
-  color: #FAF9F6;
+  color: #F8FAFC;
   border-color: var(--accent-color);
   transform: translateY(-2px);
 }
@@ -98,7 +98,7 @@
 }
 
 .footer-links a:hover {
-  color: var(--accent-color);
+  color: var(--accent-light);
   transform: translateX(2px);
 }
 
@@ -124,11 +124,11 @@
 }
 
 .contact-link:hover {
-  color: var(--accent-color);
+  color: var(--accent-light);
 }
 
 .contact-icon {
-  color: var(--accent-color);
+  color: var(--accent-light);
   flex-shrink: 0;
   margin-top: 3px;
 }
@@ -138,16 +138,16 @@
   align-items: center;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--accent-color);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  color: var(--accent-light);
+  background: var(--accent-soft);
+  border: 1px solid rgba(201, 74, 69, 0.30);
   padding: 0.55rem 1.05rem;
   border-radius: var(--radius-sm);
   min-height: 40px;
 }
 
 .contact-link-church:hover {
-  color: #FAF9F6;
+  color: #FFFFFF;
   background: var(--accent-color);
   border-color: var(--accent-color);
   transform: translateY(-1px);

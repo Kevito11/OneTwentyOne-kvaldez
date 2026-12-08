@@ -13,6 +13,7 @@ import {
   X, 
   Info 
 } from 'lucide-react';
+import { getImageUrl } from '../../config/images';
 import './InstagramHighlights.css';
 
 /**
@@ -955,7 +956,11 @@ export default function InstagramHighlights() {
     <section className="ig-native-section" aria-label="Novedades y Anuncios de Instagram">
       <div className="ig-native-header">
         <span className="ig-native-kicker">
-          <Sparkles size={14} />
+          <img
+            src={getImageUrl('/logo-121.png')}
+            alt="1:21"
+            className="ig-kicker-logo"
+          />
           <span>Actividades & Cultos</span>
         </span>
         <h2 className="ig-native-section-title">Últimas Publicaciones</h2>

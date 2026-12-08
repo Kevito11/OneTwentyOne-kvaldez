@@ -45,8 +45,8 @@
 }
 
 .vm-card:first-child {
-  background: #F4F8F6;
-  border: 1px solid #C8DDD3;
+  background: #18212E;
+  border: 1px solid rgba(201, 74, 69, 0.30);
 }
 
 .vm-card:last-child {
@@ -57,7 +57,7 @@
 .vm-title {
   font-size: clamp(1.35rem, 2.2vw, 1.75rem);
   margin-bottom: 0.9rem;
-  color: var(--accent-color);
+  color: var(--accent-light);
   font-weight: 700;
 }
 

@@ -63,12 +63,12 @@
   top: 1.25rem;
   right: 1.25rem;
   background: var(--accent-soft);
-  color: var(--accent-color);
+  color: var(--accent-light);
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-full);
   font-size: 0.74rem;
   font-weight: 600;
-  border: 1px solid #C6DDD3;
+  border: 1px solid rgba(201, 74, 69, 0.30);
 }
 
 .activity-title {
@@ -108,11 +108,11 @@
   color: var(--accent-color);
 }
 
-/* Tarjeta Destacada en Verde Salvia Pálido */
+/* Tarjeta Destacada en Oscuro Elevado con Acento Sutil */
 .activity-card.featured {
   grid-column: 1 / -1;
-  border: 1px solid #C2D7CD;
-  background: linear-gradient(135deg, #F6FAF8 0%, #FAF9F6 100%);
+  border: 1px solid rgba(201, 74, 69, 0.35);
+  background: linear-gradient(135deg, #192230 0%, #141C26 100%);
   box-shadow: var(--shadow-md);
 }
 

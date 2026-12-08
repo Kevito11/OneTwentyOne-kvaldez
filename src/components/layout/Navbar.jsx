@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import { getImageUrl } from '../../config/images';
 import './Navbar.css';
 
 const Navbar = () => {
@@ -27,9 +28,18 @@ const Navbar = () => {
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
-        <Link to="/" className="navbar-logo">
-          <span className="logo-text text-gradient">Jóvenes</span>
-          <span className="logo-subtext">I C C</span>
+        <Link to="/" className="navbar-logo" aria-label="OneTwentyOne - Ministerio de Jóvenes ICC">
+          <span className="brand-logo-badge">
+            <img
+              src={getImageUrl('/logo-121.png')}
+              alt="Logo 1:21"
+              className="brand-logo-img"
+            />
+          </span>
+          <span className="brand-logo-text">
+            <span className="logo-text">OneTwentyOne</span>
+            <span className="logo-subtext">Jóvenes · I C C</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
@@ -70,6 +80,15 @@ const Navbar = () => {
           <X size={32} />
         </button>
         <div className="mobile-menu-content">
+          <div className="mobile-menu-brand">
+            <span className="brand-logo-badge brand-logo-badge-lg">
+              <img
+                src={getImageUrl('/logo-121.png')}
+                alt="Logo 1:21"
+                className="brand-logo-img"
+              />
+            </span>
+          </div>
           {navLinks.map((link) => (
             <Link 
               key={link.path} 
